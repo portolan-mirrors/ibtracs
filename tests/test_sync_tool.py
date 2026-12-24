@@ -159,10 +159,13 @@ with tempfile.TemporaryDirectory() as tmp:
 
         def attempt() -> str:
             try:
-                build.archive_previous("track-points", 1990, old, "2026-12-20T090000Z", new_sum)
-                return "ok"
+                entry = build.archive_previous("track-points", 1990, old, "2026-12-20T090000Z", new_sum)
             except RuntimeError:
                 return "stopped"
+            kept = Path(tmp) / archive
+            if entry["checksum"] != old["checksum"] or build.sha256_file(kept) != old["checksum"]:
+                return "wrong archive"
+            return "ok"
 
         served = {current: b"A"}
         check(attempt() == "ok", "a first run archives the recorded published file")
@@ -172,6 +175,34 @@ with tempfile.TemporaryDirectory() as tmp:
         check(attempt() == "stopped", "a replaced file with no archive stops the build")
         served = {current: b"B", archive: b"A"}
         check(attempt() == "stopped", "an unrecorded version in the bucket stops the build, not overwritten")
+        served = {current: b"C", archive: b"X"}
+        check(attempt() == "stopped", "an archive with other bytes than the recorded version stops the build")
+
+        # check_published: every season, changed or not, before replacing.
+        real_etag = build.published_etag
+        etags: dict[str, str | None] = {}
+        build.published_etag = lambda rel: etags.get(rel)
+        try:
+            rec = {"md5": "a" * 32}
+            this = {"md5": "c" * 32}
+
+            def guarded() -> str:
+                try:
+                    build.check_published("track-points", 1990, rec, this)
+                    return "ok"
+                except RuntimeError:
+                    return "stopped"
+
+            etags = {current: "a" * 32}
+            check(guarded() == "ok", "the recorded version may be replaced")
+            etags = {current: "c" * 32}
+            check(guarded() == "ok", "this build's own file from an earlier attempt is fine")
+            etags = {current: "b" * 32}
+            check(guarded() == "stopped", "an unrecorded version stops the build, even when rows revert")
+            etags = {}
+            check(guarded() == "stopped", "a recorded season missing from the bucket stops the build")
+        finally:
+            build.published_etag = real_etag
     finally:
         build.fetch, build.CATALOG = real_fetch, real_catalog
 

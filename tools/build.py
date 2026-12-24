@@ -11,9 +11,10 @@ A full build writes, under catalog/ (git ignores all of it):
     <collection>/<collection>.pmtiles                              all seasons
 
 and records each season's measured facts (rows, extent, time span, size,
-sha256, content hash) in the candidate state file S. state/partitions.json,
-which git tracks, describes what is published; the sync workflow copies S
-over it only after publishing, and a full build refuses to write it.
+sha256, MD5, content hash) in the candidate state file S.
+state/partitions.json, which git tracks, describes what is published; the
+sync workflow commits S as state/partitions.json only after publishing, and
+a full build refuses to write it.
 
 Both modes then write the STAC from that state file: the item per season,
 the decade subcatalogs and their docs, items.parquet, collection.json and the
@@ -86,6 +87,53 @@ def sha256_file(path: Path) -> str:
     return "1220" + digest.hexdigest()
 
 
+def md5_file(path: Path) -> str:
+    """The S3 ETag of a single-part upload."""
+    digest = hashlib.md5()  # noqa: S324 - matches S3 ETags, not a security use
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def published_etag(rel: str) -> str | None:
+    """The ETag of a published object, or None when it is not in the bucket."""
+    import ibtracs
+
+    request = urllib.request.Request(f"{cd.PUBLIC_BASE}/{rel}", method="HEAD",
+                                     headers={"User-Agent": ibtracs.USER_AGENT})
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            return (response.headers.get("ETag") or "").strip('"')
+    except urllib.error.HTTPError as exc:
+        if exc.code == 404:
+            return None
+        raise
+
+
+def check_published(coll: str, season: int, old: dict, new: dict) -> None:
+    """Stop if the bucket holds a version of a season that no state records.
+
+    The bucket must hold the recorded file (old), or this build's file (new)
+    from an earlier attempt that published it but did not commit the state.
+    Anything else is a version that would be overwritten without an archive,
+    for example after a half-finished publish followed by an NCEI revert.
+    Compared by MD5 ETag, which every season file has (single-part uploads);
+    a state without md5 values (older than this check) is compared by size.
+    """
+    rel = f"{coll}/{decade(season)}/{season}/{data_name(coll, season)}"
+    etag = published_etag(rel)
+    if etag is None:
+        raise RuntimeError(f"{rel} is recorded but not in the bucket. Stop and find it.")
+    if "-" in etag or "md5" not in old:
+        return
+    if etag not in (old["md5"], new["md5"]):
+        raise RuntimeError(
+            f"{rel}: the bucket holds a version that state/partitions.json does not record "
+            "(neither the recorded file nor this build). Stop and find it before publishing."
+        )
+
+
 def fetch(url: str, dest: Path) -> None:
     import ibtracs
     request = urllib.request.Request(url, headers={"User-Agent": ibtracs.USER_AGENT})
@@ -117,6 +165,8 @@ def archive_previous(coll: str, season: int, old: dict, label: str, new_checksum
             fetch(f"{cd.PUBLIC_BASE}/{archived}", dest)
         except urllib.error.HTTPError as exc:
             dest.unlink(missing_ok=True)
+            if exc.code != 404:
+                raise
             raise RuntimeError(f"{rel} already holds this build's file but {archived} is not in "
                                "the bucket; the recorded version is lost. Stop and find it.") from exc
         current = sha256_file(dest)
@@ -175,7 +225,11 @@ def build_data(csv_path: Path, upstream: dict, state: dict, archive: bool) -> di
             ibtracs.write_season(con, spec["table"], season, dest)
             facts = ibtracs.season_facts(con, spec["table"], season)
             facts["hash"] = ibtracs.row_hash(con, spec["table"], season)
-            facts.update(size=dest.stat().st_size, checksum=sha256_file(dest))
+            facts.update(size=dest.stat().st_size, checksum=sha256_file(dest), md5=md5_file(dest))
+            if archive and old is not None:
+                # The sync: before anything is replaced, the bucket must hold
+                # a version some state records.
+                check_published(coll, season, old, facts)
             versions, changed = revise(old, facts["hash"], archive,
                                        lambda label: archive_previous(coll, season, old, label, facts["checksum"]))
             if changed:
