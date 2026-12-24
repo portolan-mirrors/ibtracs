@@ -193,9 +193,20 @@ def _wrap_line(lons: list[float], lats: list[float]):
             pieces.append((start, point))
             start = point
         pieces.append((start, (x1, y1)))
+    # A piece that runs along an antimeridian (both ends on it) belongs to
+    # neither side: give it the band of the piece before it (or, at the
+    # start of the track, the next one), so a track that runs along the
+    # meridian and turns back is not cut.
+    on_meridian = [a[0] == b[0] and (a[0] - 180) % 360 == 0 for a, b in pieces]
+    bands = [None if m else _band(a[0], b[0]) for (a, b), m in zip(pieces, on_meridian)]
+    following = next((b for b in bands if b is not None), _band(pieces[0][0][0], pieces[0][1][0]))
+    previous = None
+    for i, band in enumerate(bands):
+        if band is None:
+            bands[i] = previous if previous is not None else following
+        previous = bands[i]
     parts: list[tuple[int, list]] = []
-    for start, end in pieces:
-        band = _band(start[0], end[0])
+    for (start, end), band in zip(pieces, bands):
         if parts and parts[-1][0] == band:
             parts[-1][1].append(end)
         else:

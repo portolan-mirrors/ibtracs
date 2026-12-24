@@ -92,22 +92,21 @@ def fake_archive(label: str) -> dict:
     return {"label": label}
 
 
-final = {"hash": "h1", "provisional_rows": 0, "versions": [{"label": "2026-12-01"}]}
-prov = {"hash": "h1", "provisional_rows": 5, "versions": []}
-versions, changed = build.revise(final, "h1", True, "2026-12-24", fake_archive)
+final = {"hash": "h1", "provisional_rows": 0, "content_updated": "2026-12-20T09:00:00Z",
+         "versions": [{"label": "2026-12-01T090000Z"}]}
+prov = {"hash": "h1", "provisional_rows": 5, "content_updated": "2026-12-20T09:00:00Z", "versions": []}
+versions, changed = build.revise(final, "h1", True, fake_archive)
 check(not changed and calls == [] and versions == final["versions"], "an unchanged season is left alone")
-versions, changed = build.revise(final, "h2", True, "2026-12-24", fake_archive)
-check(changed and calls == ["2026-12-24"] and [v["label"] for v in versions] == ["2026-12-01", "2026-12-24"],
-      f"a changed final season is archived and keeps its earlier versions: {versions}")
-again = {**final, "versions": versions}
-versions, _ = build.revise(again, "h3", True, "2026-12-24", fake_archive)
-check(versions[-1]["label"] == "2026-12-24-2", f"a second revision on one day gets its own label: {versions}")
+versions, changed = build.revise(final, "h2", True, fake_archive)
+check(changed and calls == ["2026-12-20T090000Z"]
+      and [v["label"] for v in versions] == ["2026-12-01T090000Z", "2026-12-20T090000Z"],
+      f"a changed final season is archived under the time it became current: {versions}")
 calls.clear()
-versions, changed = build.revise(prov, "h2", True, "2026-12-24", fake_archive)
+versions, changed = build.revise(prov, "h2", True, fake_archive)
 check(changed and calls == [] and versions == [], "a provisional season is replaced in place")
-versions, changed = build.revise(final, "h2", False, "2026-12-24", fake_archive)
+versions, changed = build.revise(final, "h2", False, fake_archive)
 check(changed and calls == [], "without --archive nothing is fetched")
-versions, changed = build.revise(None, "h1", True, "2026-12-24", fake_archive)
+versions, changed = build.revise(None, "h1", True, fake_archive)
 check(changed and calls == [] and versions == [], "a new season has no versions")
 
 
@@ -116,10 +115,105 @@ def failing_archive(label: str) -> dict:
 
 
 try:
-    build.revise(final, "h2", True, "2026-12-24", failing_archive)
+    build.revise(final, "h2", True, failing_archive)
     errors.append("a failed archive must stop the build")
 except RuntimeError:
     pass
+
+# A retry after a half-finished publish: the archive is already in the
+# bucket and the current file already replaced. archive_previous must take
+# the archive, not refuse the replaced file.
+import tempfile  # noqa: E402
+
+with tempfile.TemporaryDirectory() as tmp:
+    served = {
+        "track-points/1990s/1990/versions/2026-12-20T090000Z.parquet": b"old bytes",
+        "track-points/1990s/1990/track-points-1990.parquet": b"new bytes",
+    }
+
+    def fake_fetch(url: str, dest: Path) -> None:
+        import urllib.error
+
+        rel = url[len(build.cd.PUBLIC_BASE) + 1:]
+        if rel not in served:
+            raise urllib.error.HTTPError(url, 404, "Not Found", None, None)
+        dest.write_bytes(served[rel])
+
+    real_fetch, real_catalog = build.fetch, build.CATALOG
+    build.fetch, build.CATALOG = fake_fetch, Path(tmp)
+    try:
+        probe = Path(tmp) / "probe"
+        probe.write_bytes(b"old bytes")
+        old_sum = build.sha256_file(probe)
+        old = {**final, "checksum": old_sum, "rows": 1, "start": "a", "end": "b"}
+        entry = build.archive_previous("track-points", 1990, old, "2026-12-20T090000Z")
+        check(entry["checksum"] == old_sum, "a retry reuses the archive it already uploaded")
+        del served["track-points/1990s/1990/versions/2026-12-20T090000Z.parquet"]
+        served["track-points/1990s/1990/track-points-1990.parquet"] = b"old bytes"
+        entry = build.archive_previous("track-points", 1990, old, "2026-12-20T090000Z")
+        check(entry["checksum"] == old_sum, "a first run archives the current published file")
+        served["track-points/1990s/1990/track-points-1990.parquet"] = b"tampered"
+        try:
+            build.archive_previous("track-points", 1990, old, "2026-12-20T090000Z")
+            errors.append("a published file that matches nothing recorded must stop the build")
+        except RuntimeError:
+            pass
+    finally:
+        build.fetch, build.CATALOG = real_fetch, real_catalog
+
+# A season of one position gets a Point footprint, not a degenerate polygon.
+check(build.bbox_polygon([-50.0, 10.0, -50.0, 10.0])["type"] == "Point", "a zero-area bbox is a Point")
+check(build.bbox_polygon([-50.0, 10.0, -49.0, 10.0])["type"] == "LineString", "a flat bbox is a LineString")
+
+
+# --- sync.main: one HEAD per run, and never the recorded state -------------
+heads: list[int] = []
+runs: list[list[str]] = []
+real_head, real_run = sync.ibtracs.head, sync.subprocess.run
+
+
+def fake_head() -> dict:
+    heads.append(1)
+    return {"url": "u", "etag": '"new"', "last_modified": "x", "content_length": 1}
+
+
+def fake_run(cmd, check):  # noqa: ARG001 - mirrors subprocess.run
+    runs.append(cmd)
+    out = Path(cmd[cmd.index("--state-out") + 1])
+    out.write_text('{"collections": {}, "tiles": {}}')
+
+
+def main_with(argv: list[str]) -> int:
+    real_argv = sys.argv
+    sys.argv = ["sync.py", *argv]
+    try:
+        return sync.main()
+    finally:
+        sys.argv = real_argv
+
+
+sync.ibtracs.head, sync.subprocess.run = fake_head, fake_run
+try:
+    with tempfile.TemporaryDirectory() as tmp:
+        side = str(Path(tmp) / "state.json")
+        main_with(["--dry-run"])
+        check(len(heads) == 1 and runs == [], "a dry run sends one HEAD and builds nothing")
+        heads.clear()
+        main_with(["--rebuild", "--state-out", side])
+        check(heads == [] and len(runs) == 1, "--rebuild sends no HEAD and builds once")
+        runs.clear()
+        try:
+            main_with(["--rebuild", "--state-out", str(sync.STATE)])
+            errors.append("a rebuild into state/partitions.json must be refused")
+        except SystemExit as exc:
+            check(exc.code != 0 and runs == [], "the refusal builds nothing")
+        try:
+            main_with(["--rebuild"])
+            errors.append("a rebuild without --state-out must be refused")
+        except SystemExit as exc:
+            check(exc.code != 0, "a rebuild without --state-out exits non-zero")
+finally:
+    sync.ibtracs.head, sync.subprocess.run = real_head, real_run
 
 
 # --- the CSV's units row -----------------------------------------------------
@@ -142,20 +236,30 @@ def observation(sid: str, time: str) -> list[str]:
 
 
 units = [{"SEASON": "Year", "LAT": "degrees_north", "LON": "degrees_east"}.get(c, " ") for c in schema.COLUMNS]
-good = fixture([schema.COLUMNS, units, observation("2000001N10310", "2000-01-01 00:00:00"),
-                observation("2000001N10310", "2000-01-01 03:00:00")])
+second = observation("2000001N10310", "2000-01-01 03:00:00")
+second[schema.COLUMNS.index("LAT")], second[schema.COLUMNS.index("LON")] = "10.12345", "-50.98765"
+good = fixture([schema.COLUMNS, units, observation("2000001N10310", "2000-01-01 00:00:00"), second])
 bad = fixture([schema.COLUMNS, observation("2000001N10310", "2000-01-01 00:00:00"),
                observation("2000001N10310", "2000-01-01 03:00:00")])
-con = ibtracs.connect()
 try:
-    check(ibtracs.load_points(con, good) == 2, "both observations load, from a path with an apostrophe")
-except Exception as exc:  # noqa: BLE001
-    errors.append(f"the fixture CSV failed to load: {exc}")
-try:
-    ibtracs.load_points(con, bad)
-    errors.append("a CSV without the units row must be refused, not lose its first observation")
-except RuntimeError:
-    pass
+    con = ibtracs.connect()
+except Exception as exc:  # noqa: BLE001 - no network for the spatial extension
+    con = None
+    print(f"note: CSV fixture tests skipped; DuckDB spatial is not available ({exc})")
+if con is not None:
+    try:
+        check(ibtracs.load_points(con, good) == 2, "both observations load, from a path with an apostrophe")
+        facts = ibtracs.season_facts(con, "points", 2000)
+        w, s_, e, n = facts["bbox"]
+        check(w <= -50.98765 and s_ <= 10.0 and e >= -50.0 and n >= 10.12345,
+              f"the rounded bbox encloses every position: {facts['bbox']}")
+    except Exception as exc:  # noqa: BLE001
+        errors.append(f"the fixture CSV failed to load: {exc}")
+    try:
+        ibtracs.load_points(con, bad)
+        errors.append("a CSV without the units row must be refused, not lose its first observation")
+    except RuntimeError:
+        pass
 good.unlink()
 bad.unlink()
 

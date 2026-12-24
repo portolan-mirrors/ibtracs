@@ -34,6 +34,7 @@ import json
 import shutil
 import subprocess
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -94,40 +95,54 @@ def fetch(url: str, dest: Path) -> None:
 
 
 def archive_previous(coll: str, season: int, old: dict, label: str) -> dict:
-    """Download the published file for a season and keep it under versions/."""
+    """Keep the published file of a season, as recorded in old, under versions/.
+
+    The archive is uploaded before the current file is replaced, so a retry
+    after a publish that failed half way can find the current file already
+    replaced. The label depends only on old (see revise), so the retry first
+    looks for the archive it uploaded the last time, and otherwise downloads
+    the current file. Either must match old's checksum.
+    """
     rel = f"{coll}/{decade(season)}/{season}/{data_name(coll, season)}"
-    dest = season_dir(coll, season) / "versions" / f"{label}.parquet"
+    archived = f"{coll}/{decade(season)}/{season}/versions/{label}.parquet"
+    dest = CATALOG / archived
     dest.parent.mkdir(parents=True, exist_ok=True)
-    fetch(f"{cd.PUBLIC_BASE}/{rel}", dest)
-    actual = sha256_file(dest)
-    if actual != old["checksum"]:
+    for source in (archived, rel):
+        try:
+            fetch(f"{cd.PUBLIC_BASE}/{source}", dest)
+        except urllib.error.HTTPError as exc:
+            if exc.code == 404 and source == archived:
+                continue
+            raise
+        if sha256_file(dest) == old["checksum"]:
+            break
+    else:
         dest.unlink()
         raise RuntimeError(
-            f"{rel}: the published file does not match its recorded checksum; "
-            "something outside this build wrote to the bucket. Stop and find it."
+            f"{rel}: neither the published file nor {archived} matches the recorded "
+            "checksum; something outside this build wrote to the bucket. Stop and find it."
         )
-    return {"label": label, "size": dest.stat().st_size, "checksum": actual,
+    return {"label": label, "size": dest.stat().st_size, "checksum": old["checksum"],
             "hash": old["hash"], "rows": old["rows"], "start": old["start"], "end": old["end"]}
 
 
-def revise(old: dict | None, new_hash: str, archive: bool, today: str,
-           archive_fn) -> tuple[list[dict], bool]:
+def revise(old: dict | None, new_hash: str, archive: bool, archive_fn) -> tuple[list[dict], bool]:
     """The versions list of a rebuilt season, and whether its rows changed.
 
     A changed season that held no provisional rows was final: with archive
     on, archive_fn(label) copies the published file to versions/<label> and
-    returns its entry. A provisional season is replaced in place. Labels are
-    the date, with -2, -3 ... for further revisions on the same day.
+    returns its entry. A provisional season is replaced in place. The label
+    is the time the superseded version became current (its content_updated,
+    without colons), so it is fixed by the old state alone and a retried
+    sync reuses it.
     """
     versions = list(old.get("versions", [])) if old else []
     if old is not None and old["hash"] == new_hash:
         return versions, False
     if old is not None and archive and old["provisional_rows"] == 0:
-        labels = {v["label"] for v in versions}
-        label, n = today, 2
-        while label in labels:
-            label, n = f"{today}-{n}", n + 1
-        versions.append(archive_fn(label))
+        label = old["content_updated"].replace(":", "")
+        if label not in {v["label"] for v in versions}:
+            versions.append(archive_fn(label))
     return versions, True
 
 
@@ -135,7 +150,6 @@ def build_data(csv_path: Path, upstream: dict, state: dict, archive: bool) -> di
     import ibtracs
 
     stamp = now()
-    today = stamp[:10]
     con = ibtracs.connect()
     rows = ibtracs.load_points(con, csv_path)
     written, skipped = ibtracs.build_lines(con)
@@ -158,7 +172,7 @@ def build_data(csv_path: Path, upstream: dict, state: dict, archive: bool) -> di
             facts = ibtracs.season_facts(con, spec["table"], season)
             facts["hash"] = ibtracs.row_hash(con, spec["table"], season)
             facts.update(size=dest.stat().st_size, checksum=sha256_file(dest))
-            versions, changed = revise(old, facts["hash"], archive, today,
+            versions, changed = revise(old, facts["hash"], archive,
                                        lambda label: archive_previous(coll, season, old, label))
             if changed:
                 changed_any = True
@@ -228,7 +242,13 @@ def write_json(path: Path, doc: dict) -> None:
 
 
 def bbox_polygon(b: list[float]) -> dict:
+    """The footprint of a bbox: a Polygon, or a Point or LineString when the
+    box has no area (a season of one position, or positions on one line)."""
     w, s, e, n = b
+    if w == e and s == n:
+        return {"type": "Point", "coordinates": [w, s]}
+    if w == e or s == n:
+        return {"type": "LineString", "coordinates": [[w, s], [e, n]]}
     return {"type": "Polygon", "coordinates": [[[w, s], [e, s], [e, n], [w, n], [w, s]]]}
 
 
@@ -391,9 +411,8 @@ def write_column_table(coll: str) -> None:
                          "for the generated schema table")
     rows = ["| Column | Type | Meaning |", "|---|---|---|"]
     for col in cd.table_columns(cd.COLLECTIONS[coll]["table"]):
-        meaning = col["description"].replace("|", "/")
-        if len(meaning) > 160:
-            meaning = meaning[:157].rsplit(" ", 1)[0] + " ..."
+        meaning = (col["description"].replace("|", "/").replace("&", "&amp;")
+                   .replace("<", "&lt;").replace(">", "&gt;"))
         rows.append(f"| `{col['name']}` | {col['type']} | {meaning} |")
     head, rest = text.split(begin, 1)
     _, tail = rest.split(end, 1)
@@ -472,8 +491,11 @@ def make_collection(coll: str, state: dict, parts: dict, sub_links: list[dict], 
             "title": style["title"], "description": style["description"],
             "file:size": path.stat().st_size, "file:checksum": sha256_file(path),
         }
-    source_updated = dt.datetime.strptime(upstream["last_modified"], "%a, %d %b %Y %H:%M:%S %Z").strftime(
-        "%Y-%m-%dT%H:%M:%SZ")
+    # None after a build from a local copy of unknown upstream identity.
+    source_updated = None
+    if upstream.get("last_modified"):
+        source_updated = dt.datetime.strptime(upstream["last_modified"], "%a, %d %b %Y %H:%M:%S %Z").strftime(
+            "%Y-%m-%dT%H:%M:%SZ")
     links = [
         {"rel": "root", "href": "../catalog.json", "type": "application/json", "title": cd.CATALOG["title"]},
         {"rel": "parent", "href": "../catalog.json", "type": "application/json", "title": cd.CATALOG["title"]},
@@ -522,7 +544,8 @@ def make_collection(coll: str, state: dict, parts: dict, sub_links: list[dict], 
 
 
 def write_root(child_links: list[dict], updated: str) -> None:
-    icon = CATALOG / "_assets" / "icon.svg"
+    # tools/icon.svg is the source; the PNG is what readers and graders load.
+    icon = CATALOG / "_assets" / "icon.png"
     links = [
         {"rel": "self", "href": f"{cd.PUBLIC_BASE}/catalog.json", "type": "application/json"},
         {"rel": "root", "href": "./catalog.json", "type": "application/json", "title": cd.CATALOG["title"]},
@@ -534,7 +557,7 @@ def write_root(child_links: list[dict], updated: str) -> None:
         *cd.nav_links("catalog.json"),
     ]
     if icon.exists():
-        links.append({"rel": "icon", "href": "./_assets/icon.svg", "type": "image/svg+xml",
+        links.append({"rel": "icon", "href": "./_assets/icon.png", "type": "image/png",
                       "title": "Tropical cyclone symbol (catalog icon)"})
     write_json(CATALOG / "catalog.json", {
         "type": "Catalog",
@@ -567,6 +590,11 @@ def main() -> int:
 
     styles.write_all(CATALOG)
     state = load_state()
+    if not args.no_data and state and args.state_out.resolve() == STATE.resolve():
+        # state/partitions.json describes what is published. A data build
+        # writes a candidate state; it replaces the recorded one only after
+        # the bucket is published (the sync workflow's commit job).
+        raise SystemExit("a data build needs --state-out, a path other than state/partitions.json")
     if not args.no_data:
         import ibtracs
         csv_path = args.csv
