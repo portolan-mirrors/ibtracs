@@ -409,11 +409,15 @@ with tempfile.TemporaryDirectory() as tmp:
     # must already be in the bucket at the recorded size.
     meta = {"c/collection.json"}
     check(len(run(meta, {})) == 2, f"metadata alone, empty bucket: {run(meta, {})}")
-    published = {"c/1990s/1990/c-1990.parquet": 4, "c/c.pmtiles": 5}
+    rows_md5 = hashlib.md5(b"rows").hexdigest()  # noqa: S324 - an S3 ETag
+    published = {"c/1990s/1990/c-1990.parquet": (4, f'"{rows_md5}"'), "c/c.pmtiles": (5, '"x-2"')}
     check(run(meta, published) == [], f"metadata alone, data published: {run(meta, published)}")
-    truncated = {"c/1990s/1990/c-1990.parquet": 3, "c/c.pmtiles": 5}
+    truncated = {"c/1990s/1990/c-1990.parquet": (3, '"a"'), "c/c.pmtiles": (5, '"x-2"')}
     check(any("3 bytes" in p for p in run(meta, truncated)), "a truncated remote parquet is refused")
-    empty = {"c/1990s/1990/c-1990.parquet": 4, "c/c.pmtiles": 0}
+    empty = {"c/1990s/1990/c-1990.parquet": (4, f'"{rows_md5}"'), "c/c.pmtiles": (0, '""')}
+    other = {"c/1990s/1990/c-1990.parquet": (4, '"0123456789abcdef0123456789abcdef"'), "c/c.pmtiles": (5, '"x-2"')}
+    check(any("different bytes" in p for p in run(meta, other)),
+          "a same-size remote file with other bytes is refused when the local copy exists")
     check(any("empty" in p for p in run(meta, empty)), "an empty remote tileset is refused")
 
     # A fresh clone: the data file is absent locally and present remotely.

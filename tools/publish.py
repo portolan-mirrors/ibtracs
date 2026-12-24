@@ -194,7 +194,7 @@ def collect_uploads(config: dict[str, str], root: Path = ROOT) -> list[Upload]:
 
 
 def missing_targets(base: Path, public_base: str = "", strict: bool = True,
-                    remote: dict[str, int] | None = None,
+                    remote: dict[str, tuple[int, str]] | None = None,
                     selected: set[str] | None = None) -> list[str]:
     """Relative hrefs of the STAC under base that would not resolve once published.
 
@@ -202,8 +202,11 @@ def missing_targets(base: Path, public_base: str = "", strict: bool = True,
     None means every publishable file. Only the STAC documents in it are
     checked, and a target resolves when it is selected (a publishable file
     inside base, matching its file:checksum if it has one) or already in the
-    bucket: ``remote`` maps published paths to sizes, and a remote data asset
-    must have the file:size its asset records. A rel:pmtiles link has no
+    bucket: ``remote`` maps published paths to (size, ETag), and a remote
+    data asset must have the file:size its asset records. When the file is
+    also on disk but not uploaded, the local copy must match the asset's
+    file:checksum and, for a single-part object, the remote ETag (its MD5),
+    so a same-size revision cannot pass on size alone. A rel:pmtiles link has no
     recorded size, so the remote tileset must merely be non-empty. An asset
     with the archive role is an immutable earlier version that lives only in
     the bucket; it must answer at public_base. When strict is false (a dry
@@ -259,14 +262,22 @@ def missing_targets(base: Path, public_base: str = "", strict: bool = True,
                 selected is None or key in selected)
             if not uploading:
                 # Not part of this upload: it must already be in the bucket.
-                if key in remote:
-                    if asset is not None and asset.get("file:size") not in (None, remote[key]):
-                        problems.append(f"{where} (the bucket holds {remote[key]} bytes, "
-                                        f"not {asset['file:size']})")
-                    elif asset is None and rel_type == "pmtiles" and remote[key] <= 0:
-                        problems.append(f"{where} (the published tileset is empty)")
+                if key not in remote:
+                    problems.append(f"{where} (missing or not publishable, and not in the bucket)")
                     continue
-                problems.append(f"{where} (missing or not publishable, and not in the bucket)")
+                size, etag = remote[key]
+                if asset is not None and asset.get("file:size") not in (None, size):
+                    problems.append(f"{where} (the bucket holds {size} bytes, not {asset['file:size']})")
+                elif asset is None and rel_type == "pmtiles" and size <= 0:
+                    problems.append(f"{where} (the published tileset is empty)")
+                elif target.is_file() and asset is not None and asset.get("file:checksum"):
+                    actual = "1220" + hashlib.sha256(target.read_bytes()).hexdigest()
+                    etag = (etag or "").strip('"')
+                    if actual != asset["file:checksum"]:
+                        problems.append(f"{where} (the local copy does not match file:checksum)")
+                    elif etag and "-" not in etag and etag != md5(target):
+                        problems.append(f"{where} (the bucket holds different bytes of the same size; "
+                                        "upload it too)")
                 continue
             expected = asset.get("file:checksum") if asset is not None else None
             if expected and expected.startswith("1220"):
@@ -498,6 +509,10 @@ def main() -> int:
         help="re-upload everything; skip the remote listing",
     )
     parser.add_argument(
+        "--tracked", action="store_true",
+        help="publish only files git tracks (metadata and documentation changes)",
+    )
+    parser.add_argument(
         "--include", metavar="GLOB", action="append", default=[],
         help="publish only files whose path under publish_dir matches (repeatable)",
     )
@@ -516,6 +531,16 @@ def main() -> int:
     bucket, prefix = split_s3_uri(config["write_prefix"])
     strip = len(prefix) + 1 if prefix else 0
     uploads = collect_uploads(config)
+    if args.tracked:
+        # Only what git tracks: a metadata or documentation change. Files
+        # build.py generated locally (season data, item JSON, mirrors) stay
+        # out, whatever --include matches.
+        import subprocess
+
+        listed = subprocess.run(["git", "ls-files", "-z", "--", config["publish_dir"]],
+                                cwd=ROOT, capture_output=True, text=True, check=True).stdout
+        tracked = {(ROOT / p).resolve() for p in listed.split("\0") if p}
+        uploads = [u for u in uploads if u.local.resolve() in tracked]
     if args.include:
         # A phase of a publish: the sync uploads new archived versions first
         # and replaces the current indexes only once those succeeded.
@@ -531,14 +556,14 @@ def main() -> int:
               file=sys.stderr)
         return 1
 
-    # --force skips the listing for the change check, but the preflight
-    # still needs to know what the bucket holds when a run uploads only part
-    # of the tree.
-    index = remote_index(bucket, prefix, config) if (not args.force or args.include) else {}
-    remote_sizes = {key[strip:]: size for key, (size, _etag) in index.items()}
+    # The preflight always needs to know what the bucket holds: a run can
+    # upload part of the tree, or come from a checkout without the data.
+    # --force only skips the unchanged-bytes check below.
+    index = remote_index(bucket, prefix, config)
+    remote = {key[strip:]: entry for key, entry in index.items()}
     selected = {u.key[strip:] for u in uploads}
     missing = missing_targets(ROOT / config["publish_dir"], config["public_base"],
-                              strict=args.confirm, remote=remote_sizes, selected=selected)
+                              strict=args.confirm, remote=remote, selected=selected)
     if missing:
         # Item JSON, season GeoParquet, items.parquet and the PMTiles are
         # generated and ignored by git, so a fresh checkout lacks them.
