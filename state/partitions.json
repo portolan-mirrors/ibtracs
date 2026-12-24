@@ -6865,19 +6865,19 @@
    "size": 675292
   }
  },
- "synced": "2026-12-24T22:54:52Z",
+ "synced": "2026-12-24T23:05:25Z",
  "tiles": {
   "storm-tracks": {
-   "checksum": "12208a5b128835d3e72ce67b71231d462d704fc6476b098549905f82a1f0987cdfaf",
+   "checksum": "1220e106d6e7ca07a92ad4e5bbd1a50f622e93bfb9c4e56390f0d2b840d6dd681c0f",
    "size": 47607026
   },
   "track-points": {
-   "checksum": "12209591de811eb216addd427d66b8e2c21b205f07f54b18752fba7502eabf1ea1b4",
-   "size": 110776697
+   "checksum": "1220b9bb7eb32611904589565ef960f4ebd94fc451e5bfa0460cf43203b199497be4",
+   "size": 111868886
   }
  },
  "upstream": {
-  "checked": "2026-12-24T22:54:52Z",
+  "checked": "2026-12-24T23:05:25Z",
   "content_length": 333395586,
   "etag": "\"13df3682-66335e569fcc5\"",
   "last_modified": "Tue, 22 Dec 2026 09:49:53 GMT",
