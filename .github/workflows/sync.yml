@@ -1,0 +1,231 @@
+# Daily sync from NCEI's IBTrACS CSV. No agent or person takes part.
+#
+# probe   one HEAD request for ibtracs.ALL.list.v04r01.csv; compares ETag,
+#         Last-Modified and Content-Length with state/partitions.json. NCEI
+#         updates the file about three times a week, so most runs stop here.
+# sync    downloads the CSV, rebuilds every season (unchanged seasons come out
+#         byte-identical and are not uploaded again), archives each superseded
+#         final season, runs the gates, assumes the org-wide portolan-mirrors
+#         OIDC role, publishes the archives first and the rest after, then runs
+#         the documented queries against the bucket. No repository secret.
+#         Only main publishes.
+# commit  commits state/ and the changed tracked catalog files to main once
+#         the bucket is published, with no cloud credentials.
+# report  opens or updates one issue when a run fails.
+#
+# See README "How this mirror stays current".
+name: Sync
+
+on:
+  schedule:
+    - cron: "37 9 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Rebuild even if the CSV is unchanged"
+        type: boolean
+        default: false
+      dry_run:
+        description: "Only print whether the CSV changed"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# One writer at a time: this workflow and publish.yml share the group.
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      changed: ${{ steps.probe.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.13"
+      - name: Install the probe's imports
+        run: python -m pip install 'duckdb==1.5.6' 'pyarrow==27.0.0' 'shapely==2.2.0'
+      - name: Compare NCEI's CSV with the last sync
+        id: probe
+        run: python3 tools/sync.py --dry-run
+
+  sync:
+    needs: probe
+    # Only main publishes. A dispatch from another branch can still dry-run.
+    if: >-
+      github.ref == 'refs/heads/main' && inputs.dry_run != true &&
+      (needs.probe.outputs.changed == 'true' || inputs.force == true)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      published: ${{ steps.publish.outcome == 'success' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "26"
+          package-manager-cache: false
+
+      # Pinned to the versions the published files were built with: the same
+      # DuckDB and gpio write the same bytes, so an unchanged season is not
+      # re-uploaded.
+      - name: Install the build tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q tippecanoe
+          python -m pip install 'duckdb==1.5.6' 'pyarrow==27.0.0' 'shapely==2.2.0' \
+            'stac-geoparquet==0.9.1' 'geoparquet-io==1.8.0' 'boto3>=1.40' \
+            'rashid>=0.5.2,<0.6.0' pyflakes pyyaml
+          npm install --global stac-node-validator@2.0.0
+          tippecanoe --version
+          gpio --version
+
+      # The new state goes to a side file. It reaches git only through the
+      # commit job, after the publish succeeds, so a failed run is retried
+      # the next day.
+      - name: Rebuild from the CSV
+        env:
+          FORCE: ${{ inputs.force }}
+        run: |
+          args=(--state-out "$RUNNER_TEMP/state.json" --force-list "$RUNNER_TEMP/force.txt")
+          if [ "$FORCE" = "true" ]; then args+=(--force); fi
+          python3 tools/sync.py "${args[@]}"
+
+      # Full gates: the data were just built, so the styles are checked
+      # against the new rows and the documented queries run before anything
+      # reaches the bucket.
+      - name: Catalog gates
+        run: python3 tests/run_all.py
+
+      # Kept before publishing, so the commit job can reconcile git with the
+      # bucket even if a later step fails.
+      - name: Keep the changed tracked files for the commit job
+        run: |
+          cp "$RUNNER_TEMP/state.json" state/partitions.json
+          git status --porcelain -- catalog state | cut -c4- > changed.txt
+          tar -czf sync-changes.tgz -T changed.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sync-changes
+          path: sync-changes.tgz
+          retention-days: 30
+
+      # The org-wide role whose trust policy admits every portolan-mirrors
+      # repository, as in portolan-mirrors/firms-catalog. It writes the real
+      # bucket behind Source Cooperative (write_prefix in catalog.publish.yaml).
+      - name: Assume the portolan-mirrors publishing role
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::939788573396:role/source-coop-portolan-mirrors
+          role-session-name: ${{ github.event.repository.name }}-${{ github.run_id }}
+          aws-region: us-west-2
+
+      # Archived versions first. publish.py exits non-zero if any upload
+      # fails, which stops the job before a current file is replaced.
+      - name: Publish the archived versions
+        run: python3 tools/publish.py --confirm --include '*/versions/*'
+
+      # Files above the multipart threshold are compared by size alone, so a
+      # rebuilt tileset of the same size would be skipped. sync.py lists the
+      # ones whose checksum changed.
+      - name: Publish the changed large files
+        run: |
+          while read -r path; do
+            if [ -n "$path" ]; then
+              python3 tools/publish.py --confirm --force --include "$path"
+            fi
+          done < "$RUNNER_TEMP/force.txt"
+
+      # Uploads are idempotent (unchanged bytes are skipped), so a retry
+      # finishes a publish that a transient failure left half done.
+      - name: Publish
+        id: publish
+        run: |
+          for attempt in 1 2 3; do
+            python3 tools/publish.py --confirm && exit 0
+            echo "publish attempt $attempt failed; retrying in 60 s"
+            sleep 60
+          done
+          exit 1
+
+      - name: Run the documented queries against the bucket
+        env:
+          QUERY_REMOTE: "1"
+        run: python3 tests/test_queries.py
+
+  # Runs whenever the bucket was published, even if the remote query check
+  # then failed, so git always matches what readers see.
+  commit:
+    needs: sync
+    if: always() && needs.sync.outputs.published == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      # The exact revision the published build came from. If main moved
+      # meanwhile, the push below is rejected instead of overwriting the
+      # newer edits with this run's files.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: sync-changes
+      - name: Commit the published metadata
+        run: |
+          tar -xzf sync-changes.tgz
+          rm sync-changes.tgz
+          git add catalog state
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(sync): NCEI IBTrACS update ($(date -u +%F))"
+          git push origin HEAD:main
+
+  report:
+    needs: [probe, sync, commit]
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update the sync failure issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Scheduled sync failed"
+          number=$(gh issue list -R "$REPO" --state open --search "in:title \"$title\"" --json number,title --jq "[.[] | select(.title == \"$title\")][0].number // empty")
+          if [ -n "$number" ]; then
+            gh issue comment "$number" -R "$REPO" --body "Failed again: $RUN_URL"
+          else
+            gh issue create -R "$REPO" --title "$title" \
+              --body "The daily IBTrACS sync failed: $RUN_URL
+
+          Find the first failed step in the run:
+          - Before \"Publish the archived versions\": nothing reached the bucket. The next run retries. A failure in \"Rebuild from the CSV\" that names a changed header, an unparseable value or a vanished season means NCEI changed the file in a way the build refuses to guess about: update tools/schema.py or the build, then dispatch the workflow.
+          - A publish step: the bucket may be partly updated. Uploads are idempotent, so dispatch the workflow again with force. Do not publish from a local checkout meanwhile.
+          - \"commit\" (push rejected because main moved): download the sync-changes artifact, extract it onto main, review, commit and push.
+          - After \"Publish\": the bucket and git are in step; fix the failing query or the docs."
+          fi

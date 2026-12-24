@@ -1,97 +1,125 @@
-# Portolan Catalog Template
+# IBTrACS v04r01: Portolan catalog
 
-A starting point for a [Portolan](https://www.portolan-sdi.org/) catalog whose
-metadata lives in git. Click **Use this template**, work through
-[SETUP.md](SETUP.md), and you have a repository whose CI validates every change
-before it publishes.
+The git-backed [Portolan](https://www.portolan-sdi.org/) mirror of NOAA NCEI's
+[International Best Track Archive for Climate Stewardship](https://www.ncei.noaa.gov/products/international-best-track-archive)
+(IBTrACS) v04r01: every tropical cyclone position NCEI has compiled from the
+world's forecast agencies, as season-partitioned GeoParquet and PMTiles.
 
-**`catalog/` is the published catalog.** Everything in it is published.
-Everything outside it never is. That boundary is the whole publish contract,
-and `tools/publish.py` has no flag or config key that widens it.
+- Published catalog: <https://data.source.coop/portolan-mirrors/ibtracs/catalog.json>
+- Human-readable page: <https://source.coop/portolan-mirrors/ibtracs>
+- Data browser: <https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/ibtracs/catalog.json>
+- Upstream: <https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/> (no upstream STAC)
+- Request: [portolan-data#51](https://github.com/portolan-sdi/portolan-data/issues/51)
 
-## Three kinds of file
+Two collections, both partitioned by `SEASON` into one GeoParquet 2.0 file per
+season and grouped into decade subcatalogs:
 
-| Kind | Where | Example |
-|---|---|---|
-| Tracked and published | inside `catalog/` | STAC JSON, `README.md`, `AGENTS.md`, thumbnails, logos |
-| Tracked, never published | outside `catalog/` | `tools/`, `tests/`, `docs/`, this README, `catalog.publish.yaml` |
-| Neither | gitignored | GeoParquet, COGs, PMTiles, credentials |
-
-The data lives in object storage next to the published metadata. The
-repository references it by URL and never stores it.
+- `track-points`: one row per storm position, all 174 NCEI columns.
+- `storm-tracks`: one line per storm with a lifetime summary, derived from
+  the points by this repository.
 
 ## Layout
 
 | Path | What it is |
 |---|---|
-| `catalog/` | The published tree, synced 1:1 to object storage |
-| `catalog.publish.yaml` | Where it publishes, and under what public URL |
-| `tools/publish.py` | The sync. Dry run by default |
-| `tools/upload_data.py` | The data upload. Dry run by default |
-| `tests/` | The gates CI runs on every pull request |
-| `docs/conformance.md` | Any validator finding this catalog accepts, and why |
-| `SETUP.md` | The checklist. Delete it when you are done |
+| `catalog/` | The published tree. Tracked: catalog and collection JSON, `README.md`, `AGENTS.md`, styles, thumbnails, icon. Generated and ignored: season GeoParquet, item JSON, decade subcatalogs, `items.parquet`, PMTiles, `versions/` |
+| `tools/schema.py` | NCEI's columns: names in CSV order, types, and descriptions from the column documentation |
+| `tools/ibtracs.py` | Reads the CSV into DuckDB, checks it, builds the lines, writes a season's GeoParquet |
+| `tools/catalog_def.py` | Titles, descriptions, providers, links and extensions |
+| `tools/build.py` | Writes the data, PMTiles, STAC, `items.parquet`, README schema tables and `state/partitions.json` |
+| `tools/styles.py` | Writes the MapLibre styles |
+| `tools/thumbnail.sh` | Renders the thumbnails with chiitiler and the portolan-thumbnails skill |
+| `tools/sync.py` | Probes the CSV and rebuilds when it changed |
+| `tools/publish.py` | Syncs `catalog/` to the bucket. Dry run by default |
+| `state/partitions.json` | Upstream fingerprint and per-season row hash, size and checksum at the last sync |
+| `tests/` | The gates. `python3 tests/run_all.py` runs them all |
 
-## Publish
+## Rebuild
 
-```bash
-python3 tools/publish.py            # dry run: what would change
-python3 tools/publish.py --confirm  # upload; needs AWS credentials
-```
-
-It never deletes. Removing a file from `catalog/` does not unpublish it, so
-delete the object yourself if that is what you meant.
-
-## Upload the data
-
-The data is too large for git, so it lives outside `catalog/`.
-`tools/upload_data.py` carries it to the same bucket prefix. Set `data_dir` in
-`catalog.publish.yaml` to the directory that holds it.
+Use a Python 3.12+ environment with `duckdb==1.5.6`, `pyarrow`, `shapely`,
+`stac-geoparquet==0.9.1` and `pyyaml`, with `gpio` (geoparquet-io 1.8.0) and
+`tippecanoe` on `PATH`:
 
 ```bash
-python3 tools/upload_data.py            # dry run: what would change
-python3 tools/upload_data.py --confirm  # upload; needs AWS credentials
+uv venv .venv && uv pip install --python .venv duckdb==1.5.6 pyarrow shapely \
+  stac-geoparquet==0.9.1 geoparquet-io==1.8.0 pyyaml boto3 rashid pyflakes
+.venv/bin/python tools/build.py              # downloads the CSV to .cache/, about 3 minutes
+.venv/bin/python tools/build.py --no-data    # STAC only, from state/partitions.json
+PATH=$PWD/.venv/bin:$PATH .venv/bin/python tests/run_all.py
 ```
 
-Both scripts share one set of rules. `upload_data.py` imports the sentinel
-guard, the content types, the change detection, and the upload pool from
-`publish.py`. It changes one thing, the directory it walks. Only the suffixes
-in its allow-list upload, so staged scratch files stay out of the bucket.
+`--csv PATH` builds from a local copy. The DuckDB and gpio versions are
+pinned because the same versions write the same bytes from the same CSV, so
+an unchanged season is never uploaded again. CI runs `tools/build.py
+--no-data` and fails if the committed JSON or README tables differ from it.
 
-## Test
+Thumbnails change only when a style does:
 
 ```bash
-python3 tests/run_all.py
+CHIITILER=/path/to/chiitiler SKILL=/path/to/portolan-thumbnails bash tools/thumbnail.sh
 ```
 
-| Gate | What it checks |
-|---|---|
-| `test_setup.py` | Template placeholders are all edited, or all untouched |
-| `test_links.py` | Every relative link and asset href resolves |
-| `test_publish.py` | Nothing outside `catalog/` can be uploaded |
-| `test_upload_data.py` | Only staged files with an allowed suffix upload |
-| `test_stac_valid.py` | Valid STAC 1.1.0 and declared extensions, via `stac-node-validator` |
-| `test_conformance.py` | Portolan conformance, via `rashid` |
+## Publishing
 
-Both validator gates fail when their tools are absent. CI installs both.
-For local runs, install them first (Node.js 22.12.0 or newer is required):
+The scheduled sync publishes from CI. From CI, `tools/publish.py --confirm`
+writes the real bucket (`write_prefix` in `catalog.publish.yaml`) with the
+org-wide OIDC role `arn:aws:iam::939788573396:role/source-coop-portolan-mirrors`.
+No repository secret is involved.
+
+From a maintainer's machine, after a full build, use source-coop CLI
+credentials through the gateway:
 
 ```bash
-python -m pip install 'rashid>=0.5.2,<0.6.0'
-npm install --global stac-node-validator@2.0.0
+eval "$(source-coop creds --format env)"
+env -u AWS_PROFILE \
+  PUBLISH_WRITE_PREFIX=s3://portolan-mirrors/ibtracs \
+  PUBLISH_ENDPOINT_URL=https://data.source.coop \
+  .venv/bin/python tools/publish.py --confirm
 ```
 
-## What this template does not decide
+`tools/publish.py` uploads only files whose bytes changed and never deletes.
+Above 64 MiB it compares by size, so pass `--force --include <path>` for a
+rebuilt PMTiles file; the sync does this from `--force-list`.
 
-How a published catalog points back at the repository that maintains it. Three
-encodings are in use across real catalogs and none is standardized, so this
-template ships none of them rather than freezing one in by default. The
-tradeoffs are in
-[portolan-spec#145](https://github.com/portolan-sdi/portolan-spec/issues/145)
-and in the
-[git-backed catalogs guidance](https://github.com/portolan-sdi/portolan-spec/blob/main/specs/best-practices/git-backed-catalogs.md).
+## How this mirror stays current
+
+NCEI updates the CSV "three times a week (usually on Sunday, Tuesday, and
+Thursday)" and rewrites recent seasons as provisional real-time tracks are
+replaced by reanalysed best tracks. [`sync.yml`](.github/workflows/sync.yml)
+runs daily at 09:37 UTC:
+
+1. **probe**: one HEAD request; if `ETag`, `Last-Modified` and
+   `Content-Length` equal `state/partitions.json`, the run ends.
+2. **sync**: `tools/sync.py` downloads the CSV and runs `tools/build.py
+   --archive`. Each season's rows are hashed; unchanged seasons rebuild
+   byte-identical. A changed season that held no provisional rows is first
+   downloaded from the bucket, checked against its recorded sha256 and kept as
+   `versions/<date>.parquet`, an `archive` asset on its item. Provisional
+   seasons are replaced in place. The full gates run on the new build. Then the
+   OIDC role publishes the archives, the large changed files, and the rest, and
+   the documented queries run against the bucket.
+3. **commit**: the new `state/partitions.json` and changed tracked JSON and
+   READMEs are committed to `main` by `github-actions[bot]`, only after the
+   bucket was published.
+4. **report**: a failure opens or updates one "Scheduled sync failed" issue
+   with recovery steps.
+
+[`docs-check.yml`](.github/workflows/docs-check.yml) runs weekly: every
+documented query and claim check against the bucket, and the published JSON
+and docs compared with `main`.
+
+A dispatch with `force` rebuilds and publishes even when the CSV is unchanged;
+`dry_run` only probes.
+
+## Upstream gaps
+
+- NCEI's metadata record states no license; the mirror relies on 17 U.S.C. 105
+  for a work of the US Government.
+- The column documentation gives no code list for `NADI_CAT` and no
+  description for some New Delhi and BoM columns.
 
 ## License
 
-Apache-2.0, covering the tooling in this repository. The data you catalog
-carries its own license, which belongs in `catalog/README.md`.
+Data: US public domain, produced by NOAA NCEI. Cite
+[doi:10.25921/82ty-9e16](https://doi.org/10.25921/82ty-9e16). Tooling: see
+[LICENSE](LICENSE).
