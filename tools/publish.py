@@ -20,7 +20,8 @@ inherited from what a bucket listing can tell you:
   CONTENT_TYPES.
 - Multipart-uploaded objects have a compound ETag that is not an MD5. Those are
   compared on size alone.
-- ``--force`` skips the listing entirely.
+- ``--force`` re-uploads every selected file; the listing still runs,
+  because the preflight needs it.
 
 **It never deletes.** Removing a file from the published directory does not
 unpublish it. Delete the object yourself if that is what you meant.
@@ -270,14 +271,19 @@ def missing_targets(base: Path, public_base: str = "", strict: bool = True,
                     problems.append(f"{where} (the bucket holds {size} bytes, not {asset['file:size']})")
                 elif asset is None and rel_type == "pmtiles" and size <= 0:
                     problems.append(f"{where} (the published tileset is empty)")
-                elif target.is_file() and asset is not None and asset.get("file:checksum"):
-                    actual = "1220" + hashlib.sha256(target.read_bytes()).hexdigest()
+                elif target.is_file():
+                    # A local copy exists, so the bucket must hold the same
+                    # bytes: checksum against the asset when it has one, and
+                    # MD5 against a single-part ETag for assets and links.
                     etag = (etag or "").strip('"')
-                    if actual != asset["file:checksum"]:
+                    expected = asset.get("file:checksum") if asset is not None else None
+                    if expected and "1220" + hashlib.sha256(target.read_bytes()).hexdigest() != expected:
                         problems.append(f"{where} (the local copy does not match file:checksum)")
                     elif etag and "-" not in etag and etag != md5(target):
-                        problems.append(f"{where} (the bucket holds different bytes of the same size; "
-                                        "upload it too)")
+                        problems.append(f"{where} (the bucket holds different bytes; upload it too)")
+                    elif size != target.stat().st_size:
+                        problems.append(f"{where} (the bucket holds {size} bytes, the local copy "
+                                        f"{target.stat().st_size})")
                 continue
             expected = asset.get("file:checksum") if asset is not None else None
             if expected and expected.startswith("1220"):
@@ -506,7 +512,7 @@ def main() -> int:
     parser.add_argument(
         "--force",
         action="store_true",
-        help="re-upload everything; skip the remote listing",
+        help="re-upload every selected file, changed or not (the bucket is still listed)",
     )
     parser.add_argument(
         "--tracked", action="store_true",

@@ -434,6 +434,30 @@ with tempfile.TemporaryDirectory() as tmp:
     check(run({"c/1990s/1990/versions/2026-01-01.parquet"}, {}) == [],
           "an archive-only upload is not blocked by unrelated metadata")
 
+# --- the CLI lists the bucket even with --force --------------------------
+import publish as _publish  # noqa: E402
+
+listed: list[str] = []
+real_index, real_argv = _publish.remote_index, sys.argv
+
+
+def fake_index(bucket, prefix, config):  # noqa: ARG001
+    listed.append(prefix)
+    return {}
+
+
+_publish.remote_index = fake_index
+try:
+    for argv in (["publish.py", "--force"], ["publish.py", "--force", "--include", "*.json"]):
+        listed.clear()
+        sys.argv = argv
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            _publish.main()
+        check(listed != [], f"{' '.join(argv[1:])} still lists the bucket for the preflight")
+finally:
+    _publish.remote_index, sys.argv = real_index, real_argv
+
 if errors:
     print("\n".join(f"error  {e}" for e in errors))
     raise SystemExit(1)
