@@ -74,7 +74,11 @@ jobs:
               gh issue close "$number" -R "$REPO" --comment "Passed in $RUN_URL."
             fi
           elif [ -n "$number" ]; then
-            gh issue comment "$number" -R "$REPO" --body "Still failing: $RUN_URL"
+            if [ "$RESULT" = "setup" ]; then
+              gh issue comment "$number" -R "$REPO" --body "Still failing, and this run could not check anything (checkout, Python setup or the DuckDB install failed): $RUN_URL"
+            else
+              gh issue comment "$number" -R "$REPO" --body "Still failing: a documented query, a claim check or the published-copy comparison failed in $RUN_URL"
+            fi
           else
             if [ "$RESULT" = "setup" ]; then
               body="The docs check could not run (checkout, Python setup or the DuckDB install failed): $RUN_URL. Fix the workflow; nothing was compared."

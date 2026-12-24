@@ -41,7 +41,7 @@ GROUP BY ALL ORDER BY decade DESC, cat45_storms DESC LIMIT 10;
 
 ## Uses and limits
 
-The lines inherit every limit of the points; read [Uses and limits](../track-points/README.md#uses-and-limits) there. In particular, a peak category or landfall flag for a storm the US agencies did not monitor is missing, not zero, and lifetime peaks are not comparable across agencies or decades without the corrections NCEI describes. Use the lines to find and map storms; compute statistics from the points.
+The lines inherit every limit of the points; read [Uses and limits](../track-points/README.md#uses-and-limits) there. In particular, a storm the US agencies did not report has `USA_SSHS_MAX = -5` (unknown) and no US wind, so it does not count as weak; `LANDFALL` comes from IBTrACS's land mask for every storm, whoever reported it; and lifetime peaks are not comparable across agencies or decades without the corrections NCEI describes. Use the lines to find and map storms; compute statistics from the points.
 
 ## Known limitations
 

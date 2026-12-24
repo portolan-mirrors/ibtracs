@@ -46,7 +46,7 @@ From the storm's rows in track-points:
 
    ```sql
    INSTALL httpfs; LOAD httpfs;
-   SELECT t.NAME, t.BASIN, t.BASINS, t.USA_SSHS_MAX
+   SELECT t.SID, t.NAME, t.BASIN, t.BASINS, t.USA_SSHS_MAX
    FROM read_parquet('https://data.source.coop/portolan-mirrors/ibtracs/storm-tracks/2010s/2015/storm-tracks-2015.parquet') t
    SEMI JOIN (SELECT SID FROM read_parquet('https://data.source.coop/portolan-mirrors/ibtracs/track-points/2010s/2015/track-points-2015.parquet') WHERE SUBBASIN = 'CP') USING (SID)
    ORDER BY t.START_TIME;

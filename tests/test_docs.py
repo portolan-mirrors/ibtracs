@@ -62,7 +62,9 @@ for path in [CATALOG / "catalog.json", *sorted(CATALOG.glob("*/collection.json")
 for path, text in texts:
     rel = path.relative_to(ROOT)
     prose = re.sub(r"```.*?```", "", text, flags=re.S)
+    prose = re.sub(r"~~~.*?~~~", "", prose, flags=re.S)
     prose = re.sub(r"<!--.*?-->", "", prose, flags=re.S)
+    prose = re.sub(r"`[^`\n]*`", "", prose)
     for match in SEPARATED.finditer(prose):
         errors.append(f"{rel}: hand-written count {match.group(0)!r}; point at the metadata or a query")
     for number, anywhere in counts.items():

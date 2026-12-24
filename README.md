@@ -89,9 +89,11 @@ repository secret is involved.
 
 A metadata or documentation change merged to `main` can be published from a
 maintainer's machine with source-coop CLI credentials. `--tracked` publishes
-only the files git tracks, never anything a local build generated; the
-preflight refuses if a file they reference is not already in the bucket at
-its recorded size (and, where a local copy exists, with the same bytes).
+only paths git tracks (as they are in the working tree, so publish from a
+clean checkout of `main`), never a file only a local build generated. The
+preflight refuses if a file they reference is not in the bucket at its
+recorded size, or, where a local copy exists, differs from it: by checksum,
+and by MD5 for objects uploaded in one part; above 64 MiB only by size.
 A change that touches item JSON or `items.parquet` goes through the sync
 workflow instead:
 
@@ -120,8 +122,9 @@ runs daily at 09:37 UTC:
    request) and runs `tools/build.py --archive`. Each season's rows are hashed; unchanged seasons rebuild
    byte-identical. A changed season that held no provisional rows is first
    downloaded from the bucket, checked against its recorded sha256 and kept as
-   `versions/<date>.parquet`, an `archive` asset on its item. Provisional
-   seasons are replaced in place. The full gates run on the new build. Then the
+   `versions/<time>.parquet`, an `archive` asset on its item, where `<time>`
+   is when that version became current. Provisional seasons are replaced in
+   place. The full gates run on the new build. Then the
    OIDC role publishes the archives, the large changed files, and the rest, and
    the documented queries run against the bucket.
 3. **commit**: the new `state/partitions.json` and changed tracked JSON and
@@ -129,6 +132,11 @@ runs daily at 09:37 UTC:
    bucket was published.
 4. **report**: a failure opens or updates one "Scheduled sync failed" issue
    with recovery steps.
+
+Archives keep what NCEI superseded. A fix to this mirror's own conversion is
+republished in place and described in its commit: on 2026-12-24, before
+registration, storm-tracks lines in 65 seasons were rebuilt to cut tracks
+correctly at the antimeridian, and the earlier files were not archived.
 
 [`docs-check.yml`](.github/workflows/docs-check.yml) runs weekly: every
 documented query and claim check against the bucket, and the published JSON
