@@ -64,7 +64,9 @@ for path, text in texts:
     prose = re.sub(r"```.*?```", "", text, flags=re.S)
     prose = re.sub(r"~~~.*?~~~", "", prose, flags=re.S)
     prose = re.sub(r"<!--.*?-->", "", prose, flags=re.S)
-    prose = re.sub(r"`[^`\n]*`", "", prose)
+    # Counts are checked in inline code too (a reader sees them); links are
+    # looked for only outside it (a link in backticks does not render).
+    rendered = re.sub(r"`[^`\n]*`", "", prose)
     for match in SEPARATED.finditer(prose):
         errors.append(f"{rel}: hand-written count {match.group(0)!r}; point at the metadata or a query")
     for number, anywhere in counts.items():
@@ -76,7 +78,7 @@ for path, text in texts:
     if path.name == "README.md":
         # In the rendered text: not in a code block or an HTML comment.
         for label, href in nav_targets(path).items():
-            if f"[{label}]({href})" not in prose:
+            if f"[{label}]({href})" not in rendered:
                 errors.append(f"{rel}: no navigation link [{label}]({href})")
 
 if errors:

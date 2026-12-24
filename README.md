@@ -133,10 +133,13 @@ runs daily at 09:37 UTC:
 4. **report**: a failure opens or updates one "Scheduled sync failed" issue
    with recovery steps.
 
-Archives keep what NCEI superseded. A fix to this mirror's own conversion is
-republished in place and described in its commit: on 2026-12-24, before
-registration, storm-tracks lines in 65 seasons were rebuilt to cut tracks
-correctly at the antimeridian, and the earlier files were not archived.
+The build hashes the rows it writes, geometry included, so it cannot tell an
+NCEI revision from a change to this mirror's own conversion: after a
+conversion change, the next sync archives every final season whose output
+changed. The one exception is history: on 2026-12-24, before registration,
+storm-tracks lines in 65 seasons were rebuilt locally without `--archive` to
+cut tracks correctly at the antimeridian, so the earlier files, published for
+a few hours, were not archived.
 
 [`docs-check.yml`](.github/workflows/docs-check.yml) runs weekly: every
 documented query and claim check against the bucket, and the published JSON
