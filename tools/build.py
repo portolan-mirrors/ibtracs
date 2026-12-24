@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build the catalog from NCEI's IBTrACS CSV.
 
-    python3 tools/build.py --csv path/to/ibtracs.ALL.list.v04r01.csv   # full build
-    python3 tools/build.py                 # full build, downloads the CSV first
+    python3 tools/build.py --state-out S --csv path/to/ibtracs.ALL.list.v04r01.csv
+    python3 tools/build.py --state-out S   # full build, downloads the CSV first
     python3 tools/build.py --no-data       # STAC only, from state/partitions.json
 
 A full build writes, under catalog/ (git ignores all of it):
@@ -11,7 +11,9 @@ A full build writes, under catalog/ (git ignores all of it):
     <collection>/<collection>.pmtiles                              all seasons
 
 and records each season's measured facts (rows, extent, time span, size,
-sha256, content hash) in state/partitions.json, which git tracks.
+sha256, content hash) in the candidate state file S. state/partitions.json,
+which git tracks, describes what is published; the sync workflow copies S
+over it only after publishing, and a full build refuses to write it.
 
 Both modes then write the STAC from that state file: the item per season,
 the decade subcatalogs and their docs, items.parquet, collection.json and the
@@ -94,33 +96,35 @@ def fetch(url: str, dest: Path) -> None:
 # --------------------------------------------------------------------- data
 
 
-def archive_previous(coll: str, season: int, old: dict, label: str) -> dict:
+def archive_previous(coll: str, season: int, old: dict, label: str, new_checksum: str) -> dict:
     """Keep the published file of a season, as recorded in old, under versions/.
 
-    The archive is uploaded before the current file is replaced, so a retry
-    after a publish that failed half way can find the current file already
-    replaced. The label depends only on old (see revise), so the retry first
-    looks for the archive it uploaded the last time, and otherwise downloads
-    the current file. Either must match old's checksum.
+    The published file is normally the recorded version, and becomes the
+    archive. On a retry after a publish that failed half way, it can already
+    be this build's file (new_checksum); then the archive uploaded last time
+    (its label depends only on old, see revise) must be in the bucket. Any
+    other published bytes are a version no state recorded, and the build
+    stops rather than overwrite it.
     """
     rel = f"{coll}/{decade(season)}/{season}/{data_name(coll, season)}"
     archived = f"{coll}/{decade(season)}/{season}/versions/{label}.parquet"
     dest = CATALOG / archived
     dest.parent.mkdir(parents=True, exist_ok=True)
-    for source in (archived, rel):
+    fetch(f"{cd.PUBLIC_BASE}/{rel}", dest)
+    current = sha256_file(dest)
+    if current == new_checksum:
         try:
-            fetch(f"{cd.PUBLIC_BASE}/{source}", dest)
+            fetch(f"{cd.PUBLIC_BASE}/{archived}", dest)
         except urllib.error.HTTPError as exc:
-            if exc.code == 404 and source == archived:
-                continue
-            raise
-        if sha256_file(dest) == old["checksum"]:
-            break
-    else:
+            dest.unlink(missing_ok=True)
+            raise RuntimeError(f"{rel} already holds this build's file but {archived} is not in "
+                               "the bucket; the recorded version is lost. Stop and find it.") from exc
+        current = sha256_file(dest)
+    if current != old["checksum"]:
         dest.unlink()
         raise RuntimeError(
-            f"{rel}: neither the published file nor {archived} matches the recorded "
-            "checksum; something outside this build wrote to the bucket. Stop and find it."
+            f"{rel}: the bucket holds a version that state/partitions.json does not record "
+            "(neither the recorded file nor this build). Stop and find it before publishing."
         )
     return {"label": label, "size": dest.stat().st_size, "checksum": old["checksum"],
             "hash": old["hash"], "rows": old["rows"], "start": old["start"], "end": old["end"]}
@@ -173,7 +177,7 @@ def build_data(csv_path: Path, upstream: dict, state: dict, archive: bool) -> di
             facts["hash"] = ibtracs.row_hash(con, spec["table"], season)
             facts.update(size=dest.stat().st_size, checksum=sha256_file(dest))
             versions, changed = revise(old, facts["hash"], archive,
-                                       lambda label: archive_previous(coll, season, old, label))
+                                       lambda label: archive_previous(coll, season, old, label, facts["checksum"]))
             if changed:
                 changed_any = True
                 facts["content_updated"] = stamp
@@ -293,8 +297,9 @@ def make_item(coll: str, season: int, facts: dict) -> dict:
             "href": f"./versions/{version['label']}.parquet",
             "type": PARQUET,
             "roles": ["archive"],
-            "title": f"Season {season} as published before the {version['label']} sync",
-            "description": "The file this item published before NCEI revised the season. Never rewritten.",
+            "title": f"Season {season} as published from {version['label']} until a later revision",
+            "description": "The file this item published from the time in its label until NCEI revised "
+                           "the season. Never rewritten.",
             "file:size": version["size"],
             "file:checksum": version["checksum"],
             "table:row_count": version["rows"],

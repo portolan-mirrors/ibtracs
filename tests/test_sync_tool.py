@@ -78,6 +78,14 @@ if on is not None and on.geom_type == "MultiLineString":
     check(abs(on.geoms[1].coords[-1][0] - (180.3 - 360)) < 1e-9, f"180.3 maps to -179.7: {on}")
 touch = ibtracs._wrap_line([179.8, 180.0, 179.9], [1.0, 2.0, 3.0])
 check(touch is not None and touch.geom_type == "LineString", f"touching 180 and turning back stays whole: {touch}")
+along = ibtracs._wrap_line([179.9, 180.0, 180.0, 179.9], [1.0, 2.0, 3.0, 4.0])
+check(along is not None and along.geom_type == "LineString"
+      and [x for x, _ in along.coords] == [179.9, 180.0, 180.0, 179.9],
+      f"a track that runs along 180 and turns back stays whole on its side: {along}")
+along_east = ibtracs._wrap_line([180.0, 180.0, 180.5], [1.0, 2.0, 3.0])
+check(along_east is not None and along_east.geom_type == "LineString"
+      and [x for x, _ in along_east.coords] == [-180.0, -180.0, -179.5],
+      f"a track that starts along 180 takes the side it moves to: {along_east}")
 west = ibtracs._wrap_line([-170.0, -180.0, -185.0], [1.0, 2.0, 3.0])
 check(west is not None and west.geom_type == "MultiLineString"
       and west.geoms[1].coords[-1] == (175.0, 3.0), f"a westward crossing through -180: {west}")
@@ -120,16 +128,15 @@ try:
 except RuntimeError:
     pass
 
-# A retry after a half-finished publish: the archive is already in the
-# bucket and the current file already replaced. archive_previous must take
-# the archive, not refuse the replaced file.
+# archive_previous against a fake bucket: a first run archives the recorded
+# file; a retry after a half-finished publish (current already replaced by
+# this build) takes the archive it uploaded; anything else stops the build.
 import tempfile  # noqa: E402
 
 with tempfile.TemporaryDirectory() as tmp:
-    served = {
-        "track-points/1990s/1990/versions/2026-12-20T090000Z.parquet": b"old bytes",
-        "track-points/1990s/1990/track-points-1990.parquet": b"new bytes",
-    }
+    current = "track-points/1990s/1990/track-points-1990.parquet"
+    archive = "track-points/1990s/1990/versions/2026-12-20T090000Z.parquet"
+    served: dict[str, bytes] = {}
 
     def fake_fetch(url: str, dest: Path) -> None:
         import urllib.error
@@ -139,25 +146,32 @@ with tempfile.TemporaryDirectory() as tmp:
             raise urllib.error.HTTPError(url, 404, "Not Found", None, None)
         dest.write_bytes(served[rel])
 
+    def digest(data: bytes) -> str:
+        probe = Path(tmp) / "probe"
+        probe.write_bytes(data)
+        return build.sha256_file(probe)
+
     real_fetch, real_catalog = build.fetch, build.CATALOG
     build.fetch, build.CATALOG = fake_fetch, Path(tmp)
     try:
-        probe = Path(tmp) / "probe"
-        probe.write_bytes(b"old bytes")
-        old_sum = build.sha256_file(probe)
-        old = {**final, "checksum": old_sum, "rows": 1, "start": "a", "end": "b"}
-        entry = build.archive_previous("track-points", 1990, old, "2026-12-20T090000Z")
-        check(entry["checksum"] == old_sum, "a retry reuses the archive it already uploaded")
-        del served["track-points/1990s/1990/versions/2026-12-20T090000Z.parquet"]
-        served["track-points/1990s/1990/track-points-1990.parquet"] = b"old bytes"
-        entry = build.archive_previous("track-points", 1990, old, "2026-12-20T090000Z")
-        check(entry["checksum"] == old_sum, "a first run archives the current published file")
-        served["track-points/1990s/1990/track-points-1990.parquet"] = b"tampered"
-        try:
-            build.archive_previous("track-points", 1990, old, "2026-12-20T090000Z")
-            errors.append("a published file that matches nothing recorded must stop the build")
-        except RuntimeError:
-            pass
+        old = {**final, "checksum": digest(b"A"), "rows": 1, "start": "a", "end": "b"}
+        new_sum = digest(b"C")
+
+        def attempt() -> str:
+            try:
+                build.archive_previous("track-points", 1990, old, "2026-12-20T090000Z", new_sum)
+                return "ok"
+            except RuntimeError:
+                return "stopped"
+
+        served = {current: b"A"}
+        check(attempt() == "ok", "a first run archives the recorded published file")
+        served = {current: b"C", archive: b"A"}
+        check(attempt() == "ok", "a retry reuses the archive it already uploaded")
+        served = {current: b"C"}
+        check(attempt() == "stopped", "a replaced file with no archive stops the build")
+        served = {current: b"B", archive: b"A"}
+        check(attempt() == "stopped", "an unrecorded version in the bucket stops the build, not overwritten")
     finally:
         build.fetch, build.CATALOG = real_fetch, real_catalog
 
@@ -241,11 +255,15 @@ second[schema.COLUMNS.index("LAT")], second[schema.COLUMNS.index("LON")] = "10.1
 good = fixture([schema.COLUMNS, units, observation("2000001N10310", "2000-01-01 00:00:00"), second])
 bad = fixture([schema.COLUMNS, observation("2000001N10310", "2000-01-01 00:00:00"),
                observation("2000001N10310", "2000-01-01 03:00:00")])
+import duckdb  # noqa: E402
+
 try:
-    con = ibtracs.connect()
-except Exception as exc:  # noqa: BLE001 - no network for the spatial extension
-    con = None
-    print(f"note: CSV fixture tests skipped; DuckDB spatial is not available ({exc})")
+    duckdb.connect().execute("INSTALL spatial")
+    spatial = True
+except duckdb.IOException as exc:  # no network and no cached extension
+    spatial = False
+    print(f"note: CSV fixture tests skipped; DuckDB spatial cannot be installed ({exc})")
+con = ibtracs.connect() if spatial else None
 if con is not None:
     try:
         check(ibtracs.load_points(con, good) == 2, "both observations load, from a path with an apostrophe")
