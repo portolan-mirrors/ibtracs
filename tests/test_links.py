@@ -19,7 +19,6 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CATALOG = ROOT / "catalog"
 sys.path.insert(0, str(ROOT / "tools"))
 
 from publish import load_config  # noqa: E402
@@ -47,9 +46,6 @@ def archive_problem(rel: str, asset: dict) -> str:
     """'' if the archived object answers at public_base with its recorded size."""
     import urllib.request
 
-    import yaml
-
-    config = yaml.safe_load((ROOT / "catalog.publish.yaml").read_text())
     url = f"{config['public_base'].rstrip('/')}/{rel}"
     try:
         request = urllib.request.Request(url, method="HEAD")
@@ -121,7 +117,7 @@ for path in documents:
         if "archive" in asset.get("roles", []):
             # An archived version is immutable and lives only in the bucket;
             # a fresh checkout does not hold it. It must answer there.
-            target = (path.parent / href).resolve().relative_to(CATALOG.resolve())
+            target = (path.parent / href).resolve().relative_to(BASE.resolve())
             problem = archive_problem(target.as_posix(), asset)
             if problem:
                 errors.append(f"{rel_path}: asset {key} -> {href}: {problem}")

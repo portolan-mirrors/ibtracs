@@ -28,6 +28,7 @@ from publish import (  # noqa: E402
     collect_uploads,
     content_type_for,
     is_unchanged,
+    missing_targets,
     split_s3_uri,
     unedited_sentinels,
     upload_all,
@@ -380,6 +381,54 @@ with tempfile.TemporaryDirectory() as tmp:
     with redirect_stdout(out), redirect_stderr(err):
         failed = upload_all(sess, "a-bucket", one)
     check(failed == ["p/r.json"], "a persistent 524 eventually gives up")
+
+# --- the preflight: every target resolves once this run is published ----
+with tempfile.TemporaryDirectory() as tmp:
+    import json as _json
+
+    base = Path(tmp) / "catalog"
+    data = write(base / "c/1990s/1990/c-1990.parquet", "rows")
+    digest = "1220" + hashlib.sha256(b"rows").hexdigest()
+    write(base / "c/c.pmtiles", "tiles")
+    write(base / "c/collection.json", _json.dumps({
+        "type": "Collection",
+        "links": [{"rel": "pmtiles", "href": "./c.pmtiles"}],
+        "assets": {"data": {"href": "./1990s/1990/c-1990.parquet",
+                            "file:size": 4, "file:checksum": digest}},
+    }))
+    every = {"c/collection.json", "c/1990s/1990/c-1990.parquet", "c/c.pmtiles"}
+
+    def run(selected=None, remote=None) -> list[str]:
+        return missing_targets(base, "https://example.invalid", strict=True,
+                               remote=remote, selected=selected)
+
+    check(run() == [], f"a full local tree resolves: {run()}")
+    check(run(every) == [], "uploading everything resolves")
+
+    # --include '*.json': the parquet and tiles are not uploaded, so they
+    # must already be in the bucket at the recorded size.
+    meta = {"c/collection.json"}
+    check(len(run(meta, {})) == 2, f"metadata alone, empty bucket: {run(meta, {})}")
+    published = {"c/1990s/1990/c-1990.parquet": 4, "c/c.pmtiles": 5}
+    check(run(meta, published) == [], f"metadata alone, data published: {run(meta, published)}")
+    truncated = {"c/1990s/1990/c-1990.parquet": 3, "c/c.pmtiles": 5}
+    check(any("3 bytes" in p for p in run(meta, truncated)), "a truncated remote parquet is refused")
+    empty = {"c/1990s/1990/c-1990.parquet": 4, "c/c.pmtiles": 0}
+    check(any("empty" in p for p in run(meta, empty)), "an empty remote tileset is refused")
+
+    # A fresh clone: the data file is absent locally and present remotely.
+    data.unlink()
+    check(run(None, published) == [], "a fresh clone resolves against the bucket")
+    check(run(None, {}) != [], "a fresh clone with an empty bucket is refused")
+
+    # A stale local file is caught by its checksum.
+    write(base / "c/1990s/1990/c-1990.parquet", "ROWS")
+    check(any("checksum" in p for p in run()), "a stale local file is refused")
+
+    # An archive-only phase checks no STAC document, so unrelated
+    # metadata does not block it.
+    check(run({"c/1990s/1990/versions/2026-01-01.parquet"}, {}) == [],
+          "an archive-only upload is not blocked by unrelated metadata")
 
 if errors:
     print("\n".join(f"error  {e}" for e in errors))

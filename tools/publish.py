@@ -194,25 +194,33 @@ def collect_uploads(config: dict[str, str], root: Path = ROOT) -> list[Upload]:
 
 
 def missing_targets(base: Path, public_base: str = "", strict: bool = True,
-                    remote: dict[str, int] | None = None) -> list[str]:
+                    remote: dict[str, int] | None = None,
+                    selected: set[str] | None = None) -> list[str]:
     """Relative hrefs of the STAC under base that would not resolve once published.
 
-    A target must be a publishable file inside base: collect_uploads skips
-    dotfiles and never leaves base. A collection asset with file:checksum
-    must match it, so a stale generated index cannot publish beside new
-    metadata. An asset with the archive role is an immutable earlier version
-    that lives only in the bucket; it must answer at public_base instead.
-    When strict is false (a dry run), an archive that cannot be checked is
-    reported as a note, not a problem.
+    ``selected`` is the set of paths (relative to base) this run uploads;
+    None means every publishable file. Only the STAC documents in it are
+    checked, and a target resolves when it is selected (a publishable file
+    inside base, matching its file:checksum if it has one) or already in the
+    bucket: ``remote`` maps published paths to sizes, and a remote data asset
+    must have the file:size its asset records. A rel:pmtiles link has no
+    recorded size, so the remote tileset must merely be non-empty. An asset
+    with the archive role is an immutable earlier version that lives only in
+    the bucket; it must answer at public_base. When strict is false (a dry
+    run), an archive that cannot be checked is reported as a note, not a
+    problem.
     """
     import json
     import urllib.request
 
     root = base.resolve()
+    remote = remote or {}
     problems = []
     for path in sorted(base.rglob("*.json")):
         rel = path.relative_to(base)
         if any(part.startswith(".") for part in rel.parts) or "styles" in rel.parts:
+            continue
+        if selected is not None and rel.as_posix() not in selected:
             continue
         try:
             doc = json.loads(path.read_text())
@@ -220,9 +228,9 @@ def missing_targets(base: Path, public_base: str = "", strict: bool = True,
             continue
         if not isinstance(doc, dict) or doc.get("type") not in {"Catalog", "Collection", "Feature"}:
             continue
-        targets = [(link.get("href", ""), None) for link in doc.get("links", [])]
-        targets += [(a.get("href", ""), a) for a in (doc.get("assets") or {}).values()]
-        for href, asset in targets:
+        targets = [(link.get("href", ""), None, link.get("rel")) for link in doc.get("links", [])]
+        targets += [(a.get("href", ""), a, None) for a in (doc.get("assets") or {}).values()]
+        for href, asset, rel_type in targets:
             if not href or "://" in href or href.startswith(("#", "mailto:")):
                 continue
             target = (path.parent / href).resolve()
@@ -231,8 +239,9 @@ def missing_targets(base: Path, public_base: str = "", strict: bool = True,
                 problems.append(f"{where} (outside {base.name}/)")
                 continue
             target_rel = target.relative_to(root)
+            key = target_rel.as_posix()
             if asset is not None and "archive" in asset.get("roles", []) and not target.exists():
-                url = f"{public_base.rstrip('/')}/{target_rel.as_posix()}"
+                url = f"{public_base.rstrip('/')}/{key}"
                 try:
                     request = urllib.request.Request(url, method="HEAD")
                     with urllib.request.urlopen(request, timeout=60) as response:
@@ -246,20 +255,18 @@ def missing_targets(base: Path, public_base: str = "", strict: bool = True,
                         print(f"note: could not check {where} in the bucket ({exc}); "
                               "a confirmed publish will", file=sys.stderr)
                 continue
-            if (not target.exists() and asset is not None and remote is not None
-                    and asset.get("file:size") is not None
-                    and remote.get(target_rel.as_posix()) == asset["file:size"]):
-                # A data file this checkout does not hold (a metadata-only
-                # publish from a fresh clone) is fine when the bucket already
-                # has it at the size the metadata records. A file that is
-                # rebuilt locally is checked against its checksum below.
-                continue
-            if (not target.exists() and asset is None and remote is not None
-                    and target.suffix == ".pmtiles" and target_rel.as_posix() in remote):
-                # The rel:pmtiles link: the tileset is already published.
-                continue
-            if not target.is_file() or not is_publishable(target_rel):
-                problems.append(f"{where} (missing or not publishable)")
+            uploading = target.is_file() and is_publishable(target_rel) and (
+                selected is None or key in selected)
+            if not uploading:
+                # Not part of this upload: it must already be in the bucket.
+                if key in remote:
+                    if asset is not None and asset.get("file:size") not in (None, remote[key]):
+                        problems.append(f"{where} (the bucket holds {remote[key]} bytes, "
+                                        f"not {asset['file:size']})")
+                    elif asset is None and rel_type == "pmtiles" and remote[key] <= 0:
+                        problems.append(f"{where} (the published tileset is empty)")
+                    continue
+                problems.append(f"{where} (missing or not publishable, and not in the bucket)")
                 continue
             expected = asset.get("file:checksum") if asset is not None else None
             if expected and expected.startswith("1220"):
@@ -507,30 +514,13 @@ def main() -> int:
         return 1
 
     bucket, prefix = split_s3_uri(config["write_prefix"])
-    index = {} if args.force else remote_index(bucket, prefix, config)
     strip = len(prefix) + 1 if prefix else 0
-    remote_sizes = {key[strip:]: size for key, (size, _etag) in index.items()}
-    missing = missing_targets(ROOT / config["publish_dir"], config["public_base"],
-                              strict=args.confirm, remote=remote_sizes)
-    if missing:
-        # Item JSON, season GeoParquet, items.parquet and the PMTiles are generated and
-        # ignored by git, so a fresh checkout lacks them. Publishing its
-        # metadata would point readers at objects that are not there.
-        print("refusing to publish: these targets would not resolve "
-              "(run tools/build.py first, or publish the data):", file=sys.stderr)
-        for line in missing[:20]:
-            print(f"  {line}", file=sys.stderr)
-        if len(missing) > 20:
-            print(f"  ... and {len(missing) - 20} more", file=sys.stderr)
-        return 1
     uploads = collect_uploads(config)
     if args.include:
         # A phase of a publish: the sync uploads new archived versions first
         # and replaces the current indexes only once those succeeded.
         import fnmatch
 
-        _, key_prefix = split_s3_uri(config["write_prefix"])
-        strip = len(key_prefix) + 1 if key_prefix else 0
         uploads = [u for u in uploads
                    if any(fnmatch.fnmatch(u.key[strip:], g) for g in args.include)]
         if not uploads:
@@ -539,6 +529,27 @@ def main() -> int:
     if not uploads:
         print(f"nothing under {config['publish_dir']}/ to publish",
               file=sys.stderr)
+        return 1
+
+    # --force skips the listing for the change check, but the preflight
+    # still needs to know what the bucket holds when a run uploads only part
+    # of the tree.
+    index = remote_index(bucket, prefix, config) if (not args.force or args.include) else {}
+    remote_sizes = {key[strip:]: size for key, (size, _etag) in index.items()}
+    selected = {u.key[strip:] for u in uploads}
+    missing = missing_targets(ROOT / config["publish_dir"], config["public_base"],
+                              strict=args.confirm, remote=remote_sizes, selected=selected)
+    if missing:
+        # Item JSON, season GeoParquet, items.parquet and the PMTiles are
+        # generated and ignored by git, so a fresh checkout lacks them.
+        # Publishing its metadata would point readers at objects that are
+        # not there.
+        print("refusing to publish: these targets would not resolve "
+              "(run tools/build.py first, or publish the data):", file=sys.stderr)
+        for line in missing[:20]:
+            print(f"  {line}", file=sys.stderr)
+        if len(missing) > 20:
+            print(f"  ... and {len(missing) - 20} more", file=sys.stderr)
         return 1
 
     changed = [u for u in uploads if args.force or not is_unchanged(u, index)]
