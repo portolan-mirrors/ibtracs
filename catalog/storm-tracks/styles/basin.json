@@ -1,0 +1,68 @@
+{
+  "version": 8,
+  "name": "Storm tracks by genesis basin",
+  "metadata": {
+    "description": "BASIN of the first point: NA North Atlantic, EP Eastern North Pacific, WP Western North Pacific, NI North Indian, SI South Indian, SP Southern Pacific, SA South Atlantic."
+  },
+  "sources": {
+    "ibtracs": {
+      "type": "vector",
+      "url": "pmtiles://../storm-tracks.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 8,
+      "attribution": "IBTrACS v04r01, NOAA NCEI (US public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "tracks",
+      "type": "line",
+      "source": "ibtracs",
+      "source-layer": "storm_tracks",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "BASIN"
+          ],
+          "NA",
+          "#1b9e77",
+          "EP",
+          "#d95f02",
+          "WP",
+          "#7570b3",
+          "NI",
+          "#e7298a",
+          "SI",
+          "#66a61e",
+          "SP",
+          "#e6ab02",
+          "SA",
+          "#a6761d",
+          "#9e9e9e"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.6,
+          4,
+          1.2,
+          8,
+          2.5
+        ],
+        "line-opacity": 0.8
+      }
+    }
+  ]
+}

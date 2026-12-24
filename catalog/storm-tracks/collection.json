@@ -1,0 +1,511 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://schemas.portolan-sdi.org/incubating/partition/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json"
+  ],
+  "id": "storm-tracks",
+  "title": "IBTrACS storm tracks: one line per storm with lifetime summary",
+  "description": "One line per storm (SID) in IBTrACS v04r01, drawn through the storm's track points in time order and cut at the antimeridian, with lifetime summaries computed from the points: peak wind, lowest pressure, highest Saffir-Simpson category, genesis basin, start and end time, and whether any point made landfall. Built by this mirror from the same CSV as [track-points](../track-points/collection.json); NCEI also publishes line shapefiles, which this collection does not copy. Storms with only one distinct position have no line and appear only in track-points. PROVISIONAL marks storms whose track is still real-time data. One GeoParquet file per SEASON; seasons are grouped by decade. See [README](README.md) and [AGENTS.md](AGENTS.md).",
+  "license": "other",
+  "keywords": [
+    "tropical cyclone",
+    "best track",
+    "storm tracks",
+    "hurricane",
+    "typhoon",
+    "IBTrACS",
+    "NOAA",
+    "NCEI"
+  ],
+  "providers": [
+    {
+      "name": "NOAA National Centers for Environmental Information (NCEI)",
+      "description": "Produces IBTrACS by merging the best track data of the WMO regional centres and other agencies.",
+      "roles": [
+        "producer",
+        "licensor",
+        "processor"
+      ],
+      "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Converts the NCEI CSV to GeoParquet and PMTiles and keeps the copy current.",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/ibtracs",
+      "email": "nissim@radiant.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -68.5,
+          180.0,
+          83.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1842-10-25T03:00:00Z",
+          "2026-12-20T12:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-24T21:51:27Z",
+  "ibtracs:source_updated": "2026-12-22T09:49:53Z",
+  "ibtracs:provisional_seasons": [
+    2026,
+    2027
+  ],
+  "ibtracs:skipped_single_position_storms": 86,
+  "sci:citation": "Gahtan, J., K. R. Knapp, C. J. Schreck, H. J. Diamond, J. P. Kossin, M. C. Kruk, 2024: International Best Track Archive for Climate Stewardship (IBTrACS) Project, Version 4r01. NOAA National Centers for Environmental Information. doi:10.25921/82ty-9e16",
+  "sci:doi": "10.25921/82ty-9e16",
+  "partition:scheme": "directory",
+  "partition:strategy": "temporal",
+  "partition:keys": [
+    {
+      "name": "SEASON",
+      "type": "int32",
+      "description": "Storm season; the directory below the decade group is the season year."
+    }
+  ],
+  "partition:file_count": 180,
+  "partition:glob": "s3://us-west-2.opendata.source.coop/portolan-mirrors/ibtracs/storm-tracks/*/*/storm-tracks-*.parquet",
+  "table:primary_geometry": "geometry",
+  "table:row_count": 13555,
+  "table:columns": [
+    {
+      "name": "SID",
+      "type": "string",
+      "description": "Storm identifier, as in the track points. Join key to track-points."
+    },
+    {
+      "name": "SEASON",
+      "type": "int32",
+      "description": "Season of the storm, as in the track points (Southern Hemisphere storms after 1 July count in the next year)."
+    },
+    {
+      "name": "NUMBER",
+      "type": "int32",
+      "description": "Cardinal number of the system for that season, as in the track points."
+    },
+    {
+      "name": "NAME",
+      "type": "string",
+      "description": "Storm name as in the track points; UNNAMED when no agency gave one."
+    },
+    {
+      "name": "BASIN",
+      "type": "string",
+      "description": "Basin of the first point of the track (genesis basin). Codes as in the track points."
+    },
+    {
+      "name": "SUBBASIN",
+      "type": "string",
+      "description": "Sub-basin of the first point of the track. Codes as in the track points."
+    },
+    {
+      "name": "BASINS",
+      "type": "string",
+      "description": "Every basin the track entered, comma-separated in order of first entry."
+    },
+    {
+      "name": "TRACK_TYPE",
+      "type": "string",
+      "description": "TRACK_TYPE of the storm's points (one value per storm in this release; the build fails if a storm mixes types). Spur tracks should usually be left out of storm counts."
+    },
+    {
+      "name": "PROVISIONAL",
+      "type": "boolean",
+      "description": "True when TRACK_TYPE is PROVISIONAL, PROVISIONAL_spur, US-PROVISIONAL or US-PROVISIONAL_spur: real-time data that NCEI replaces after reanalysis."
+    },
+    {
+      "name": "USA_ATCF_ID",
+      "type": "string",
+      "description": "First non-null USA_ATCF_ID of the storm's points."
+    },
+    {
+      "name": "START_TIME",
+      "type": "timestamp",
+      "description": "Earliest ISO_TIME of the storm's points, UTC."
+    },
+    {
+      "name": "END_TIME",
+      "type": "timestamp",
+      "description": "Latest ISO_TIME of the storm's points, UTC."
+    },
+    {
+      "name": "POINT_COUNT",
+      "type": "int32",
+      "description": "Number of track points (rows in track-points) for the storm."
+    },
+    {
+      "name": "WMO_WIND_MAX",
+      "type": "double",
+      "description": "Maximum WMO_WIND over the storm's points, knots. Mixes averaging periods between agencies; see WMO_WIND."
+    },
+    {
+      "name": "WMO_PRES_MIN",
+      "type": "double",
+      "description": "Minimum WMO_PRES over the storm's points, mb."
+    },
+    {
+      "name": "USA_WIND_MAX",
+      "type": "double",
+      "description": "Maximum USA_WIND over the storm's points, knots (1-minute mean). The most consistent global wind column, but absent for many storms before the satellite era."
+    },
+    {
+      "name": "USA_PRES_MIN",
+      "type": "double",
+      "description": "Minimum USA_PRES over the storm's points, mb."
+    },
+    {
+      "name": "USA_SSHS_MAX",
+      "type": "int32",
+      "description": "Maximum USA_SSHS over the storm's points (-5 to 5); 1 to 5 are Saffir-Simpson categories. Codes as in the track points."
+    },
+    {
+      "name": "LANDFALL",
+      "type": "boolean",
+      "description": "True when any point has LANDFALL = 0 (landfall within 3 hours of that point)."
+    },
+    {
+      "name": "DIST2LAND_MIN",
+      "type": "double",
+      "description": "Minimum DIST2LAND over the storm's points, km."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "LineString through the storm's positions in time order, or a MultiLineString when the track crosses the antimeridian, WKB, OGC:CRS84. Added by this mirror."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Bounding box of the geometry (xmin, ymin, xmax, ymax), the GeoParquet 1.1 covering column; filter on it to skip row groups. Added by this mirror."
+    }
+  ],
+  "assets": {
+    "items": {
+      "href": "./items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "collection-mirror"
+      ],
+      "title": "Every season item as stac-geoparquet",
+      "description": "One row per season item, with its properties and the href, size and checksum of its GeoParquet file. Rebuilt by tools/build.py from the item JSON, which stays normative.",
+      "file:size": 34270,
+      "file:checksum": "1220e6d2ac571e198ec9f4fb1192390934cb871f7a9e6459f5f7905c95170d557c05"
+    },
+    "source": {
+      "href": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv",
+      "type": "text/csv",
+      "roles": [
+        "source"
+      ],
+      "title": "ibtracs.ALL.list.v04r01.csv (NCEI)",
+      "description": "The NCEI CSV this collection was converted from, at its original location. NCEI rewrites it in place; file:size and file:checksum describe the copy the last sync read (ibtracs:source_updated is its Last-Modified time).",
+      "file:size": 333395586,
+      "file:checksum": "12208fd2304b72febfee7d357c92b32df6661aa7336f69c4db2afb48110db95c62bb"
+    },
+    "column-documentation": {
+      "href": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/doc/IBTrACS_v04r01_column_documentation.pdf",
+      "type": "application/pdf",
+      "roles": [
+        "metadata"
+      ],
+      "title": "IBTrACS v04r01 column documentation (NCEI)",
+      "description": "NCEI's description of every CSV column, with units and code lists. The source of every table:columns description here.",
+      "file:size": 67666,
+      "file:checksum": "1220b78b8d0a712408766ec76991172dd73095cf60efcfa53c4dfc8196ad170c8d34"
+    },
+    "technical-details": {
+      "href": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/doc/IBTrACS_version4r01_Technical_Details.pdf",
+      "type": "application/pdf",
+      "roles": [
+        "metadata"
+      ],
+      "title": "IBTrACS v04r01 technical details (NCEI)",
+      "description": "NCEI's account of sources, provisional data, uncertainty and caveats for use.",
+      "file:size": 675292,
+      "file:checksum": "122019a22e4debcb71f1e5745e10cd11475d081c85c67e7eccfea9f8f365172dbd6e"
+    },
+    "change-log": {
+      "href": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/doc/IBTrACS_v04r01_change_log.txt",
+      "type": "text/plain",
+      "roles": [
+        "metadata"
+      ],
+      "title": "IBTrACS v04r01 change log (NCEI)",
+      "description": "Dates when NCEI added agency best track data or fixed bugs. A change here usually rewrites some seasons.",
+      "file:size": 2048,
+      "file:checksum": "122006b0924ca9ad8c4b8a1695118c4b2cbdaeb2cd1381cb83db481630b158504588"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "IBTrACS storm tracks in the default style",
+      "description": "Every season over a basemap in the default style, rendered by tools/thumbnail.sh.",
+      "file:size": 944885,
+      "file:checksum": "1220a12e1b4cecbb733297fedc5fd0a0d3d78698f619ab483701d2ee0e9e668eaa2c"
+    },
+    "style-peak-category": {
+      "href": "./styles/peak-category.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "title": "Storm tracks by peak Saffir-Simpson category (USA_SSHS_MAX)",
+      "description": "Each track coloured by the highest USA_SSHS any of its points reached: dark purple for tropical depressions to pale yellow for category 5; greys for systems never classed tropical.",
+      "file:size": 1575,
+      "file:checksum": "12203beebc80d7d0dab7bbc3c0c6dc838e53f046d23af6d555dc0e17b3fb12166e08"
+    },
+    "style-basin": {
+      "href": "./styles/basin.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Storm tracks by genesis basin",
+      "description": "BASIN of the first point: NA North Atlantic, EP Eastern North Pacific, WP Western North Pacific, NI North Indian, SI South Indian, SP Southern Pacific, SA South Atlantic.",
+      "file:size": 1408,
+      "file:checksum": "122045714caf508db83953801b591d1db873e4c75ecee4d5dc898c94614fed0819f3"
+    },
+    "style-provisional": {
+      "href": "./styles/provisional.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Storm tracks: provisional or best track",
+      "description": "PROVISIONAL true (real-time track NCEI will replace after reanalysis) in red; reanalysed best tracks and spurs in blue.",
+      "file:size": 1189,
+      "file:checksum": "122010a82f212b535a704725b77e3231931482250f41575fce4259e2a5c477e20ae2"
+    },
+    "style-season": {
+      "href": "./styles/season.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Storm tracks by season",
+      "description": "SEASON stepped by quarter century, from grey (before 1900) to dark green (2000 and later).",
+      "file:size": 1247,
+      "file:checksum": "122026e87a8ea0f3228ddf84ac448357a70747d633cc4993da8392a4840a133fdaf0"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "IBTrACS global tropical cyclone best tracks (v04r01)"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "IBTrACS global tropical cyclone best tracks (v04r01)"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.law.cornell.edu/uscode/text/17/105",
+      "type": "text/html",
+      "title": "17 U.S.C. 105: works of the US Government are not subject to copyright (US public domain)"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.ncei.noaa.gov/products/international-best-track-archive",
+      "type": "text/html",
+      "title": "IBTrACS product page (NOAA NCEI)"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.25921/82ty-9e16",
+      "type": "text/html",
+      "title": "IBTrACS v04r01 dataset DOI"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc:C01552",
+      "type": "text/html",
+      "title": "NCEI metadata record for IBTrACS v04r01, with use and distribution constraints"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./storm-tracks.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Storm tracks (vector tiles)",
+      "pmtiles:layers": [
+        "storm_tracks"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/ibtracs/storm-tracks/collection.json",
+      "type": "text/html",
+      "title": "Open in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/ibtracs",
+      "type": "text/html",
+      "title": "Source repository of this catalog"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/ibtracs/issues",
+      "type": "text/html",
+      "title": "Report a problem with this catalog"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/ibtracs",
+      "type": "text/html",
+      "title": "The mirror's page on Source Cooperative"
+    },
+    {
+      "rel": "child",
+      "href": "./1840s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 1840 to 1849"
+    },
+    {
+      "rel": "child",
+      "href": "./1850s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 1850 to 1859"
+    },
+    {
+      "rel": "child",
+      "href": "./1860s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 1860 to 1869"
+    },
+    {
+      "rel": "child",
+      "href": "./1870s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 1870 to 1879"
+    },
+    {
+      "rel": "child",
+      "href": "./1880s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 1880 to 1889"
+    },
+    {
+      "rel": "child",
+      "href": "./1890s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 1890 to 1899"
+    },
+    {
+      "rel": "child",
+      "href": "./1900s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 1900 to 1909"
+    },
+    {
+      "rel": "child",
+      "href": "./1910s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 1910 to 1919"
+    },
+    {
+      "rel": "child",
+      "href": "./1920s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 1920 to 1929"
+    },
+    {
+      "rel": "child",
+      "href": "./1930s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 1930 to 1939"
+    },
+    {
+      "rel": "child",
+      "href": "./1940s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 1940 to 1949"
+    },
+    {
+      "rel": "child",
+      "href": "./1950s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 1950 to 1959"
+    },
+    {
+      "rel": "child",
+      "href": "./1960s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 1960 to 1969"
+    },
+    {
+      "rel": "child",
+      "href": "./1970s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 1970 to 1979"
+    },
+    {
+      "rel": "child",
+      "href": "./1980s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 1980 to 1989"
+    },
+    {
+      "rel": "child",
+      "href": "./1990s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 1990 to 1999"
+    },
+    {
+      "rel": "child",
+      "href": "./2000s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 2000 to 2009"
+    },
+    {
+      "rel": "child",
+      "href": "./2010s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 2010 to 2019"
+    },
+    {
+      "rel": "child",
+      "href": "./2020s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 2020 to 2029"
+    }
+  ]
+}

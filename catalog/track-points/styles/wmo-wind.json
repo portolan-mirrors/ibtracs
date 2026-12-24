@@ -1,0 +1,68 @@
+{
+  "version": 8,
+  "name": "Positions by WMO wind speed (knots)",
+  "metadata": {
+    "description": "WMO_WIND stepped at 34, 64, 83, 96, 113 and 137 knots. Grey where the responsible agency reported no wind. Averaging periods differ by agency, so colours are not comparable across basins."
+  },
+  "sources": {
+    "ibtracs": {
+      "type": "vector",
+      "url": "pmtiles://../track-points.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 9,
+      "attribution": "IBTrACS v04r01, NOAA NCEI (US public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "points",
+      "type": "circle",
+      "source": "ibtracs",
+      "source-layer": "track_points",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "coalesce",
+            [
+              "get",
+              "WMO_WIND"
+            ],
+            -1
+          ],
+          "#d9d9d9",
+          0,
+          "#c6dbef",
+          34,
+          "#6baed6",
+          64,
+          "#2171b5",
+          83,
+          "#08519c",
+          96,
+          "#54278f",
+          113,
+          "#a50f15",
+          137,
+          "#67000d"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.3,
+          3,
+          1.8,
+          8,
+          4
+        ],
+        "circle-opacity": 0.85
+      }
+    }
+  ]
+}

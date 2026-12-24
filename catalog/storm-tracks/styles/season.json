@@ -1,0 +1,64 @@
+{
+  "version": 8,
+  "name": "Storm tracks by season",
+  "metadata": {
+    "description": "SEASON stepped by quarter century, from grey (before 1900) to dark green (2000 and later)."
+  },
+  "sources": {
+    "ibtracs": {
+      "type": "vector",
+      "url": "pmtiles://../storm-tracks.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 8,
+      "attribution": "IBTrACS v04r01, NOAA NCEI (US public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "tracks",
+      "type": "line",
+      "source": "ibtracs",
+      "source-layer": "storm_tracks",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "get",
+            "SEASON"
+          ],
+          "#d9d9d9",
+          1900,
+          "#c7e9c0",
+          1925,
+          "#a1d99b",
+          1950,
+          "#74c476",
+          1975,
+          "#31a354",
+          2000,
+          "#006d2c"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.6,
+          4,
+          1.2,
+          8,
+          2.5
+        ],
+        "line-opacity": 0.8
+      }
+    }
+  ]
+}

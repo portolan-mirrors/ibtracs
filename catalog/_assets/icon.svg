@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Tropical cyclone symbol">
+  <title>Tropical cyclone symbol</title>
+  <rect width="64" height="64" rx="12" fill="#0b3d66"/>
+  <path d="M32 10 C 18 10, 12 20, 14 28 C 16 20, 24 18, 30 19 Z" fill="#f46d43"/>
+  <path d="M32 54 C 46 54, 52 44, 50 36 C 48 44, 40 46, 34 45 Z" fill="#f46d43"/>
+  <circle cx="32" cy="32" r="13" fill="none" stroke="#ffd92f" stroke-width="6"/>
+  <circle cx="32" cy="32" r="4" fill="#ffffff"/>
+</svg>

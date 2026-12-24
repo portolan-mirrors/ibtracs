@@ -1,0 +1,72 @@
+{
+  "version": 8,
+  "name": "Positions by Saffir-Simpson category (USA_SSHS)",
+  "metadata": {
+    "description": "Each position coloured by USA_SSHS: greys for unknown, post-tropical and disturbance, lilac subtropical, blue tropical depression, green tropical storm, yellow to dark red categories 1 to 5."
+  },
+  "sources": {
+    "ibtracs": {
+      "type": "vector",
+      "url": "pmtiles://../track-points.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 9,
+      "attribution": "IBTrACS v04r01, NOAA NCEI (US public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "points",
+      "type": "circle",
+      "source": "ibtracs",
+      "source-layer": "track_points",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "USA_SSHS"
+          ],
+          -5,
+          "#bdbdbd",
+          -4,
+          "#8c8c8c",
+          -3,
+          "#a3a3a3",
+          -2,
+          "#8e7cc3",
+          -1,
+          "#2b83ba",
+          0,
+          "#00a087",
+          1,
+          "#e6b800",
+          2,
+          "#f28e2b",
+          3,
+          "#e15759",
+          4,
+          "#c2185b",
+          5,
+          "#67001f",
+          "#9e9e9e"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.3,
+          3,
+          1.8,
+          8,
+          4
+        ],
+        "circle-opacity": 0.85
+      }
+    }
+  ]
+}

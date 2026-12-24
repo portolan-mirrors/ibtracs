@@ -1,0 +1,76 @@
+{
+  "version": 8,
+  "name": "Storm tracks by peak Saffir-Simpson category (USA_SSHS_MAX)",
+  "metadata": {
+    "description": "Each track coloured by the highest USA_SSHS any of its points reached: dark purple for tropical depressions to pale yellow for category 5; greys for systems never classed tropical."
+  },
+  "sources": {
+    "ibtracs": {
+      "type": "vector",
+      "url": "pmtiles://../storm-tracks.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 8,
+      "attribution": "IBTrACS v04r01, NOAA NCEI (US public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "tracks",
+      "type": "line",
+      "source": "ibtracs",
+      "source-layer": "storm_tracks",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "USA_SSHS_MAX"
+          ],
+          -5,
+          "#cfcfcf",
+          -4,
+          "#a6a6a6",
+          -3,
+          "#bdbdbd",
+          -2,
+          "#b4a7d6",
+          -1,
+          "#3b0f70",
+          0,
+          "#641a80",
+          1,
+          "#8c2981",
+          2,
+          "#de4968",
+          3,
+          "#f66e5c",
+          4,
+          "#fe9f6d",
+          5,
+          "#fcfdbf",
+          "#9e9e9e"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.6,
+          4,
+          1.2,
+          8,
+          2.5
+        ],
+        "line-opacity": 0.8
+      }
+    }
+  ]
+}

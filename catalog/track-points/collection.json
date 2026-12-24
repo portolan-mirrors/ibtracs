@@ -1,0 +1,1280 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://schemas.portolan-sdi.org/incubating/partition/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json"
+  ],
+  "id": "track-points",
+  "title": "IBTrACS track points: storm positions with every agency's report",
+  "description": "Every position of every storm in IBTrACS v04r01, one row per storm per time step, with every column of NCEI's CSV under NCEI's own names. The combined position (LAT, LON), the WMO agency's wind and pressure, and the reports of each source agency (USA_*, TOKYO_*, CMA_*, and so on) sit side by side, so a reader can see who reported what. Positions are mostly 3-hourly, many of them interpolated by IBTrACS: IFLAG says which. Wind speeds use different averaging periods per agency and are not directly comparable. TRACK_TYPE separates reanalysed best tracks (main) from PROVISIONAL and US-PROVISIONAL real-time tracks, which NCEI replaces after reanalysis, and from spurs, which NCEI advises leaving out of storm counts. One GeoParquet file per SEASON; seasons are grouped by decade. See [README](README.md) and [AGENTS.md](AGENTS.md).",
+  "license": "other",
+  "keywords": [
+    "tropical cyclone",
+    "best track",
+    "track points",
+    "wind speed",
+    "central pressure",
+    "IBTrACS",
+    "NOAA",
+    "NCEI"
+  ],
+  "providers": [
+    {
+      "name": "NOAA National Centers for Environmental Information (NCEI)",
+      "description": "Produces IBTrACS by merging the best track data of the WMO regional centres and other agencies.",
+      "roles": [
+        "producer",
+        "licensor",
+        "processor"
+      ],
+      "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Converts the NCEI CSV to GeoParquet and PMTiles and keeps the copy current.",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/ibtracs",
+      "email": "nissim@radiant.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -68.5,
+          179.9,
+          83.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1842-10-25T03:00:00Z",
+          "2026-12-20T12:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-24T21:51:27Z",
+  "ibtracs:source_updated": "2026-12-22T09:49:53Z",
+  "ibtracs:provisional_seasons": [
+    2026,
+    2027
+  ],
+  "sci:citation": "Gahtan, J., K. R. Knapp, C. J. Schreck, H. J. Diamond, J. P. Kossin, M. C. Kruk, 2024: International Best Track Archive for Climate Stewardship (IBTrACS) Project, Version 4r01. NOAA National Centers for Environmental Information. doi:10.25921/82ty-9e16",
+  "sci:doi": "10.25921/82ty-9e16",
+  "partition:scheme": "directory",
+  "partition:strategy": "temporal",
+  "partition:keys": [
+    {
+      "name": "SEASON",
+      "type": "int32",
+      "description": "Storm season; the directory below the decade group is the season year."
+    }
+  ],
+  "partition:file_count": 180,
+  "partition:glob": "s3://us-west-2.opendata.source.coop/portolan-mirrors/ibtracs/track-points/*/*/track-points-*.parquet",
+  "table:primary_geometry": "geometry",
+  "table:row_count": 730868,
+  "table:columns": [
+    {
+      "name": "SID",
+      "type": "string",
+      "description": "Storm identifier, assigned by the IBTrACS algorithm. Unique per storm track; the join key between track points and storm tracks."
+    },
+    {
+      "name": "SEASON",
+      "type": "int32",
+      "description": "Season (year) the storm began. Southern Hemisphere storms that begin after 1 July are classified with the following year, so a season can hold storms from late in the previous calendar year. Also the partition key."
+    },
+    {
+      "name": "NUMBER",
+      "type": "int32",
+      "description": "The cardinal number of the system for that season. The count includes all basins, so it is not continuous within one basin."
+    },
+    {
+      "name": "BASIN",
+      "type": "string",
+      "description": "Basin of the current position: NA North Atlantic, EP Eastern North Pacific, WP Western North Pacific, NI North Indian, SI South Indian, SP Southern Pacific, SA South Atlantic, MM missing (should not appear in the final product)."
+    },
+    {
+      "name": "SUBBASIN",
+      "type": "string",
+      "description": "Sub-basin of the current position: MM missing or no sub-basin for this basin (none are provided for WP and SI), CS Caribbean Sea, GM Gulf of America (also known as Gulf of Mexico), CP Central Pacific, BB Bay of Bengal, AS Arabian Sea, WA Western Australia, EA Eastern Australia."
+    },
+    {
+      "name": "NAME",
+      "type": "string",
+      "description": "Name provided by the agency. IBTrACS ignores most names that include digits or abbreviations. UNNAMED when no agency gave a name, so a name alone is not a unique key."
+    },
+    {
+      "name": "ISO_TIME",
+      "type": "timestamp",
+      "description": "Time of the position, UTC. Stored here as a timestamp parsed from NCEI's YYYY-MM-DD HH:mm:ss text. Most points are at 6-hour intervals; IBTrACS interpolates to 3-hourly, and some agencies give 3-hour points or times of important observations such as landfall."
+    },
+    {
+      "name": "NATURE",
+      "type": "string",
+      "description": "Combined storm type, assigned from all available storm types: DS disturbance, TS tropical, ET extratropical, SS subtropical, NR not reported, MX mixture (contradicting nature reports from different agencies)."
+    },
+    {
+      "name": "LAT",
+      "type": "double",
+      "description": "Mean position latitude, degrees north (a combination of the available agency positions)."
+    },
+    {
+      "name": "LON",
+      "type": "double",
+      "description": "Mean position longitude, degrees east, exactly as NCEI publishes it. NCEI keeps a track continuous across the antimeridian, so values run past 180 (up to about 270). The geometry column holds the same position wrapped to -180..180."
+    },
+    {
+      "name": "WMO_WIND",
+      "type": "double",
+      "description": "Maximum sustained wind speed from the WMO agency responsible for the current location, knots. No adjustment is made for differences in wind speed averaging periods: hurdat/atcf (NHC) 1-minute; tokyo 10-minute; newdelhi 3-minute; reunion 10-minute; bom 10-minute; nadi 10-minute; wellington 10-minute. WMO reports are not interpolated."
+    },
+    {
+      "name": "WMO_PRES",
+      "type": "double",
+      "description": "Minimum central pressure from the responsible WMO agency, mb."
+    },
+    {
+      "name": "WMO_AGENCY",
+      "type": "string",
+      "description": "The agency responsible for the basin as currently listed. Many agencies did not accept official WMO responsibility until relatively recently (for example La Reunion in 1993 or IMD in 1990), so the term is used loosely to describe the currently responsible agency."
+    },
+    {
+      "name": "TRACK_TYPE",
+      "type": "string",
+      "description": "Track type. main: primary track of a storm system, has had some reanalysis. spur-*: usually short-lived tracks associated with a main track, often alternate positions at the start of a system; can also be real interactions (Fujiwhara). PROVISIONAL: real-time data that will be replaced when the storm is reanalysed (usually within 2 years). PROVISIONAL_spur: provisional, position cannot be resolved; do not count. US-PROVISIONAL: USA variables are real-time, other centres are best track; USA values and combined storm values will be replaced on reanalysis. US-PROVISIONAL_spur: as US-PROVISIONAL, position cannot be resolved. NCEI advises ignoring spurs when counting storms."
+    },
+    {
+      "name": "DIST2LAND",
+      "type": "double",
+      "description": "Distance to land from the current position, km. The land dataset includes all continents and any islands larger than 1400 km2."
+    },
+    {
+      "name": "LANDFALL",
+      "type": "double",
+      "description": "Nearest distance to land within the next timestep (usually 3 hours), km. 0 means landfall within 3 hours; above 0 means no landfall within the next 3 hours. Based on the storm centre (LAT, LON), with the same land mask as DIST2LAND. Values under 60 nmile are likely impacted even without landfall."
+    },
+    {
+      "name": "IFLAG",
+      "type": "string",
+      "description": "Interpolation flag, 15 characters, one per source in this order: 1 USA agency, 2 Tokyo, 3 CMA, 4 HKO, 5 KMA, 6 NewDelhi, 7 Reunion, 8 BoM, 9 Nadi, 10 Wellington, 11 ds824, 12 TD9636, 13 TD9635, 14 Neumann, 15 M.L. Chenoweth. Values: _ missing report; O original report; P position interpolated (all variables interpolated or filled); I position provided, intensity interpolated or filled; V position and intensity original, some other variables filled."
+    },
+    {
+      "name": "USA_AGENCY",
+      "type": "string",
+      "description": "The US agency file providing the USA_* values, chosen by priority: HURDAT_ATL, HURDAT_EPA, ATCF (NA and EP only), JTWC_WP, JTWC_IO, JTWC_EP, JTWC_CP, JTWC_SH, CPHC, then tcvitals, tcvightals and tcgp. The last three mean the data are preliminary."
+    },
+    {
+      "name": "USA_ATCF_ID",
+      "type": "string",
+      "description": "ATCF ID assigned by US agencies, format B<bb><nn><yyyy> (basin, storm number, year); joins to other US cyclone datasets. Two or more IDs are separated by a colon when several ATCF tracks make up one storm."
+    },
+    {
+      "name": "USA_LAT",
+      "type": "double",
+      "description": "Latitude reported by the US agency named in USA_AGENCY (NHC, CPHC or JTWC), degrees north."
+    },
+    {
+      "name": "USA_LON",
+      "type": "double",
+      "description": "Longitude reported by the US agency named in USA_AGENCY (NHC, CPHC or JTWC), degrees east."
+    },
+    {
+      "name": "USA_RECORD",
+      "type": "string",
+      "description": "Record identifier: C closest approach to a coast, not followed by a landfall; G genesis; I intensity peak in both pressure and wind; L landfall (centre crossing a coastline); P minimum in central pressure; R additional detail on intensity during rapid changes; S change of status; T additional detail on the track; W maximum sustained wind speed."
+    },
+    {
+      "name": "USA_STATUS",
+      "type": "string",
+      "description": "Status of system: DB disturbance, TD tropical depression, TS tropical storm, TY typhoon, ST super typhoon, TC tropical cyclone, HU or HR hurricane, SD subtropical depression, SS subtropical storm, EX extratropical, PT post tropical, IN inland, DS dissipating, LO low, WV tropical wave, ET extrapolated, MD monsoon depression, XX unknown."
+    },
+    {
+      "name": "USA_WIND",
+      "type": "double",
+      "description": "Maximum sustained wind speed from the US agency, knots, 0 to 300 (1-minute mean)."
+    },
+    {
+      "name": "USA_PRES",
+      "type": "double",
+      "description": "Minimum sea level pressure from the US agency, mb, 850 to 1050."
+    },
+    {
+      "name": "USA_SSHS",
+      "type": "int32",
+      "description": "Saffir-Simpson Hurricane Scale information from the US agency 1-minute wind: -5 unknown [XX]; -4 post-tropical [EX, ET, PT]; -3 miscellaneous disturbances [WV, LO, DB, DS, IN, MD]; -2 subtropical [SS, SD]; -1 tropical depression (W<34); 0 tropical storm (34<W<64); 1 category 1 (64<=W<83); 2 category 2 (83<=W<96); 3 category 3 (96<=W<113); 4 category 4 (113<=W<137); 5 category 5 (W>=137)."
+    },
+    {
+      "name": "USA_R34_NE",
+      "type": "double",
+      "description": "34 kt wind radii maximum extent in the northeastern quadrant, nmile, from the US agency named in USA_AGENCY (NHC, CPHC or JTWC)."
+    },
+    {
+      "name": "USA_R34_SE",
+      "type": "double",
+      "description": "34 kt wind radii maximum extent in the southeastern quadrant, nmile, from the US agency named in USA_AGENCY (NHC, CPHC or JTWC)."
+    },
+    {
+      "name": "USA_R34_SW",
+      "type": "double",
+      "description": "34 kt wind radii maximum extent in the southwestern quadrant, nmile, from the US agency named in USA_AGENCY (NHC, CPHC or JTWC)."
+    },
+    {
+      "name": "USA_R34_NW",
+      "type": "double",
+      "description": "34 kt wind radii maximum extent in the northwestern quadrant, nmile, from the US agency named in USA_AGENCY (NHC, CPHC or JTWC)."
+    },
+    {
+      "name": "USA_R50_NE",
+      "type": "double",
+      "description": "50 kt wind radii maximum extent in the northeastern quadrant, nmile, from the US agency named in USA_AGENCY (NHC, CPHC or JTWC)."
+    },
+    {
+      "name": "USA_R50_SE",
+      "type": "double",
+      "description": "50 kt wind radii maximum extent in the southeastern quadrant, nmile, from the US agency named in USA_AGENCY (NHC, CPHC or JTWC)."
+    },
+    {
+      "name": "USA_R50_SW",
+      "type": "double",
+      "description": "50 kt wind radii maximum extent in the southwestern quadrant, nmile, from the US agency named in USA_AGENCY (NHC, CPHC or JTWC)."
+    },
+    {
+      "name": "USA_R50_NW",
+      "type": "double",
+      "description": "50 kt wind radii maximum extent in the northwestern quadrant, nmile, from the US agency named in USA_AGENCY (NHC, CPHC or JTWC)."
+    },
+    {
+      "name": "USA_R64_NE",
+      "type": "double",
+      "description": "64 kt wind radii maximum extent in the northeastern quadrant, nmile, from the US agency named in USA_AGENCY (NHC, CPHC or JTWC)."
+    },
+    {
+      "name": "USA_R64_SE",
+      "type": "double",
+      "description": "64 kt wind radii maximum extent in the southeastern quadrant, nmile, from the US agency named in USA_AGENCY (NHC, CPHC or JTWC)."
+    },
+    {
+      "name": "USA_R64_SW",
+      "type": "double",
+      "description": "64 kt wind radii maximum extent in the southwestern quadrant, nmile, from the US agency named in USA_AGENCY (NHC, CPHC or JTWC)."
+    },
+    {
+      "name": "USA_R64_NW",
+      "type": "double",
+      "description": "64 kt wind radii maximum extent in the northwestern quadrant, nmile, from the US agency named in USA_AGENCY (NHC, CPHC or JTWC)."
+    },
+    {
+      "name": "USA_POCI",
+      "type": "double",
+      "description": "Pressure of the last closed isobar, mb, 900 to 1050. Not best-tracked (not reanalysed)."
+    },
+    {
+      "name": "USA_ROCI",
+      "type": "double",
+      "description": "Radius of the last closed isobar, nmile, 0 to 999. Not best-tracked (not reanalysed)."
+    },
+    {
+      "name": "USA_RMW",
+      "type": "double",
+      "description": "Radius of maximum winds, nmile, 0 to 999. Only best-tracked for NHC in 2021 and later and for some historical Atlantic storms near US landfall; not best-tracked elsewhere."
+    },
+    {
+      "name": "USA_EYE",
+      "type": "double",
+      "description": "Eye diameter, nmile, 0 to 120. Not best-tracked (not reanalysed)."
+    },
+    {
+      "name": "TOKYO_LAT",
+      "type": "double",
+      "description": "Latitude reported by RSMC Tokyo, operated by the Japan Meteorological Agency (JMA), degrees north."
+    },
+    {
+      "name": "TOKYO_LON",
+      "type": "double",
+      "description": "Longitude reported by RSMC Tokyo, operated by the Japan Meteorological Agency (JMA), degrees east."
+    },
+    {
+      "name": "TOKYO_GRADE",
+      "type": "int32",
+      "description": "JMA grade: 1 not used; 2 tropical depression (TD); 3 tropical storm (TS); 4 severe tropical storm (STS); 5 typhoon (TY); 6 extratropical cyclone (L); 7 just entering the JMA area of responsibility; 8 not used; 9 tropical cyclone of TS intensity or higher."
+    },
+    {
+      "name": "TOKYO_WIND",
+      "type": "double",
+      "description": "Maximum sustained wind speed reported by RSMC Tokyo, operated by the Japan Meteorological Agency (JMA), knots (10-minute averaging period). Not directly comparable with other agencies' winds."
+    },
+    {
+      "name": "TOKYO_PRES",
+      "type": "double",
+      "description": "Central pressure reported by RSMC Tokyo, operated by the Japan Meteorological Agency (JMA), mb."
+    },
+    {
+      "name": "TOKYO_R50_DIR",
+      "type": "int32",
+      "description": "Direction of the longest 50 kt wind radius. Codes: 1 northeast, 2 east, 3 southeast, 4 south, 5 southwest, 6 west, 7 northwest, 8 north, 9 symmetric circle."
+    },
+    {
+      "name": "TOKYO_R50_LONG",
+      "type": "double",
+      "description": "The longest radius of 50 kt winds or greater, nmile (JMA)."
+    },
+    {
+      "name": "TOKYO_R50_SHORT",
+      "type": "double",
+      "description": "The shortest radius of 50 kt winds or greater, nmile (JMA)."
+    },
+    {
+      "name": "TOKYO_R30_DIR",
+      "type": "int32",
+      "description": "Direction of the longest 30 kt wind radius. Codes: 1 northeast, 2 east, 3 southeast, 4 south, 5 southwest, 6 west, 7 northwest, 8 north, 9 symmetric circle."
+    },
+    {
+      "name": "TOKYO_R30_LONG",
+      "type": "double",
+      "description": "The longest radius of 30 kt winds or greater, nmile (JMA)."
+    },
+    {
+      "name": "TOKYO_R30_SHORT",
+      "type": "double",
+      "description": "The shortest radius of 30 kt winds or greater, nmile (JMA)."
+    },
+    {
+      "name": "TOKYO_LAND",
+      "type": "int32",
+      "description": "JMA indicator of landfall or passage: landfall or passage over the Japanese islands occurred within one hour after the time of the analysis with this indicator."
+    },
+    {
+      "name": "CMA_LAT",
+      "type": "double",
+      "description": "Latitude reported by the China Meteorological Administration (CMA) Shanghai Typhoon Institute, degrees north."
+    },
+    {
+      "name": "CMA_LON",
+      "type": "double",
+      "description": "Longitude reported by the China Meteorological Administration (CMA) Shanghai Typhoon Institute, degrees east."
+    },
+    {
+      "name": "CMA_CAT",
+      "type": "int32",
+      "description": "Intensity category under the Chinese National Standard for Grade of Tropical Cyclones (used since 15 June 2006): 0 weaker than tropical depression or unknown; 1 tropical depression (10.8-17.1 m/s); 2 tropical storm (17.2-24.4 m/s); 3 severe tropical storm (24.5-32.6 m/s); 4 typhoon (32.7-41.4 m/s); 5 severe typhoon (41.5-50.9 m/s); 6 super typhoon (>=51.0 m/s); 9 extratropical cyclone stage."
+    },
+    {
+      "name": "CMA_WIND",
+      "type": "double",
+      "description": "Two-minute mean maximum sustained wind near the centre, converted to knots from m/s. A value of 17 knots (originally 9 m/s) means the wind was under 10 m/s."
+    },
+    {
+      "name": "CMA_PRES",
+      "type": "double",
+      "description": "Minimum pressure near the centre, hPa (mb)."
+    },
+    {
+      "name": "HKO_LAT",
+      "type": "double",
+      "description": "Latitude reported by the Hong Kong Observatory (HKO), degrees north."
+    },
+    {
+      "name": "HKO_LON",
+      "type": "double",
+      "description": "Longitude reported by the Hong Kong Observatory (HKO), degrees east."
+    },
+    {
+      "name": "HKO_CAT",
+      "type": "string",
+      "description": "HKO storm type (seven types since 2009): LW low (<22 kt), TD tropical depression (22-33 kt), TS tropical storm (34-47 kt), STS severe tropical storm (48-63 kt), T typhoon (64-80 kt), ST severe typhoon (81-99 kt), SuperT super typhoon (>=100 kt). IBTrACS applied these categories to all HKO data."
+    },
+    {
+      "name": "HKO_WIND",
+      "type": "double",
+      "description": "Maximum sustained wind speed reported by the Hong Kong Observatory (HKO), knots (10-minute averaging period). Not directly comparable with other agencies' winds."
+    },
+    {
+      "name": "HKO_PRES",
+      "type": "double",
+      "description": "Central pressure reported by the Hong Kong Observatory (HKO), mb."
+    },
+    {
+      "name": "KMA_LAT",
+      "type": "double",
+      "description": "Latitude reported by the Korea Meteorological Administration (KMA), degrees north."
+    },
+    {
+      "name": "KMA_LON",
+      "type": "double",
+      "description": "Longitude reported by the Korea Meteorological Administration (KMA), degrees east."
+    },
+    {
+      "name": "KMA_CAT",
+      "type": "string",
+      "description": "KMA category: TD tropical depression (>14 m/s), TS tropical storm (17-25 m/s), STS severe tropical storm (25-33 m/s), TY typhoon (33 m/s or higher), L extratropical cyclone."
+    },
+    {
+      "name": "KMA_WIND",
+      "type": "double",
+      "description": "Maximum sustained wind speed around the centre, converted to knots from m/s (10-minute mean)."
+    },
+    {
+      "name": "KMA_PRES",
+      "type": "double",
+      "description": "Central pressure, hPa, at 2 hPa intervals at or above 990 hPa and 5 hPa below."
+    },
+    {
+      "name": "KMA_R50_DIR",
+      "type": "double",
+      "description": "Direction of the shortest 25 m/s wind radius, degrees (as the column documentation states)."
+    },
+    {
+      "name": "KMA_R50_LONG",
+      "type": "double",
+      "description": "The longest radius of 25 m/s winds or greater, nmile."
+    },
+    {
+      "name": "KMA_R50_SHORT",
+      "type": "double",
+      "description": "The shortest radius of 25 m/s winds or greater, nmile."
+    },
+    {
+      "name": "KMA_R30_DIR",
+      "type": "double",
+      "description": "Direction of the shortest 15 m/s wind radius, degrees (as the column documentation states)."
+    },
+    {
+      "name": "KMA_R30_LONG",
+      "type": "double",
+      "description": "The longest radius of 15 m/s winds or greater, nmile."
+    },
+    {
+      "name": "KMA_R30_SHORT",
+      "type": "double",
+      "description": "The shortest radius of 15 m/s winds or greater, nmile."
+    },
+    {
+      "name": "NEWDELHI_LAT",
+      "type": "double",
+      "description": "Latitude reported by RSMC New Delhi, operated by the India Meteorological Department (IMD), degrees north."
+    },
+    {
+      "name": "NEWDELHI_LON",
+      "type": "double",
+      "description": "Longitude reported by RSMC New Delhi, operated by the India Meteorological Department (IMD), degrees east."
+    },
+    {
+      "name": "NEWDELHI_GRADE",
+      "type": "string",
+      "description": "IMD type of disturbance: low pressure area (W<17 kt); D depression (17<=W<28); DD deep depression (28<=W<34); CS cyclonic storm (34<=W<48); SCS severe cyclonic storm (48<=W<64); VSCS very severe cyclonic storm (64<=W<120); super cyclonic storm (W>=120 kt; the column documentation abbreviates it SCS too)."
+    },
+    {
+      "name": "NEWDELHI_WIND",
+      "type": "double",
+      "description": "Maximum sustained wind speed reported by RSMC New Delhi, operated by the India Meteorological Department (IMD), knots (3-minute averaging period). Not directly comparable with other agencies' winds."
+    },
+    {
+      "name": "NEWDELHI_PRES",
+      "type": "double",
+      "description": "Central pressure reported by RSMC New Delhi, operated by the India Meteorological Department (IMD), mb."
+    },
+    {
+      "name": "NEWDELHI_CI",
+      "type": "double",
+      "description": "IMD Dvorak current intensity (CI) number. The column documentation gives no further description."
+    },
+    {
+      "name": "NEWDELHI_DP",
+      "type": "double",
+      "description": "IMD pressure value, mb. The column documentation gives no description beyond the unit."
+    },
+    {
+      "name": "NEWDELHI_POCI",
+      "type": "double",
+      "description": "IMD pressure of the outermost closed isobar, mb."
+    },
+    {
+      "name": "REUNION_LAT",
+      "type": "double",
+      "description": "Latitude reported by RSMC La Reunion, operated by Meteo-France, degrees north."
+    },
+    {
+      "name": "REUNION_LON",
+      "type": "double",
+      "description": "Longitude reported by RSMC La Reunion, operated by Meteo-France, degrees east."
+    },
+    {
+      "name": "REUNION_TYPE",
+      "type": "int32",
+      "description": "La Reunion system type: 1 tropics, disturbance (no closed isobars); 2 <34 kt (<17 m/s) winds and at least one closed isobar; 3 34-63 kt (17-32 m/s); 4 >63 kt (>32 m/s); 5 extratropical; 6 dissipating; 7 subtropical cyclone; 8 overland; 9 unknown."
+    },
+    {
+      "name": "REUNION_WIND",
+      "type": "double",
+      "description": "Maximum sustained wind speed reported by RSMC La Reunion, operated by Meteo-France, knots (10-minute mean). Not directly comparable with other agencies' winds."
+    },
+    {
+      "name": "REUNION_PRES",
+      "type": "double",
+      "description": "Central pressure reported by RSMC La Reunion, operated by Meteo-France, mb."
+    },
+    {
+      "name": "REUNION_TNUM",
+      "type": "double",
+      "description": "Dvorak T-number (La Reunion)."
+    },
+    {
+      "name": "REUNION_CI",
+      "type": "double",
+      "description": "Dvorak CI-number (La Reunion)."
+    },
+    {
+      "name": "REUNION_RMW",
+      "type": "double",
+      "description": "Radius of maximum winds, nmile (La Reunion)."
+    },
+    {
+      "name": "REUNION_R34_NE",
+      "type": "double",
+      "description": "34 kt wind radii maximum extent in the northeastern quadrant, nmile, from RSMC La Reunion, operated by Meteo-France."
+    },
+    {
+      "name": "REUNION_R34_SE",
+      "type": "double",
+      "description": "34 kt wind radii maximum extent in the southeastern quadrant, nmile, from RSMC La Reunion, operated by Meteo-France."
+    },
+    {
+      "name": "REUNION_R34_SW",
+      "type": "double",
+      "description": "34 kt wind radii maximum extent in the southwestern quadrant, nmile, from RSMC La Reunion, operated by Meteo-France."
+    },
+    {
+      "name": "REUNION_R34_NW",
+      "type": "double",
+      "description": "34 kt wind radii maximum extent in the northwestern quadrant, nmile, from RSMC La Reunion, operated by Meteo-France."
+    },
+    {
+      "name": "REUNION_R50_NE",
+      "type": "double",
+      "description": "50 kt wind radii maximum extent in the northeastern quadrant, nmile, from RSMC La Reunion, operated by Meteo-France."
+    },
+    {
+      "name": "REUNION_R50_SE",
+      "type": "double",
+      "description": "50 kt wind radii maximum extent in the southeastern quadrant, nmile, from RSMC La Reunion, operated by Meteo-France."
+    },
+    {
+      "name": "REUNION_R50_SW",
+      "type": "double",
+      "description": "50 kt wind radii maximum extent in the southwestern quadrant, nmile, from RSMC La Reunion, operated by Meteo-France."
+    },
+    {
+      "name": "REUNION_R50_NW",
+      "type": "double",
+      "description": "50 kt wind radii maximum extent in the northwestern quadrant, nmile, from RSMC La Reunion, operated by Meteo-France."
+    },
+    {
+      "name": "REUNION_R64_NE",
+      "type": "double",
+      "description": "64 kt wind radii maximum extent in the northeastern quadrant, nmile, from RSMC La Reunion, operated by Meteo-France."
+    },
+    {
+      "name": "REUNION_R64_SE",
+      "type": "double",
+      "description": "64 kt wind radii maximum extent in the southeastern quadrant, nmile, from RSMC La Reunion, operated by Meteo-France."
+    },
+    {
+      "name": "REUNION_R64_SW",
+      "type": "double",
+      "description": "64 kt wind radii maximum extent in the southwestern quadrant, nmile, from RSMC La Reunion, operated by Meteo-France."
+    },
+    {
+      "name": "REUNION_R64_NW",
+      "type": "double",
+      "description": "64 kt wind radii maximum extent in the northwestern quadrant, nmile, from RSMC La Reunion, operated by Meteo-France."
+    },
+    {
+      "name": "BOM_LAT",
+      "type": "double",
+      "description": "Latitude reported by the Australian Bureau of Meteorology TCWCs (Perth, Darwin, Brisbane), degrees north."
+    },
+    {
+      "name": "BOM_LON",
+      "type": "double",
+      "description": "Longitude reported by the Australian Bureau of Meteorology TCWCs (Perth, Darwin, Brisbane), degrees east."
+    },
+    {
+      "name": "BOM_TYPE",
+      "type": "int32",
+      "description": "BoM ADAM type code at the time of the observation: NULL unknown; 10 tropics, disturbance (no closed isobars); 20 <34 kt (17 m/s) winds and at least one closed isobar; 21 34-63 kt in two or fewer quadrants; 30 34-63 kt in more than two quadrants; 40 >63 kt (>32 m/s); 50 extratropical (no gales); 51 extratropical (with gales); 52 extratropical (max wind unknown); 60 dissipating (no gales); 70 subtropical cyclone (no gales); 71 subtropical cyclone (with gales); 72 subtropical cyclone (max wind unknown); 80 overland (no gales); 81 overland (gales); 91 tropical cold-cored monsoon low (gales away from centre)."
+    },
+    {
+      "name": "BOM_WIND",
+      "type": "double",
+      "description": "Estimated maximum mean wind around the cyclone, in the vicinity of the centre, knots (10-minute mean)."
+    },
+    {
+      "name": "BOM_PRES",
+      "type": "double",
+      "description": "Central pressure of the cyclone, mb."
+    },
+    {
+      "name": "BOM_TNUM",
+      "type": "double",
+      "description": "Dvorak T-number (BoM). The column documentation gives no further description."
+    },
+    {
+      "name": "BOM_CI",
+      "type": "double",
+      "description": "Dvorak CI-number (BoM). The column documentation gives no further description."
+    },
+    {
+      "name": "BOM_RMW",
+      "type": "double",
+      "description": "Mean radius from the system centre of the maximum mean wind, nmile."
+    },
+    {
+      "name": "BOM_R34_NE",
+      "type": "double",
+      "description": "34 kt wind radii maximum extent in the northeastern quadrant, nmile, from the Australian Bureau of Meteorology TCWCs (Perth, Darwin, Brisbane)."
+    },
+    {
+      "name": "BOM_R34_SE",
+      "type": "double",
+      "description": "34 kt wind radii maximum extent in the southeastern quadrant, nmile, from the Australian Bureau of Meteorology TCWCs (Perth, Darwin, Brisbane)."
+    },
+    {
+      "name": "BOM_R34_SW",
+      "type": "double",
+      "description": "34 kt wind radii maximum extent in the southwestern quadrant, nmile, from the Australian Bureau of Meteorology TCWCs (Perth, Darwin, Brisbane)."
+    },
+    {
+      "name": "BOM_R34_NW",
+      "type": "double",
+      "description": "34 kt wind radii maximum extent in the northwestern quadrant, nmile, from the Australian Bureau of Meteorology TCWCs (Perth, Darwin, Brisbane)."
+    },
+    {
+      "name": "BOM_R50_NE",
+      "type": "double",
+      "description": "50 kt wind radii maximum extent in the northeastern quadrant, nmile, from the Australian Bureau of Meteorology TCWCs (Perth, Darwin, Brisbane)."
+    },
+    {
+      "name": "BOM_R50_SE",
+      "type": "double",
+      "description": "50 kt wind radii maximum extent in the southeastern quadrant, nmile, from the Australian Bureau of Meteorology TCWCs (Perth, Darwin, Brisbane)."
+    },
+    {
+      "name": "BOM_R50_SW",
+      "type": "double",
+      "description": "50 kt wind radii maximum extent in the southwestern quadrant, nmile, from the Australian Bureau of Meteorology TCWCs (Perth, Darwin, Brisbane)."
+    },
+    {
+      "name": "BOM_R50_NW",
+      "type": "double",
+      "description": "50 kt wind radii maximum extent in the northwestern quadrant, nmile, from the Australian Bureau of Meteorology TCWCs (Perth, Darwin, Brisbane)."
+    },
+    {
+      "name": "BOM_R64_NE",
+      "type": "double",
+      "description": "64 kt wind radii maximum extent in the northeastern quadrant, nmile, from the Australian Bureau of Meteorology TCWCs (Perth, Darwin, Brisbane)."
+    },
+    {
+      "name": "BOM_R64_SE",
+      "type": "double",
+      "description": "64 kt wind radii maximum extent in the southeastern quadrant, nmile, from the Australian Bureau of Meteorology TCWCs (Perth, Darwin, Brisbane)."
+    },
+    {
+      "name": "BOM_R64_SW",
+      "type": "double",
+      "description": "64 kt wind radii maximum extent in the southwestern quadrant, nmile, from the Australian Bureau of Meteorology TCWCs (Perth, Darwin, Brisbane)."
+    },
+    {
+      "name": "BOM_R64_NW",
+      "type": "double",
+      "description": "64 kt wind radii maximum extent in the northwestern quadrant, nmile, from the Australian Bureau of Meteorology TCWCs (Perth, Darwin, Brisbane)."
+    },
+    {
+      "name": "BOM_ROCI",
+      "type": "double",
+      "description": "Estimated mean radius of the outermost closed isobar (1 hPa spacing), nmile."
+    },
+    {
+      "name": "BOM_POCI",
+      "type": "double",
+      "description": "Environmental pressure in which the cyclone is embedded, mb."
+    },
+    {
+      "name": "BOM_EYE",
+      "type": "double",
+      "description": "Mean radius of the cyclone eye, nmile."
+    },
+    {
+      "name": "BOM_POS_METHOD",
+      "type": "int32",
+      "description": "BoM ADAM code for how the centre position was derived: NULL unknown; 1 no sat, no rad, no obs; 2 no sat, no rad, obs only; 3 sat IR/Vis, no clear eye; 4 sat IR/Vis, clearly defined eye; 5 aircraft radar report; 6 land-based radar report; 7 sat IR/Vis and rad and obs; 8 report inside eye; 10 sat scatterometer; 11 sat microwave; 12 manned aircraft reconnaissance; 13 UAV aircraft reconnaissance."
+    },
+    {
+      "name": "BOM_PRES_METHOD",
+      "type": "int32",
+      "description": "BoM ADAM code for how central pressure was derived: NULL unknown or N/A; 1 aircraft or dropsonde observation; 2 over-water observation (for example buoy); 3 over-land observation; 4 instrument, unknown type; 5 derived directly from Dvorak; 6 derived from wind via a P-W equation; 7 estimate from surrounding obs; 8 extrapolation from radar; 9 other."
+    },
+    {
+      "name": "NADI_LAT",
+      "type": "double",
+      "description": "Latitude reported by RSMC Nadi, operated by the Fiji Meteorological Service, degrees north."
+    },
+    {
+      "name": "NADI_LON",
+      "type": "double",
+      "description": "Longitude reported by RSMC Nadi, operated by the Fiji Meteorological Service, degrees east."
+    },
+    {
+      "name": "NADI_CAT",
+      "type": "int32",
+      "description": "Nadi assigned category. The column documentation lists no code values."
+    },
+    {
+      "name": "NADI_WIND",
+      "type": "double",
+      "description": "Maximum sustained wind speed reported by RSMC Nadi, operated by the Fiji Meteorological Service, knots (10-minute averaging period). Not directly comparable with other agencies' winds."
+    },
+    {
+      "name": "NADI_PRES",
+      "type": "double",
+      "description": "Central pressure reported by RSMC Nadi, operated by the Fiji Meteorological Service, mb."
+    },
+    {
+      "name": "WELLINGTON_LAT",
+      "type": "double",
+      "description": "Latitude reported by TCWC Wellington, operated by the New Zealand MetService, degrees north."
+    },
+    {
+      "name": "WELLINGTON_LON",
+      "type": "double",
+      "description": "Longitude reported by TCWC Wellington, operated by the New Zealand MetService, degrees east."
+    },
+    {
+      "name": "WELLINGTON_WIND",
+      "type": "double",
+      "description": "Maximum sustained wind speed reported by TCWC Wellington, operated by the New Zealand MetService, knots (10-minute averaging period). Not directly comparable with other agencies' winds."
+    },
+    {
+      "name": "WELLINGTON_PRES",
+      "type": "double",
+      "description": "Central pressure reported by TCWC Wellington, operated by the New Zealand MetService, mb."
+    },
+    {
+      "name": "DS824_LAT",
+      "type": "double",
+      "description": "Latitude reported by dataset 824 of the NCAR/UCAR Research Data Archive (storms 1877 to 1980), degrees north."
+    },
+    {
+      "name": "DS824_LON",
+      "type": "double",
+      "description": "Longitude reported by dataset 824 of the NCAR/UCAR Research Data Archive (storms 1877 to 1980), degrees east."
+    },
+    {
+      "name": "DS824_STAGE",
+      "type": "string",
+      "description": "ds824 stage: TC tropical cyclone."
+    },
+    {
+      "name": "DS824_WIND",
+      "type": "double",
+      "description": "Maximum sustained wind speed reported by dataset 824 of the NCAR/UCAR Research Data Archive (storms 1877 to 1980), knots (1-minute averaging period). Not directly comparable with other agencies' winds."
+    },
+    {
+      "name": "DS824_PRES",
+      "type": "double",
+      "description": "Central pressure reported by dataset 824 of the NCAR/UCAR Research Data Archive (storms 1877 to 1980), mb."
+    },
+    {
+      "name": "TD9636_LAT",
+      "type": "double",
+      "description": "Latitude reported by NCEI tape deck TD9636 (outside the North Atlantic, before 1980), degrees north."
+    },
+    {
+      "name": "TD9636_LON",
+      "type": "double",
+      "description": "Longitude reported by NCEI tape deck TD9636 (outside the North Atlantic, before 1980), degrees east."
+    },
+    {
+      "name": "TD9636_STAGE",
+      "type": "int32",
+      "description": "TD9636 stage, an estimate of the highest winds at the time (for some early years the whole storm was coded with its highest stage): 0 tropical disturbance (1969 onward); 1 depression <34 kt; 2 storm 34-63 kt; 3 point where wind reached 64 kt (43-47 kt in the N Indian); 4 hurricane >64 kt (>48 kt in the N Indian); 5 extratropical; 6 dissipating; 7 unknown intensity or doubtful track."
+    },
+    {
+      "name": "TD9636_WIND",
+      "type": "double",
+      "description": "Estimated highest wind speed at the time indicated, knots (1-minute). These estimates are subjective and must be interpreted with caution."
+    },
+    {
+      "name": "TD9636_PRES",
+      "type": "double",
+      "description": "Central pressure reported by NCEI tape deck TD9636 (outside the North Atlantic, before 1980), mb."
+    },
+    {
+      "name": "TD9635_LAT",
+      "type": "double",
+      "description": "Latitude reported by NCEI dataset TD9635, degrees north."
+    },
+    {
+      "name": "TD9635_LON",
+      "type": "double",
+      "description": "Longitude reported by NCEI dataset TD9635, degrees east."
+    },
+    {
+      "name": "TD9635_WIND",
+      "type": "double",
+      "description": "Maximum sustained wind speed reported by NCEI dataset TD9635, knots (1-minute averaging period). Not directly comparable with other agencies' winds."
+    },
+    {
+      "name": "TD9635_PRES",
+      "type": "double",
+      "description": "Central pressure reported by NCEI dataset TD9635, mb."
+    },
+    {
+      "name": "TD9635_ROCI",
+      "type": "double",
+      "description": "Size (radius of system), nmile (TD9635)."
+    },
+    {
+      "name": "NEUMANN_LAT",
+      "type": "double",
+      "description": "Latitude reported by the C. Neumann Southern Hemisphere dataset, degrees north."
+    },
+    {
+      "name": "NEUMANN_LON",
+      "type": "double",
+      "description": "Longitude reported by the C. Neumann Southern Hemisphere dataset, degrees east."
+    },
+    {
+      "name": "NEUMANN_CLASS",
+      "type": "string",
+      "description": "Neumann class: EX extratropical, TC tropical, MM missing."
+    },
+    {
+      "name": "NEUMANN_WIND",
+      "type": "double",
+      "description": "Maximum sustained wind speed reported by the C. Neumann Southern Hemisphere dataset, knots (1-minute averaging period). Not directly comparable with other agencies' winds."
+    },
+    {
+      "name": "NEUMANN_PRES",
+      "type": "double",
+      "description": "Central pressure reported by the C. Neumann Southern Hemisphere dataset, mb."
+    },
+    {
+      "name": "MLC_LAT",
+      "type": "double",
+      "description": "Latitude reported by the M. Chenoweth North Atlantic historic dataset, degrees north."
+    },
+    {
+      "name": "MLC_LON",
+      "type": "double",
+      "description": "Longitude reported by the M. Chenoweth North Atlantic historic dataset, degrees east."
+    },
+    {
+      "name": "MLC_CLASS",
+      "type": "string",
+      "description": "Chenoweth storm classification: EX extratropical, HU hurricane, LO low, MH major hurricane, SD subtropical depression, SS subtropical storm, TD tropical depression, TS tropical storm, TW (undefined in the column documentation), WV open wave."
+    },
+    {
+      "name": "MLC_WIND",
+      "type": "double",
+      "description": "Maximum sustained wind speed reported by the M. Chenoweth North Atlantic historic dataset, knots (1-minute averaging period). Not directly comparable with other agencies' winds."
+    },
+    {
+      "name": "MLC_PRES",
+      "type": "double",
+      "description": "Central pressure reported by the M. Chenoweth North Atlantic historic dataset, mb."
+    },
+    {
+      "name": "USA_GUST",
+      "type": "double",
+      "description": "Gust reported by the USA_AGENCY, knots."
+    },
+    {
+      "name": "BOM_GUST",
+      "type": "double",
+      "description": "Estimated maximum wind gust around the cyclone, in the vicinity of the centre, open-terrain estimate, knots."
+    },
+    {
+      "name": "BOM_GUST_PER",
+      "type": "double",
+      "description": "Period of the gust, seconds. Only used when data arrive in WMO format not based on 3-second gusts; all Australian data should be 3-second gusts."
+    },
+    {
+      "name": "REUNION_GUST",
+      "type": "double",
+      "description": "Maximum wind gust, knots (La Reunion)."
+    },
+    {
+      "name": "REUNION_GUST_PER",
+      "type": "double",
+      "description": "Gust period, seconds (La Reunion)."
+    },
+    {
+      "name": "USA_SEAHGT",
+      "type": "double",
+      "description": "Wave height for the radii given in USA_SEARAD_*, ft."
+    },
+    {
+      "name": "USA_SEARAD_NE",
+      "type": "double",
+      "description": "Radial extent of seas (as defined in USA_SEAHGT) from the storm centre to the northeas, nmile."
+    },
+    {
+      "name": "USA_SEARAD_SE",
+      "type": "double",
+      "description": "Radial extent of seas (as defined in USA_SEAHGT) from the storm centre to the southeas, nmile."
+    },
+    {
+      "name": "USA_SEARAD_SW",
+      "type": "double",
+      "description": "Radial extent of seas (as defined in USA_SEAHGT) from the storm centre to the southwes, nmile."
+    },
+    {
+      "name": "USA_SEARAD_NW",
+      "type": "double",
+      "description": "Radial extent of seas (as defined in USA_SEAHGT) from the storm centre to the northwes, nmile."
+    },
+    {
+      "name": "STORM_SPEED",
+      "type": "double",
+      "description": "Translation speed of the system, calculated from the LAT and LON positions, knots."
+    },
+    {
+      "name": "STORM_DIR",
+      "type": "double",
+      "description": "Translation direction of the system, calculated from LAT and LON: the direction it is moving toward, degrees east of north (0-360), rounded to 5 degree intervals."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Point at (LON wrapped to -180..180, LAT), WKB, OGC:CRS84. Added by this mirror."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Bounding box of the geometry (xmin, ymin, xmax, ymax), the GeoParquet 1.1 covering column; filter on it to skip row groups. Added by this mirror."
+    }
+  ],
+  "assets": {
+    "items": {
+      "href": "./items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "collection-mirror"
+      ],
+      "title": "Every season item as stac-geoparquet",
+      "description": "One row per season item, with its properties and the href, size and checksum of its GeoParquet file. Rebuilt by tools/build.py from the item JSON, which stays normative.",
+      "file:size": 34883,
+      "file:checksum": "1220fd1df3ade09d7131f26f603a10b04bc27627ea66c0a6b1a49d6c1b2ac08fe21c"
+    },
+    "source": {
+      "href": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv",
+      "type": "text/csv",
+      "roles": [
+        "source"
+      ],
+      "title": "ibtracs.ALL.list.v04r01.csv (NCEI)",
+      "description": "The NCEI CSV this collection was converted from, at its original location. NCEI rewrites it in place; file:size and file:checksum describe the copy the last sync read (ibtracs:source_updated is its Last-Modified time).",
+      "file:size": 333395586,
+      "file:checksum": "12208fd2304b72febfee7d357c92b32df6661aa7336f69c4db2afb48110db95c62bb"
+    },
+    "column-documentation": {
+      "href": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/doc/IBTrACS_v04r01_column_documentation.pdf",
+      "type": "application/pdf",
+      "roles": [
+        "metadata"
+      ],
+      "title": "IBTrACS v04r01 column documentation (NCEI)",
+      "description": "NCEI's description of every CSV column, with units and code lists. The source of every table:columns description here.",
+      "file:size": 67666,
+      "file:checksum": "1220b78b8d0a712408766ec76991172dd73095cf60efcfa53c4dfc8196ad170c8d34"
+    },
+    "technical-details": {
+      "href": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/doc/IBTrACS_version4r01_Technical_Details.pdf",
+      "type": "application/pdf",
+      "roles": [
+        "metadata"
+      ],
+      "title": "IBTrACS v04r01 technical details (NCEI)",
+      "description": "NCEI's account of sources, provisional data, uncertainty and caveats for use.",
+      "file:size": 675292,
+      "file:checksum": "122019a22e4debcb71f1e5745e10cd11475d081c85c67e7eccfea9f8f365172dbd6e"
+    },
+    "change-log": {
+      "href": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/doc/IBTrACS_v04r01_change_log.txt",
+      "type": "text/plain",
+      "roles": [
+        "metadata"
+      ],
+      "title": "IBTrACS v04r01 change log (NCEI)",
+      "description": "Dates when NCEI added agency best track data or fixed bugs. A change here usually rewrites some seasons.",
+      "file:size": 2048,
+      "file:checksum": "122006b0924ca9ad8c4b8a1695118c4b2cbdaeb2cd1381cb83db481630b158504588"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "IBTrACS track points in the default style",
+      "description": "Every season over a basemap in the default style, rendered by tools/thumbnail.sh.",
+      "file:size": 860078,
+      "file:checksum": "1220e6758ebf049164b2e6f0cfb9acb5ae438607d0a482d6b67f75641bf7b076c0ef"
+    },
+    "style-saffir-simpson": {
+      "href": "./styles/saffir-simpson.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "title": "Positions by Saffir-Simpson category (USA_SSHS)",
+      "description": "Each position coloured by USA_SSHS: greys for unknown, post-tropical and disturbance, lilac subtropical, blue tropical depression, green tropical storm, yellow to dark red categories 1 to 5.",
+      "file:size": 1492,
+      "file:checksum": "122000a0f225bea9ee3bb9a274974a05d0a002da195855abd60cab203a8344ad4a77"
+    },
+    "style-wmo-wind": {
+      "href": "./styles/wmo-wind.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Positions by WMO wind speed (knots)",
+      "description": "WMO_WIND stepped at 34, 64, 83, 96, 113 and 137 knots. Grey where the responsible agency reported no wind. Averaging periods differ by agency, so colours are not comparable across basins.",
+      "file:size": 1415,
+      "file:checksum": "1220ff5d33b46f112e604e3f3531fe0f13dd862763517d489f6e8b1b7dd36dd9e616"
+    },
+    "style-track-type": {
+      "href": "./styles/track-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Positions by track type (best track, provisional, spur)",
+      "description": "TRACK_TYPE: main (reanalysed best track) in blue, PROVISIONAL and US-PROVISIONAL (real-time, to be replaced) in orange and red, spurs in grey.",
+      "file:size": 1344,
+      "file:checksum": "12202a41fb0791f9d43139fff22a2196dab6decbd1f354f683c16bb1614b73ef0456"
+    },
+    "style-nature": {
+      "href": "./styles/nature.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Positions by storm nature",
+      "description": "NATURE: TS tropical, ET extratropical, SS subtropical, DS disturbance, NR not reported, MX mixture of agency reports.",
+      "file:size": 1238,
+      "file:checksum": "12207ee98f6ed34525d33aeeed49832a58e0dc05ed4e0dc89dbc0de7956830d419a6"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "IBTrACS global tropical cyclone best tracks (v04r01)"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "IBTrACS global tropical cyclone best tracks (v04r01)"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.law.cornell.edu/uscode/text/17/105",
+      "type": "text/html",
+      "title": "17 U.S.C. 105: works of the US Government are not subject to copyright (US public domain)"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.ncei.noaa.gov/products/international-best-track-archive",
+      "type": "text/html",
+      "title": "IBTrACS product page (NOAA NCEI)"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.25921/82ty-9e16",
+      "type": "text/html",
+      "title": "IBTrACS v04r01 dataset DOI"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc:C01552",
+      "type": "text/html",
+      "title": "NCEI metadata record for IBTrACS v04r01, with use and distribution constraints"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./track-points.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Track points (vector tiles, every position from zoom 7)",
+      "pmtiles:layers": [
+        "track_points"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/ibtracs/track-points/collection.json",
+      "type": "text/html",
+      "title": "Open in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/ibtracs",
+      "type": "text/html",
+      "title": "Source repository of this catalog"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/ibtracs/issues",
+      "type": "text/html",
+      "title": "Report a problem with this catalog"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/ibtracs",
+      "type": "text/html",
+      "title": "The mirror's page on Source Cooperative"
+    },
+    {
+      "rel": "child",
+      "href": "./1840s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 1840 to 1849"
+    },
+    {
+      "rel": "child",
+      "href": "./1850s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 1850 to 1859"
+    },
+    {
+      "rel": "child",
+      "href": "./1860s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 1860 to 1869"
+    },
+    {
+      "rel": "child",
+      "href": "./1870s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 1870 to 1879"
+    },
+    {
+      "rel": "child",
+      "href": "./1880s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 1880 to 1889"
+    },
+    {
+      "rel": "child",
+      "href": "./1890s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 1890 to 1899"
+    },
+    {
+      "rel": "child",
+      "href": "./1900s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 1900 to 1909"
+    },
+    {
+      "rel": "child",
+      "href": "./1910s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 1910 to 1919"
+    },
+    {
+      "rel": "child",
+      "href": "./1920s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 1920 to 1929"
+    },
+    {
+      "rel": "child",
+      "href": "./1930s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 1930 to 1939"
+    },
+    {
+      "rel": "child",
+      "href": "./1940s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 1940 to 1949"
+    },
+    {
+      "rel": "child",
+      "href": "./1950s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 1950 to 1959"
+    },
+    {
+      "rel": "child",
+      "href": "./1960s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 1960 to 1969"
+    },
+    {
+      "rel": "child",
+      "href": "./1970s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 1970 to 1979"
+    },
+    {
+      "rel": "child",
+      "href": "./1980s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 1980 to 1989"
+    },
+    {
+      "rel": "child",
+      "href": "./1990s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 1990 to 1999"
+    },
+    {
+      "rel": "child",
+      "href": "./2000s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 2000 to 2009"
+    },
+    {
+      "rel": "child",
+      "href": "./2010s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 2010 to 2019"
+    },
+    {
+      "rel": "child",
+      "href": "./2020s/catalog.json",
+      "type": "application/json",
+      "title": "Seasons 2020 to 2029"
+    }
+  ]
+}

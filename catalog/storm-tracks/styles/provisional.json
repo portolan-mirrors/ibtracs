@@ -1,0 +1,58 @@
+{
+  "version": 8,
+  "name": "Storm tracks: provisional or best track",
+  "metadata": {
+    "description": "PROVISIONAL true (real-time track NCEI will replace after reanalysis) in red; reanalysed best tracks and spurs in blue."
+  },
+  "sources": {
+    "ibtracs": {
+      "type": "vector",
+      "url": "pmtiles://../storm-tracks.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 8,
+      "attribution": "IBTrACS v04r01, NOAA NCEI (US public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "tracks",
+      "type": "line",
+      "source": "ibtracs",
+      "source-layer": "storm_tracks",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "PROVISIONAL"
+          ],
+          true,
+          "#de2d26",
+          false,
+          "#3182bd",
+          "#9e9e9e"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.6,
+          4,
+          1.2,
+          8,
+          2.5
+        ],
+        "line-opacity": 0.8
+      }
+    }
+  ]
+}

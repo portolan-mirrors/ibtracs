@@ -1,0 +1,62 @@
+{
+  "version": 8,
+  "name": "Positions by storm nature",
+  "metadata": {
+    "description": "NATURE: TS tropical, ET extratropical, SS subtropical, DS disturbance, NR not reported, MX mixture of agency reports."
+  },
+  "sources": {
+    "ibtracs": {
+      "type": "vector",
+      "url": "pmtiles://../track-points.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 9,
+      "attribution": "IBTrACS v04r01, NOAA NCEI (US public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "points",
+      "type": "circle",
+      "source": "ibtracs",
+      "source-layer": "track_points",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "NATURE"
+          ],
+          "TS",
+          "#e41a1c",
+          "ET",
+          "#377eb8",
+          "SS",
+          "#984ea3",
+          "DS",
+          "#4daf4a",
+          "NR",
+          "#bdbdbd",
+          "MX",
+          "#ff7f00",
+          "#9e9e9e"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.3,
+          3,
+          1.8,
+          8,
+          4
+        ],
+        "circle-opacity": 0.85
+      }
+    }
+  ]
+}

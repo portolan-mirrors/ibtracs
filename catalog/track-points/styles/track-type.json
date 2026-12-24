@@ -1,0 +1,62 @@
+{
+  "version": 8,
+  "name": "Positions by track type (best track, provisional, spur)",
+  "metadata": {
+    "description": "TRACK_TYPE: main (reanalysed best track) in blue, PROVISIONAL and US-PROVISIONAL (real-time, to be replaced) in orange and red, spurs in grey."
+  },
+  "sources": {
+    "ibtracs": {
+      "type": "vector",
+      "url": "pmtiles://../track-points.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 9,
+      "attribution": "IBTrACS v04r01, NOAA NCEI (US public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "points",
+      "type": "circle",
+      "source": "ibtracs",
+      "source-layer": "track_points",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "TRACK_TYPE"
+          ],
+          "main",
+          "#2c7fb8",
+          "PROVISIONAL",
+          "#f03b20",
+          "US-PROVISIONAL",
+          "#feb24c",
+          "spur-split",
+          "#bdbdbd",
+          "spur-merge",
+          "#969696",
+          "spur-other",
+          "#737373",
+          "#9e9e9e"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.3,
+          3,
+          1.8,
+          8,
+          4
+        ],
+        "circle-opacity": 0.85
+      }
+    }
+  ]
+}

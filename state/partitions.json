@@ -1,0 +1,6527 @@
+{
+ "changed": "2026-12-24T21:51:27Z",
+ "collections": {
+  "storm-tracks": {
+   "partitions": {
+    "1842": {
+     "bbox": [
+      59.7,
+      10.8,
+      80.3,
+      13.6
+     ],
+     "checksum": "12203e45177de72d9dbe7072bc3a1d82511e2f3fe0123a4a048fec8b29274f2c9d14",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1842-11-02T03:00:00Z",
+     "hash": "10869091817466137422:1",
+     "provisional_rows": 0,
+     "rows": 1,
+     "size": 3763,
+     "start": "1842-10-25T03:00:00Z",
+     "storms": 1,
+     "versions": []
+    },
+    "1845": {
+     "bbox": [
+      71.5,
+      10.0,
+      74.3,
+      13.3
+     ],
+     "checksum": "12209a59066a9340f3a869b650f2f86f6281b892ac2ec33fb3226e94837cebaf5def",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1845-12-05T03:00:00Z",
+     "hash": "18228461204484946356:1",
+     "provisional_rows": 0,
+     "rows": 1,
+     "size": 3612,
+     "start": "1845-12-02T03:00:00Z",
+     "storms": 1,
+     "versions": []
+    },
+    "1848": {
+     "bbox": [
+      46.7,
+      -34.5,
+      88.3,
+      -6.7
+     ],
+     "checksum": "122035bb703d879588aad6da74562f07f931b58a688a86b3a1687488bee4a6b2674c",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1848-04-26T06:00:00Z",
+     "hash": "62103432495852297345:7",
+     "provisional_rows": 0,
+     "rows": 7,
+     "size": 5852,
+     "start": "1848-01-11T06:00:00Z",
+     "storms": 7,
+     "versions": []
+    },
+    "1851": {
+     "bbox": [
+      -100.2,
+      -26.8,
+      62.5,
+      54.5
+     ],
+     "checksum": "1220575425a2ffaed465e0b4b073620b53683efa335605f9d82f71ee3d88891710af",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1851-11-19T12:00:00Z",
+     "hash": "147464422969685033243:16",
+     "provisional_rows": 0,
+     "rows": 16,
+     "size": 8618,
+     "start": "1851-03-20T18:00:00Z",
+     "storms": 16,
+     "versions": []
+    },
+    "1852": {
+     "bbox": [
+      -88.9,
+      -30.1,
+      88.6,
+      44.7
+     ],
+     "checksum": "12209b0b88ce0a8c291949cb1ae9573c9ca776098e20d3cb96af82783ebed423bb9e",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1852-11-27T12:00:00Z",
+     "hash": "128046991744750405334:15",
+     "provisional_rows": 0,
+     "rows": 15,
+     "size": 9268,
+     "start": "1851-11-01T06:00:00Z",
+     "storms": 15,
+     "versions": []
+    },
+    "1853": {
+     "bbox": [
+      -98.3,
+      10.5,
+      -13.5,
+      55.8
+     ],
+     "checksum": "1220b5e3fb51b914b8868789a058ba6957ce20d14411ea44188bc88ffd7d031e3661",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1853-11-28T18:00:00Z",
+     "hash": "130961220708531533082:14",
+     "provisional_rows": 0,
+     "rows": 14,
+     "size": 8134,
+     "start": "1853-08-03T12:00:00Z",
+     "storms": 14,
+     "versions": []
+    },
+    "1854": {
+     "bbox": [
+      -102.5,
+      -22.2,
+      73.2,
+      49.8
+     ],
+     "checksum": "12203a358d27c485c1ce83831903ae22c0c7813dba5fc28f2d71c21188029546edb3",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1854-11-05T12:00:00Z",
+     "hash": "131225919966957453653:16",
+     "provisional_rows": 0,
+     "rows": 16,
+     "size": 8368,
+     "start": "1854-02-01T06:00:00Z",
+     "storms": 16,
+     "versions": []
+    },
+    "1855": {
+     "bbox": [
+      -98.5,
+      -27.3,
+      76.3,
+      54.0
+     ],
+     "checksum": "12209f2444e574c590518491196ca6b3bd2e2c4251d95a1e3b9a6ad5defd1fb4d8f1",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1855-11-09T12:00:00Z",
+     "hash": "112250509913375336511:15",
+     "provisional_rows": 0,
+     "rows": 15,
+     "size": 8895,
+     "start": "1854-10-31T18:00:00Z",
+     "storms": 15,
+     "versions": []
+    },
+    "1856": {
+     "bbox": [
+      -92.7,
+      -25.8,
+      63.5,
+      56.0
+     ],
+     "checksum": "12202689f4c3d4d96307b4dd50ad2025cd3400126d10d2ffac0e8f792180899c2831",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1856-10-18T00:00:00Z",
+     "hash": "107052509158750706022:13",
+     "provisional_rows": 0,
+     "rows": 13,
+     "size": 8080,
+     "start": "1856-02-01T06:00:00Z",
+     "storms": 13,
+     "versions": []
+    },
+    "1857": {
+     "bbox": [
+      -99.1,
+      -24.6,
+      66.1,
+      50.0
+     ],
+     "checksum": "1220e9472952d8f22ad1c85a4e2b23d4188e9921e17439bb86b0146b4377abc80259",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1857-11-15T12:00:00Z",
+     "hash": "186483763393108802893:15",
+     "provisional_rows": 0,
+     "rows": 15,
+     "size": 8833,
+     "start": "1857-01-21T06:00:00Z",
+     "storms": 15,
+     "versions": []
+    },
+    "1858": {
+     "bbox": [
+      -99.9,
+      -27.1,
+      85.9,
+      50.7
+     ],
+     "checksum": "1220ab9f74ae2cca993726188bf8a7737671092e7bd2a454f67eeccd39097bba9433",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1858-11-18T12:00:00Z",
+     "hash": "213751925109425756373:20",
+     "provisional_rows": 0,
+     "rows": 20,
+     "size": 10138,
+     "start": "1857-11-30T18:00:00Z",
+     "storms": 20,
+     "versions": []
+    },
+    "1859": {
+     "bbox": [
+      -98.5,
+      -35.5,
+      93.5,
+      53.0
+     ],
+     "checksum": "12205b74642c49c6bfe346bd46f6b965a69223f12042a913f99374b9d8b813c84270",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1859-11-15T00:00:00Z",
+     "hash": "259756336983050284590:30",
+     "provisional_rows": 0,
+     "rows": 30,
+     "size": 12125,
+     "start": "1858-10-31T18:00:00Z",
+     "storms": 30,
+     "versions": []
+    },
+    "1860": {
+     "bbox": [
+      -96.6,
+      -30.9,
+      105.0,
+      50.5
+     ],
+     "checksum": "1220b386d1215fc978eca6c67e44393ffdfdc18ce69be13b4c73e68b3c598a2db92a",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1860-10-24T06:00:00Z",
+     "hash": "359137410487288094825:35",
+     "provisional_rows": 0,
+     "rows": 35,
+     "size": 13505,
+     "start": "1859-11-30T18:00:00Z",
+     "storms": 35,
+     "versions": []
+    },
+    "1861": {
+     "bbox": [
+      -98.8,
+      -33.5,
+      100.2,
+      51.5
+     ],
+     "checksum": "122075228d8790d90c83680dd7cc1d814f171715429b5ea2d8b75cd9c0f708773d85",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1861-11-03T18:00:00Z",
+     "hash": "298729959427132387273:31",
+     "provisional_rows": 0,
+     "rows": 31,
+     "size": 13238,
+     "start": "1860-12-01T06:00:00Z",
+     "storms": 31,
+     "versions": []
+    },
+    "1862": {
+     "bbox": [
+      -98.7,
+      -26.2,
+      104.0,
+      50.0
+     ],
+     "checksum": "122022d2ad8ec62d400013b2c3ff8aa35fcf83ffc5445d90a28f10c32466257bd210",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1862-11-25T06:00:00Z",
+     "hash": "307962821897783543603:28",
+     "provisional_rows": 0,
+     "rows": 28,
+     "size": 11123,
+     "start": "1861-10-31T18:00:00Z",
+     "storms": 28,
+     "versions": []
+    },
+    "1863": {
+     "bbox": [
+      -98.5,
+      -34.6,
+      90.2,
+      51.0
+     ],
+     "checksum": "1220c3073a5416ed266006a9fe938b94b762d735becbc470b4dab86f2dbec4e17826",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1863-10-09T12:00:00Z",
+     "hash": "279051814706421360168:30",
+     "provisional_rows": 0,
+     "rows": 30,
+     "size": 11879,
+     "start": "1862-09-30T18:00:00Z",
+     "storms": 30,
+     "versions": []
+    },
+    "1864": {
+     "bbox": [
+      -96.9,
+      -32.6,
+      86.4,
+      46.0
+     ],
+     "checksum": "122069a9ec91222b4636fd7075814f25a0837834d9ab82cfc55bc1f37f8c74ab9141",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1864-10-24T18:00:00Z",
+     "hash": "142400315077768099678:19",
+     "provisional_rows": 0,
+     "rows": 19,
+     "size": 9744,
+     "start": "1863-10-31T18:00:00Z",
+     "storms": 19,
+     "versions": []
+    },
+    "1865": {
+     "bbox": [
+      -94.3,
+      -33.4,
+      94.6,
+      60.0
+     ],
+     "checksum": "1220172246c68ccd842dd72e44f6123ded72505223eda990a8a417e1d0cbf8270fb1",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1865-10-30T12:00:00Z",
+     "hash": "175920818134030510737:19",
+     "provisional_rows": 0,
+     "rows": 19,
+     "size": 9962,
+     "start": "1865-01-11T06:00:00Z",
+     "storms": 19,
+     "versions": []
+    },
+    "1866": {
+     "bbox": [
+      -100.5,
+      -28.6,
+      90.6,
+      52.5
+     ],
+     "checksum": "12203e02edc6772dc8be493f9cbd91c629e1b70784a0be522812e126e0af8744f4c1",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1866-10-31T12:00:00Z",
+     "hash": "220885144862700400854:25",
+     "provisional_rows": 0,
+     "rows": 25,
+     "size": 11014,
+     "start": "1865-11-30T18:00:00Z",
+     "storms": 25,
+     "versions": []
+    },
+    "1867": {
+     "bbox": [
+      -97.5,
+      -24.9,
+      80.9,
+      50.5
+     ],
+     "checksum": "12203a91e99b5e4d4ed37bbf629d5d0308b2d40d1de13a691cf0543ec8dabfa95a14",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1867-11-01T00:00:00Z",
+     "hash": "182237283567273322357:23",
+     "provisional_rows": 0,
+     "rows": 23,
+     "size": 10755,
+     "start": "1866-10-31T18:00:00Z",
+     "storms": 23,
+     "versions": []
+    },
+    "1868": {
+     "bbox": [
+      -95.0,
+      -33.7,
+      80.6,
+      52.5
+     ],
+     "checksum": "1220a5a64dd34633b41f6411d0aad8dc5776cfd9c16b6281d6c8c60cbbd1347fd5b5",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1868-11-02T12:00:00Z",
+     "hash": "122513347261556845326:17",
+     "provisional_rows": 0,
+     "rows": 17,
+     "size": 9189,
+     "start": "1867-12-11T00:00:00Z",
+     "storms": 17,
+     "versions": []
+    },
+    "1869": {
+     "bbox": [
+      -104.1,
+      -31.2,
+      85.9,
+      51.0
+     ],
+     "checksum": "1220644fcc9ea510e205cff3667455da26989f2776a1170702a9fdfac55729fc0dda",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1869-10-05T12:00:00Z",
+     "hash": "206330377629483288688:22",
+     "provisional_rows": 0,
+     "rows": 22,
+     "size": 9926,
+     "start": "1868-10-31T18:00:00Z",
+     "storms": 22,
+     "versions": []
+    },
+    "1870": {
+     "bbox": [
+      -88.3,
+      -38.5,
+      109.1,
+      58.3
+     ],
+     "checksum": "12202ddc4d1fd381ead717d919a49c6b7b0b781bfaa71f628437cde259e248d8ce3f",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1870-11-26T18:00:00Z",
+     "hash": "240165383976272590730:28",
+     "provisional_rows": 0,
+     "rows": 28,
+     "size": 13064,
+     "start": "1869-10-31T18:00:00Z",
+     "storms": 28,
+     "versions": []
+    },
+    "1871": {
+     "bbox": [
+      -96.6,
+      -31.1,
+      108.3,
+      52.6
+     ],
+     "checksum": "1220decb66e309d17f087267feb646813974d5d3236735607cd3b6239c601263ecfa",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1871-10-21T00:00:00Z",
+     "hash": "187871996798870108015:22",
+     "provisional_rows": 0,
+     "rows": 22,
+     "size": 11526,
+     "start": "1871-01-01T06:00:00Z",
+     "storms": 22,
+     "versions": []
+    },
+    "1872": {
+     "bbox": [
+      -91.8,
+      -35.9,
+      104.3,
+      51.5
+     ],
+     "checksum": "1220fc8638751f955feb4910503b6d0b2d9a77187842ff251afab442b74084cf2a02",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1872-10-28T06:00:00Z",
+     "hash": "259842856582248449656:29",
+     "provisional_rows": 0,
+     "rows": 29,
+     "size": 12530,
+     "start": "1871-07-01T06:00:00Z",
+     "storms": 29,
+     "versions": []
+    },
+    "1873": {
+     "bbox": [
+      -88.8,
+      -34.3,
+      88.0,
+      53.0
+     ],
+     "checksum": "12205bfe65254e7f526faa4b3f77ac873a68d484afc47691958686d23e605774af4e",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1873-10-18T18:00:00Z",
+     "hash": "160866065184090269347:21",
+     "provisional_rows": 0,
+     "rows": 21,
+     "size": 11152,
+     "start": "1872-09-30T18:00:00Z",
+     "storms": 21,
+     "versions": []
+    },
+    "1874": {
+     "bbox": [
+      -102.3,
+      -36.6,
+      79.5,
+      54.5
+     ],
+     "checksum": "1220610143185429c19315fa4caa14143431a114d726f96a9db588e8631fe705dd56",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1874-11-04T18:00:00Z",
+     "hash": "178832191977612142401:19",
+     "provisional_rows": 0,
+     "rows": 19,
+     "size": 9624,
+     "start": "1874-01-11T06:00:00Z",
+     "storms": 19,
+     "versions": []
+    },
+    "1875": {
+     "bbox": [
+      -96.9,
+      -27.8,
+      88.0,
+      52.0
+     ],
+     "checksum": "1220310034660ce0ec09f2280828e4dcf4794e2c5dfaa4336ca686427900cc62856f",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1875-10-16T18:00:00Z",
+     "hash": "123783100122711660042:14",
+     "provisional_rows": 0,
+     "rows": 14,
+     "size": 8775,
+     "start": "1875-01-11T06:00:00Z",
+     "storms": 14,
+     "versions": []
+    },
+    "1876": {
+     "bbox": [
+      -98.9,
+      -23.9,
+      82.7,
+      48.0
+     ],
+     "checksum": "122021cbbbdcb484421cc22d38085f372229c3b015efde6fd41050ffb293da0972a7",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1876-11-12T12:00:00Z",
+     "hash": "234154361565293825596:22",
+     "provisional_rows": 0,
+     "rows": 22,
+     "size": 10364,
+     "start": "1875-12-21T06:00:00Z",
+     "storms": 22,
+     "versions": []
+    },
+    "1877": {
+     "bbox": [
+      -95.3,
+      -34.4,
+      91.8,
+      52.5
+     ],
+     "checksum": "1220b7a6c4b32c154c8a4ed232e80f72a17b4177c6d78df6d1ebf666e34a728fbf6f",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1877-11-30T18:00:00Z",
+     "hash": "335434172090024908299:36",
+     "provisional_rows": 0,
+     "rows": 36,
+     "size": 12524,
+     "start": "1876-11-30T18:00:00Z",
+     "storms": 36,
+     "versions": []
+    },
+    "1878": {
+     "bbox": [
+      -98.7,
+      -35.8,
+      90.0,
+      52.2
+     ],
+     "checksum": "1220c640311eebf5f56e98a19d9ac916aa34d8f0586b9ae05b83035a5f181bed497b",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1878-12-08T03:00:00Z",
+     "hash": "377235805368751416760:36",
+     "provisional_rows": 0,
+     "rows": 36,
+     "size": 14384,
+     "start": "1878-01-10T00:00:00Z",
+     "storms": 36,
+     "versions": []
+    },
+    "1879": {
+     "bbox": [
+      -94.3,
+      -33.0,
+      97.0,
+      55.0
+     ],
+     "checksum": "122043625c331d95ea3ba0795058ca77f1188be297a2cf72f9d70a948783850f3038",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1879-11-21T18:00:00Z",
+     "hash": "289612820556770078545:34",
+     "provisional_rows": 0,
+     "rows": 34,
+     "size": 13193,
+     "start": "1878-12-10T00:00:00Z",
+     "storms": 34,
+     "versions": []
+    },
+    "1880": {
+     "bbox": [
+      -101.9,
+      -24.8,
+      89.2,
+      50.8
+     ],
+     "checksum": "122022582bfc83b8f27f6a319652b97e99945462483342f431c10f1cad096af06aaa",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1880-11-21T03:00:00Z",
+     "hash": "316538922975047641778:34",
+     "provisional_rows": 0,
+     "rows": 34,
+     "size": 12600,
+     "start": "1879-12-10T00:00:00Z",
+     "storms": 34,
+     "versions": []
+    },
+    "1881": {
+     "bbox": [
+      -99.0,
+      -27.9,
+      95.6,
+      54.0
+     ],
+     "checksum": "1220145551065b85bd1961aa91e41922eb521c2848c6eddb8ba7ce84d4fb5c605164",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1881-12-08T18:00:00Z",
+     "hash": "390166518358849700870:43",
+     "provisional_rows": 0,
+     "rows": 43,
+     "size": 14537,
+     "start": "1880-12-10T00:00:00Z",
+     "storms": 43,
+     "versions": []
+    },
+    "1882": {
+     "bbox": [
+      -97.8,
+      -31.9,
+      93.3,
+      51.0
+     ],
+     "checksum": "1220f2a16dc1254cedbfe9b057b9ed1345ea38abc1400c9a7b6f4d7ce67bc20378ff",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1882-11-30T03:00:00Z",
+     "hash": "296464886246885016236:40",
+     "provisional_rows": 0,
+     "rows": 40,
+     "size": 13020,
+     "start": "1882-01-01T06:00:00Z",
+     "storms": 40,
+     "versions": []
+    },
+    "1883": {
+     "bbox": [
+      -94.0,
+      -39.9,
+      100.2,
+      57.7
+     ],
+     "checksum": "122062c90f88732b1fac5dd783c5d6afae287aafa6ffdd7771818df28b0d84aa4608",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1883-12-12T00:00:00Z",
+     "hash": "313891083825623084231:34",
+     "provisional_rows": 0,
+     "rows": 34,
+     "size": 11944,
+     "start": "1883-01-11T00:00:00Z",
+     "storms": 34,
+     "versions": []
+    },
+    "1884": {
+     "bbox": [
+      -81.6,
+      -32.0,
+      129.7,
+      53.6
+     ],
+     "checksum": "12201483acbe175b00669e6f8833e6663ea22da67a006f1a0a2a929b93e2c2cad503",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1884-12-18T03:00:00Z",
+     "hash": "435238850590053305566:51",
+     "provisional_rows": 0,
+     "rows": 51,
+     "size": 17334,
+     "start": "1883-11-30T18:00:00Z",
+     "storms": 51,
+     "versions": []
+    },
+    "1885": {
+     "bbox": [
+      -96.0,
+      -26.1,
+      140.8,
+      53.5
+     ],
+     "checksum": "1220925ef5508320b2f15a7514e23b6b66042accd76c52914d9eb7c4bf4dc363bf9b",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1885-11-23T03:00:00Z",
+     "hash": "516412589287852363070:53",
+     "provisional_rows": 0,
+     "rows": 53,
+     "size": 16927,
+     "start": "1884-10-31T18:00:00Z",
+     "storms": 53,
+     "versions": []
+    },
+    "1886": {
+     "bbox": [
+      -101.5,
+      -33.5,
+      141.4,
+      57.3
+     ],
+     "checksum": "1220e3fcca5769caa7d422447be0a24e0b0dabdcf87674ca035df7c0f7a6b88dc3ad",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1886-12-23T04:00:00Z",
+     "hash": "483461106594454813343:53",
+     "provisional_rows": 0,
+     "rows": 53,
+     "size": 18860,
+     "start": "1885-12-10T00:00:00Z",
+     "storms": 53,
+     "versions": []
+    },
+    "1887": {
+     "bbox": [
+      -99.6,
+      -29.2,
+      136.5,
+      55.9
+     ],
+     "checksum": "1220df9351624ed7832948efd3ed87a2d9b81415a7f01363cd52abfdd34679fe2419",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1887-12-12T18:00:00Z",
+     "hash": "647188006964681001875:73",
+     "provisional_rows": 0,
+     "rows": 73,
+     "size": 21512,
+     "start": "1887-01-10T00:00:00Z",
+     "storms": 73,
+     "versions": []
+    },
+    "1888": {
+     "bbox": [
+      -97.7,
+      -29.3,
+      134.0,
+      55.2
+     ],
+     "checksum": "12201b6d70d5f987c285527ea758f66c699cd756087f4203d84f625f8f8e309100d9",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1888-12-15T03:00:00Z",
+     "hash": "573588681072531854034:58",
+     "provisional_rows": 0,
+     "rows": 58,
+     "size": 16865,
+     "start": "1888-01-01T06:00:00Z",
+     "storms": 58,
+     "versions": []
+    },
+    "1889": {
+     "bbox": [
+      -95.7,
+      -26.6,
+      136.7,
+      63.0
+     ],
+     "checksum": "1220fbc34add400039052482054eba860f93d46093777eea0a27155aa11ba133a0fb",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1889-12-26T03:00:00Z",
+     "hash": "350678202731583179745:41",
+     "provisional_rows": 0,
+     "rows": 41,
+     "size": 14049,
+     "start": "1888-12-10T00:00:00Z",
+     "storms": 41,
+     "versions": []
+    },
+    "1890": {
+     "bbox": [
+      -91.3,
+      -23.6,
+      147.9,
+      62.5
+     ],
+     "checksum": "12203dbc46f15b8f1fa5dd76e49eedda5a221488d3c1c29e7b4b13cce0d4b8ad767c",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1890-11-16T04:00:00Z",
+     "hash": "372945299321732857399:42",
+     "provisional_rows": 0,
+     "rows": 42,
+     "size": 12895,
+     "start": "1889-12-10T00:00:00Z",
+     "storms": 42,
+     "versions": []
+    },
+    "1891": {
+     "bbox": [
+      -95.6,
+      -30.8,
+      148.3,
+      59.7
+     ],
+     "checksum": "1220db68aef80251eadb420136b093879ce4a0c7c7db29c59112598ba2ca4e22903e",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1891-11-25T04:00:00Z",
+     "hash": "447595309014382601830:56",
+     "provisional_rows": 0,
+     "rows": 56,
+     "size": 18454,
+     "start": "1891-01-31T18:00:00Z",
+     "storms": 56,
+     "versions": []
+    },
+    "1892": {
+     "bbox": [
+      -100.2,
+      -30.6,
+      143.5,
+      60.9
+     ],
+     "checksum": "122014d97397901e332c7e546c59817b1df7e80a2451c83a7590b4e988197f3dd409",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1892-12-15T12:00:00Z",
+     "hash": "640144031482597845945:65",
+     "provisional_rows": 0,
+     "rows": 65,
+     "size": 19432,
+     "start": "1891-10-31T18:00:00Z",
+     "storms": 65,
+     "versions": []
+    },
+    "1893": {
+     "bbox": [
+      -97.0,
+      -26.6,
+      147.5,
+      57.0
+     ],
+     "checksum": "12208bf4f2331c46b438e6333adf06e9f70f82d6751e5191760ad78ac7035e45b5bd",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1893-11-24T04:00:00Z",
+     "hash": "535446718761544503620:58",
+     "provisional_rows": 0,
+     "rows": 58,
+     "size": 19697,
+     "start": "1893-01-10T00:00:00Z",
+     "storms": 58,
+     "versions": []
+    },
+    "1894": {
+     "bbox": [
+      -91.5,
+      -26.2,
+      139.0,
+      56.5
+     ],
+     "checksum": "1220d220185c472b6edc41ac338fd1ae38077a301d3b6b6bd661a0f0c12dd7ffda75",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1894-12-09T12:00:00Z",
+     "hash": "481588097232144847096:52",
+     "provisional_rows": 0,
+     "rows": 52,
+     "size": 16354,
+     "start": "1894-01-10T00:00:00Z",
+     "storms": 52,
+     "versions": []
+    },
+    "1895": {
+     "bbox": [
+      -99.5,
+      -25.1,
+      142.0,
+      49.0
+     ],
+     "checksum": "12200e018ba4d1333e3d0e21d4b294b6653eeb4681a4e546919e4d14d079de6cdbe9",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1895-12-12T03:00:00Z",
+     "hash": "434605712555328757645:51",
+     "provisional_rows": 0,
+     "rows": 51,
+     "size": 15317,
+     "start": "1894-11-30T18:00:00Z",
+     "storms": 51,
+     "versions": []
+    },
+    "1896": {
+     "bbox": [
+      -91.2,
+      -39.5,
+      146.0,
+      60.8
+     ],
+     "checksum": "1220d6ae343e647ac8f0a85982078d561581c92d051cd5ccaa108de5e2073199b79c",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1896-11-29T18:00:00Z",
+     "hash": "449460148117315318392:46",
+     "provisional_rows": 0,
+     "rows": 46,
+     "size": 15714,
+     "start": "1896-01-11T00:00:00Z",
+     "storms": 46,
+     "versions": []
+    },
+    "1897": {
+     "bbox": [
+      -97.3,
+      -39.9,
+      142.9,
+      52.5
+     ],
+     "checksum": "1220dcf9189ae56b99d960c7d8744feaa6ddc1e03bfa972a3ae54dc6bd535f3fb12f",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1897-12-29T03:00:00Z",
+     "hash": "457865807810898627626:45",
+     "provisional_rows": 0,
+     "rows": 45,
+     "size": 14055,
+     "start": "1897-01-04T12:00:00Z",
+     "storms": 45,
+     "versions": []
+    },
+    "1898": {
+     "bbox": [
+      -94.9,
+      -39.8,
+      156.2,
+      52.0
+     ],
+     "checksum": "12209c838130e7313a9f352205cb6b30035dd929a2172e9af68ba3212d81bb172131",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1898-11-22T04:00:00Z",
+     "hash": "681672184858118208747:68",
+     "provisional_rows": 0,
+     "rows": 68,
+     "size": 20632,
+     "start": "1897-12-01T06:00:00Z",
+     "storms": 68,
+     "versions": []
+    },
+    "1899": {
+     "bbox": [
+      -96.2,
+      -39.1,
+      145.4,
+      57.8
+     ],
+     "checksum": "12208d2f50da177ed3b60718e5e777d498b4507bbe92bcefd15ebfd0d14e0ddcfc7e",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1899-11-17T04:00:00Z",
+     "hash": "432080478122245809021:49",
+     "provisional_rows": 0,
+     "rows": 49,
+     "size": 17345,
+     "start": "1898-12-11T00:00:00Z",
+     "storms": 49,
+     "versions": []
+    },
+    "1900": {
+     "bbox": [
+      -97.8,
+      -41.7,
+      142.7,
+      60.0
+     ],
+     "checksum": "1220e0cb52d16f57a14a6ff37956109618937c9da68e3d12a527ec8c2731ba140352",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1900-11-16T04:00:00Z",
+     "hash": "455281521106161058455:48",
+     "provisional_rows": 0,
+     "rows": 48,
+     "size": 16580,
+     "start": "1899-10-31T18:00:00Z",
+     "storms": 48,
+     "versions": []
+    },
+    "1901": {
+     "bbox": [
+      -97.8,
+      -39.7,
+      143.0,
+      55.3
+     ],
+     "checksum": "122019e47b6f75e4a847f21743150bce289ece6e0004445201f200939e9fd78395df",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1901-11-27T03:00:00Z",
+     "hash": "419279123110428623235:45",
+     "provisional_rows": 0,
+     "rows": 45,
+     "size": 16547,
+     "start": "1900-12-31T18:00:00Z",
+     "storms": 45,
+     "versions": []
+    },
+    "1902": {
+     "bbox": [
+      -97.4,
+      -37.8,
+      156.7,
+      51.6
+     ],
+     "checksum": "1220f274559798ebf3c9de442eddb1aa5240b7a7aaf573c31d62a12bf0454b1aea35",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1902-12-12T03:00:00Z",
+     "hash": "509431791219098063887:55",
+     "provisional_rows": 0,
+     "rows": 55,
+     "size": 16564,
+     "start": "1901-10-31T18:00:00Z",
+     "storms": 55,
+     "versions": []
+    },
+    "1903": {
+     "bbox": [
+      -99.6,
+      -36.1,
+      135.4,
+      55.2
+     ],
+     "checksum": "1220d892f9a3d68b2c2eb47a8d342c4a915819b61a4d4d3d2fb1b4a2d2438543ef71",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1903-11-27T03:00:00Z",
+     "hash": "650200546134374640372:69",
+     "provisional_rows": 0,
+     "rows": 69,
+     "size": 18737,
+     "start": "1902-10-31T18:00:00Z",
+     "storms": 69,
+     "versions": []
+    },
+    "1904": {
+     "bbox": [
+      -92.8,
+      -27.5,
+      150.0,
+      57.8
+     ],
+     "checksum": "12205440782031958e77bd1c069f23b3a3e65d4bd29d875fc81418ea5dcb77d80635",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1904-11-23T03:00:00Z",
+     "hash": "398772428706287862477:42",
+     "provisional_rows": 0,
+     "rows": 42,
+     "size": 12995,
+     "start": "1904-02-11T00:00:00Z",
+     "storms": 42,
+     "versions": []
+    },
+    "1905": {
+     "bbox": [
+      -93.4,
+      -33.5,
+      150.0,
+      54.0
+     ],
+     "checksum": "1220621a41d4193d1cb666c81c3f789c3ec24b3d90137d39bdd6a2ed7c83f1c45860",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1905-12-30T04:00:00Z",
+     "hash": "509931723700891174548:57",
+     "provisional_rows": 0,
+     "rows": 57,
+     "size": 16335,
+     "start": "1904-07-07T12:00:00Z",
+     "storms": 57,
+     "versions": []
+    },
+    "1906": {
+     "bbox": [
+      -90.5,
+      -27.6,
+      148.6,
+      54.0
+     ],
+     "checksum": "122024c7fbb4996466db2c07e6665c16cb42c32d3408b043fc7cf8c381dc27fd3e41",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1906-12-27T03:00:00Z",
+     "hash": "467129903580935526325:58",
+     "provisional_rows": 0,
+     "rows": 58,
+     "size": 17772,
+     "start": "1905-12-11T00:00:00Z",
+     "storms": 58,
+     "versions": []
+    },
+    "1907": {
+     "bbox": [
+      -94.1,
+      -37.3,
+      150.0,
+      45.0
+     ],
+     "checksum": "1220b46fc5fdc3999b04faf7bdcb1ed6933034becb381be206babbf9e4b6b915180a",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1907-11-26T03:00:00Z",
+     "hash": "629286792094557952564:63",
+     "provisional_rows": 0,
+     "rows": 63,
+     "size": 15813,
+     "start": "1906-12-11T00:00:00Z",
+     "storms": 63,
+     "versions": []
+    },
+    "1908": {
+     "bbox": [
+      -94.0,
+      -44.2,
+      156.0,
+      56.2
+     ],
+     "checksum": "1220a5f6219cb6f3969c696609bdac3d8170797499612b7a8f21022b7394a5630a99",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1909-01-02T03:00:00Z",
+     "hash": "573671385426619054057:58",
+     "provisional_rows": 0,
+     "rows": 58,
+     "size": 19078,
+     "start": "1907-11-01T12:00:00Z",
+     "storms": 58,
+     "versions": []
+    },
+    "1909": {
+     "bbox": [
+      -99.8,
+      -36.8,
+      159.8,
+      36.8
+     ],
+     "checksum": "1220fa48882b71661b9790d8765f03526e9efbda0b3c4c07f4c574380caa3ab909d1",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1909-12-17T04:00:00Z",
+     "hash": "631762633480028937828:68",
+     "provisional_rows": 0,
+     "rows": 68,
+     "size": 18901,
+     "start": "1908-07-31T12:00:00Z",
+     "storms": 68,
+     "versions": []
+    },
+    "1910": {
+     "bbox": [
+      -99.6,
+      -40.2,
+      154.8,
+      42.1
+     ],
+     "checksum": "1220d5b574255d6f5cc6c3ec665a45a00fb99d98ed094951ffb172d82d3cecfd67e6",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1910-12-05T04:00:00Z",
+     "hash": "483158353374001797902:53",
+     "provisional_rows": 0,
+     "rows": 53,
+     "size": 16436,
+     "start": "1910-01-10T00:00:00Z",
+     "storms": 53,
+     "versions": []
+    },
+    "1911": {
+     "bbox": [
+      -94.0,
+      -41.6,
+      157.0,
+      51.2
+     ],
+     "checksum": "122023dbd00aba908c40a00dc778a8382567d157d729d7678bebd0a00aea4980c06a",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1911-12-10T04:00:00Z",
+     "hash": "739594063471606598903:72",
+     "provisional_rows": 0,
+     "rows": 72,
+     "size": 22550,
+     "start": "1910-09-26T12:00:00Z",
+     "storms": 72,
+     "versions": []
+    },
+    "1912": {
+     "bbox": [
+      -97.8,
+      -45.3,
+      168.1,
+      50.0
+     ],
+     "checksum": "122098d99180c3972daf7da4ad48330bb989fa21885d4f2ac83b87235e206ea0c158",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1912-12-29T21:00:00Z",
+     "hash": "611136423313819891236:73",
+     "provisional_rows": 0,
+     "rows": 73,
+     "size": 21798,
+     "start": "1911-11-22T06:00:00Z",
+     "storms": 73,
+     "versions": []
+    },
+    "1913": {
+     "bbox": [
+      -100.8,
+      -43.2,
+      171.3,
+      48.0
+     ],
+     "checksum": "1220aa0aa1bedf88da468443b6b287c19138a0dad06d0a31ff036c8127149dc24e3e",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1913-12-27T22:00:00Z",
+     "hash": "587089314155041102368:63",
+     "provisional_rows": 0,
+     "rows": 63,
+     "size": 19719,
+     "start": "1912-07-11T12:00:00Z",
+     "storms": 63,
+     "versions": []
+    },
+    "1914": {
+     "bbox": [
+      -93.7,
+      -29.9,
+      164.3,
+      31.2
+     ],
+     "checksum": "1220633ee872f72a6d34b9359104f44a096644cf61857000a2933d1dce8da997a2d0",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1914-12-21T03:00:00Z",
+     "hash": "371573486426460678377:42",
+     "provisional_rows": 0,
+     "rows": 42,
+     "size": 14024,
+     "start": "1913-12-27T00:00:00Z",
+     "storms": 42,
+     "versions": []
+    },
+    "1915": {
+     "bbox": [
+      -96.7,
+      -43.3,
+      159.7,
+      52.2
+     ],
+     "checksum": "1220a43837efca0aa925c982c2276de32f30dfdf91b29926f96b7687563548183b1f",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1915-12-09T22:00:00Z",
+     "hash": "491365083150564560201:55",
+     "provisional_rows": 0,
+     "rows": 55,
+     "size": 17984,
+     "start": "1914-12-27T23:00:00Z",
+     "storms": 55,
+     "versions": []
+    },
+    "1916": {
+     "bbox": [
+      -102.5,
+      -38.3,
+      178.8,
+      51.0
+     ],
+     "checksum": "12203a1cf71dcc0081538c15bececc605403e5704d01376ef22d242025736de3ceda",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1916-11-23T03:00:00Z",
+     "hash": "595772254993556455358:70",
+     "provisional_rows": 0,
+     "rows": 70,
+     "size": 19993,
+     "start": "1915-12-21T23:30:00Z",
+     "storms": 70,
+     "versions": []
+    },
+    "1917": {
+     "bbox": [
+      -98.0,
+      -45.4,
+      163.8,
+      63.0
+     ],
+     "checksum": "1220baa407cd702bf77ac9e08ca593701970979bc7d52a2b16e86fda306cdfb9b541",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1917-11-13T22:00:00Z",
+     "hash": "479736192054769937336:55",
+     "provisional_rows": 0,
+     "rows": 55,
+     "size": 17248,
+     "start": "1916-07-15T12:00:00Z",
+     "storms": 55,
+     "versions": []
+    },
+    "1918": {
+     "bbox": [
+      -95.2,
+      -43.2,
+      167.3,
+      49.0
+     ],
+     "checksum": "1220d67a1126cc80c8e2150c7133a03e7d8dbefa3d7902ffb4ddbea286404485af93",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1918-12-30T22:00:00Z",
+     "hash": "722209305845787239605:72",
+     "provisional_rows": 0,
+     "rows": 72,
+     "size": 19531,
+     "start": "1917-09-01T12:00:00Z",
+     "storms": 72,
+     "versions": []
+    },
+    "1919": {
+     "bbox": [
+      -180.0,
+      -35.9,
+      180.0,
+      51.1
+     ],
+     "checksum": "12202d36851e205497e959f3eb1acb93b181f642b592232da26e965ac06285770c67",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1920-01-02T03:00:00Z",
+     "hash": "522490390491029501847:52",
+     "provisional_rows": 0,
+     "rows": 52,
+     "size": 16449,
+     "start": "1919-02-09T06:00:00Z",
+     "storms": 52,
+     "versions": []
+    },
+    "1920": {
+     "bbox": [
+      -94.8,
+      -32.0,
+      167.5,
+      42.1
+     ],
+     "checksum": "122099219bf11f3350bc0b434881be5c800a0230d19c13904c35f3bbd27c1f710208",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1920-11-28T03:00:00Z",
+     "hash": "481260620696378419344:52",
+     "provisional_rows": 0,
+     "rows": 52,
+     "size": 16576,
+     "start": "1920-01-04T06:00:00Z",
+     "storms": 52,
+     "versions": []
+    },
+    "1921": {
+     "bbox": [
+      -98.9,
+      -36.6,
+      160.0,
+      56.5
+     ],
+     "checksum": "1220647cc952c0816a7de4ae26ca23d4b21dc072ccc93691a220ade0902a73e30a0f",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1922-01-01T03:00:00Z",
+     "hash": "574144491059474388028:65",
+     "provisional_rows": 0,
+     "rows": 65,
+     "size": 20882,
+     "start": "1920-12-05T12:00:00Z",
+     "storms": 65,
+     "versions": []
+    },
+    "1922": {
+     "bbox": [
+      -100.2,
+      -35.4,
+      177.1,
+      51.0
+     ],
+     "checksum": "122011491c3e226a203d0345022be741f19e7222742240f8191975ab0364e5e9fbfc",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1922-12-11T03:00:00Z",
+     "hash": "646354852755406857884:74",
+     "provisional_rows": 0,
+     "rows": 74,
+     "size": 21309,
+     "start": "1921-07-01T00:00:00Z",
+     "storms": 74,
+     "versions": []
+    },
+    "1923": {
+     "bbox": [
+      -96.1,
+      -42.9,
+      175.8,
+      67.0
+     ],
+     "checksum": "1220ec9177b4d80c49b8fdbe7a27b8d3a15e69b70e8d1c3600af591c5d0ad352cb93",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1923-12-24T03:00:00Z",
+     "hash": "702366923705525037173:75",
+     "provisional_rows": 0,
+     "rows": 75,
+     "size": 23130,
+     "start": "1923-01-06T00:00:00Z",
+     "storms": 75,
+     "versions": []
+    },
+    "1924": {
+     "bbox": [
+      -98.3,
+      -29.7,
+      160.1,
+      55.3
+     ],
+     "checksum": "12203d6151c0143836bcc102ab2fa3d985f9592ebfa45a7c9da56b62ef127853c8c9",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1924-12-23T22:00:00Z",
+     "hash": "485670546537736028366:56",
+     "provisional_rows": 0,
+     "rows": 56,
+     "size": 17213,
+     "start": "1923-12-30T18:00:00Z",
+     "storms": 56,
+     "versions": []
+    },
+    "1925": {
+     "bbox": [
+      -100.0,
+      -32.7,
+      162.7,
+      40.5
+     ],
+     "checksum": "1220d6d40e136f96272a61dbc79ede948fe538415b744d33c9f223090d10dcc15c55",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1925-12-20T22:00:00Z",
+     "hash": "529044845566965794965:62",
+     "provisional_rows": 0,
+     "rows": 62,
+     "size": 17441,
+     "start": "1924-12-30T06:00:00Z",
+     "storms": 62,
+     "versions": []
+    },
+    "1926": {
+     "bbox": [
+      -97.0,
+      -37.0,
+      165.5,
+      58.2
+     ],
+     "checksum": "1220deab744a7333fd9311de49882ff4d90f307c0abdff92e9dc0ec2d1f7b20f2fc9",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1926-12-27T03:00:00Z",
+     "hash": "567736257500139160331:66",
+     "provisional_rows": 0,
+     "rows": 66,
+     "size": 21275,
+     "start": "1925-12-10T00:00:00Z",
+     "storms": 66,
+     "versions": []
+    },
+    "1927": {
+     "bbox": [
+      -87.0,
+      -35.8,
+      160.0,
+      72.0
+     ],
+     "checksum": "12202db16cf3bc21710ffd694248fe6ec92925a210648a212cd64c651d01b3538ef5",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1927-12-08T22:00:00Z",
+     "hash": "684064536306298171697:66",
+     "provisional_rows": 0,
+     "rows": 66,
+     "size": 19627,
+     "start": "1926-12-18T23:00:00Z",
+     "storms": 66,
+     "versions": []
+    },
+    "1928": {
+     "bbox": [
+      -99.7,
+      -31.2,
+      160.2,
+      49.5
+     ],
+     "checksum": "1220e5f49c8dc211638b6116ad0a8ee1e0582f4e24974989234e536e5011404dfc69",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1928-12-24T03:00:00Z",
+     "hash": "668245662574252112784:73",
+     "provisional_rows": 0,
+     "rows": 73,
+     "size": 21425,
+     "start": "1927-10-31T18:00:00Z",
+     "storms": 73,
+     "versions": []
+    },
+    "1929": {
+     "bbox": [
+      -109.5,
+      -31.8,
+      164.0,
+      48.8
+     ],
+     "checksum": "1220b5e9a3eb35fbd218f2649cd533ed85c3c38e25ad4e7e7e53bafdd950f09283ef",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1929-12-10T22:00:00Z",
+     "hash": "636903067817601952366:70",
+     "provisional_rows": 0,
+     "rows": 70,
+     "size": 19564,
+     "start": "1928-12-11T00:00:00Z",
+     "storms": 70,
+     "versions": []
+    },
+    "1930": {
+     "bbox": [
+      -95.5,
+      -26.4,
+      156.7,
+      46.0
+     ],
+     "checksum": "122015ac79c1507d827a69114096cc6340381bf72bf42b921c095a67c62e9f85c453",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1930-12-22T03:00:00Z",
+     "hash": "601906377316941930218:64",
+     "provisional_rows": 0,
+     "rows": 64,
+     "size": 19142,
+     "start": "1929-09-01T06:00:00Z",
+     "storms": 64,
+     "versions": []
+    },
+    "1931": {
+     "bbox": [
+      -99.3,
+      -27.2,
+      158.8,
+      44.8
+     ],
+     "checksum": "1220912d6770c630b58a089a71e653c18fc32bb4806b3f5166715cf68c7cef8a41db",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1931-12-24T03:00:00Z",
+     "hash": "532820875068053682117:64",
+     "provisional_rows": 0,
+     "rows": 64,
+     "size": 17419,
+     "start": "1930-12-11T00:00:00Z",
+     "storms": 64,
+     "versions": []
+    },
+    "1932": {
+     "bbox": [
+      -100.3,
+      -34.3,
+      165.3,
+      72.5
+     ],
+     "checksum": "12201f5ddbad8964c4507fe9d33b4b3f769135b2d3ae2e04da094350549d5526d759",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1932-12-07T21:00:00Z",
+     "hash": "817979037622317935299:80",
+     "provisional_rows": 0,
+     "rows": 80,
+     "size": 24082,
+     "start": "1931-07-01T12:00:00Z",
+     "storms": 80,
+     "versions": []
+    },
+    "1933": {
+     "bbox": [
+      -100.5,
+      -31.7,
+      165.0,
+      62.1
+     ],
+     "checksum": "1220ff88fe8f5d5f2a4c72a273ad4557c5cefb5a0997f6876fdeda4eb181eeb6b1cd",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1933-12-15T03:00:00Z",
+     "hash": "745749947025798068111:77",
+     "provisional_rows": 0,
+     "rows": 77,
+     "size": 24542,
+     "start": "1932-10-08T18:00:00Z",
+     "storms": 77,
+     "versions": []
+    },
+    "1934": {
+     "bbox": [
+      -102.4,
+      -37.9,
+      159.9,
+      53.0
+     ],
+     "checksum": "122001fbcd1c5d2c118092a3a6ca7980d7a72ce7b1d3ea4787bfce76ed9faa6524fa",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1934-12-15T22:00:00Z",
+     "hash": "859580247035142288454:78",
+     "provisional_rows": 0,
+     "rows": 78,
+     "size": 22919,
+     "start": "1933-07-01T12:00:00Z",
+     "storms": 78,
+     "versions": []
+    },
+    "1935": {
+     "bbox": [
+      -98.0,
+      -38.7,
+      162.8,
+      57.0
+     ],
+     "checksum": "12207284e101fb8f06abd09614709a742e2d6dbd99e38515ef8b01059ee534c3e534",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1935-12-24T09:00:00Z",
+     "hash": "680797759843794231174:78",
+     "provisional_rows": 0,
+     "rows": 78,
+     "size": 25121,
+     "start": "1934-07-01T12:00:00Z",
+     "storms": 78,
+     "versions": []
+    },
+    "1936": {
+     "bbox": [
+      -100.6,
+      -33.7,
+      163.5,
+      54.5
+     ],
+     "checksum": "122015d10f47cf3b415f5fa74f58dc3e9b81b69b8e320b80e3e3de3bf7f44a6af044",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1936-12-16T00:00:00Z",
+     "hash": "605314448498874591792:71",
+     "provisional_rows": 0,
+     "rows": 71,
+     "size": 21715,
+     "start": "1935-07-01T12:00:00Z",
+     "storms": 71,
+     "versions": []
+    },
+    "1937": {
+     "bbox": [
+      -94.2,
+      -39.8,
+      163.5,
+      64.0
+     ],
+     "checksum": "1220e277ab41342471d38423053f45074c5f5ce37f70034d42a1fe508b581142d29f",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1937-12-28T03:00:00Z",
+     "hash": "573344035081714206814:63",
+     "provisional_rows": 0,
+     "rows": 63,
+     "size": 20409,
+     "start": "1936-12-20T06:00:00Z",
+     "storms": 63,
+     "versions": []
+    },
+    "1938": {
+     "bbox": [
+      -100.4,
+      -35.0,
+      160.5,
+      54.5
+     ],
+     "checksum": "1220af49bde5551741672436b7b823ecc2bb4a51e8fa7d662ce25b3cbeba7fcf52af",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1938-12-10T22:00:00Z",
+     "hash": "676025120533490447350:66",
+     "provisional_rows": 0,
+     "rows": 66,
+     "size": 21572,
+     "start": "1938-01-01T06:00:00Z",
+     "storms": 66,
+     "versions": []
+    },
+    "1939": {
+     "bbox": [
+      -94.2,
+      -40.0,
+      161.7,
+      56.0
+     ],
+     "checksum": "1220c0621185dd1f2410ecbb90a214cb376c74004aa3457d9fe0dbd0c19cdc2f6d48",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1939-12-26T22:00:00Z",
+     "hash": "776138177247515129156:87",
+     "provisional_rows": 0,
+     "rows": 87,
+     "size": 25123,
+     "start": "1938-12-11T00:00:00Z",
+     "storms": 87,
+     "versions": []
+    },
+    "1940": {
+     "bbox": [
+      -95.1,
+      -29.8,
+      178.3,
+      53.6
+     ],
+     "checksum": "12202263629bd83d0c6ecf094917aac81062af3b40faf38d80f3852da12387142d35",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1940-12-24T00:00:00Z",
+     "hash": "749101926482212574823:82",
+     "provisional_rows": 0,
+     "rows": 82,
+     "size": 25526,
+     "start": "1939-12-13T06:00:00Z",
+     "storms": 82,
+     "versions": []
+    },
+    "1941": {
+     "bbox": [
+      -180.0,
+      -31.2,
+      180.0,
+      58.2
+     ],
+     "checksum": "122056a0e19093c7e9fdd17d0b5d562b296c8801a23d877433be9e7a03d01905821e",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1941-12-30T00:00:00Z",
+     "hash": "730208194180485601662:73",
+     "provisional_rows": 0,
+     "rows": 73,
+     "size": 22766,
+     "start": "1940-08-01T12:00:00Z",
+     "storms": 73,
+     "versions": []
+    },
+    "1942": {
+     "bbox": [
+      -166.9,
+      -32.5,
+      179.0,
+      53.5
+     ],
+     "checksum": "1220a55a427712ad3cf1a609f9d8c6ef83fe65f8a07f74b3dd82bb37750c7ebf3bf4",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1942-12-17T00:00:00Z",
+     "hash": "639407040834652247414:67",
+     "provisional_rows": 0,
+     "rows": 67,
+     "size": 20064,
+     "start": "1942-01-03T23:00:00Z",
+     "storms": 67,
+     "versions": []
+    },
+    "1943": {
+     "bbox": [
+      -180.0,
+      -33.4,
+      180.0,
+      54.0
+     ],
+     "checksum": "122067f76646dd67d896877090a506a9fe5a29b1817076c57dc46c6c51414879d635",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1943-12-22T00:00:00Z",
+     "hash": "842857946297980716873:82",
+     "provisional_rows": 0,
+     "rows": 82,
+     "size": 24116,
+     "start": "1942-12-21T01:00:00Z",
+     "storms": 82,
+     "versions": []
+    },
+    "1944": {
+     "bbox": [
+      -180.0,
+      -33.5,
+      180.0,
+      66.0
+     ],
+     "checksum": "1220f7d40264a44610ad1c66ea7bd6f737399018acb8ead99b3e5f399bee78ad6825",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1945-01-02T03:00:00Z",
+     "hash": "759838895943574897572:83",
+     "provisional_rows": 0,
+     "rows": 83,
+     "size": 23011,
+     "start": "1943-10-31T18:00:00Z",
+     "storms": 83,
+     "versions": []
+    },
+    "1945": {
+     "bbox": [
+      -104.5,
+      -34.2,
+      176.0,
+      64.5
+     ],
+     "checksum": "1220a65142b6776713c4852063eb3c9db13d1ea2402c19cfed22f24a6e78eb952c71",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1945-12-14T03:00:00Z",
+     "hash": "835115494780158077843:87",
+     "provisional_rows": 0,
+     "rows": 87,
+     "size": 25230,
+     "start": "1944-09-15T06:00:00Z",
+     "storms": 87,
+     "versions": []
+    },
+    "1946": {
+     "bbox": [
+      -180.0,
+      -32.4,
+      180.0,
+      52.5
+     ],
+     "checksum": "122018ffa6fbb2caaadf05356766b1be7ddae8079c9d4efea0051982f2b9ec9c21f0",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1946-12-17T00:00:00Z",
+     "hash": "823412778961090852418:81",
+     "provisional_rows": 0,
+     "rows": 81,
+     "size": 23500,
+     "start": "1945-11-01T06:00:00Z",
+     "storms": 81,
+     "versions": []
+    },
+    "1947": {
+     "bbox": [
+      -180.0,
+      -36.0,
+      180.0,
+      40.0
+     ],
+     "checksum": "1220359e344e3321b760fad078b36286b4d2e421e58103ea866a8a0139bf1eeea138",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1947-12-29T00:00:00Z",
+     "hash": "948153821426205373379:102",
+     "provisional_rows": 0,
+     "rows": 102,
+     "size": 25656,
+     "start": "1946-11-26T06:00:00Z",
+     "storms": 102,
+     "versions": []
+    },
+    "1948": {
+     "bbox": [
+      -180.0,
+      -34.0,
+      180.0,
+      63.0
+     ],
+     "checksum": "1220e3ee9ed96112d3ad6ad4e7faebec5011f87ee9ad42dc4e9d42bb3799ff536be3",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1948-12-16T00:00:00Z",
+     "hash": "713547444884662960146:85",
+     "provisional_rows": 0,
+     "rows": 85,
+     "size": 23360,
+     "start": "1947-12-27T23:00:00Z",
+     "storms": 85,
+     "versions": []
+    },
+    "1949": {
+     "bbox": [
+      -180.0,
+      -36.9,
+      180.0,
+      66.0
+     ],
+     "checksum": "122009311eb6a2b9c83d4fe3cc8354d05c9f57d1c4b32f8f3641a44b0678d8dd2fa8",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1949-12-15T00:00:00Z",
+     "hash": "890033972591816023971:104",
+     "provisional_rows": 0,
+     "rows": 104,
+     "size": 30498,
+     "start": "1948-07-10T12:00:00Z",
+     "storms": 104,
+     "versions": []
+    },
+    "1950": {
+     "bbox": [
+      -180.0,
+      -33.9,
+      180.0,
+      61.8
+     ],
+     "checksum": "1220d8737f0d28e360b04c98ea869b2dfad0024c4c3305782a4a1e367d0bee2e5d34",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1951-01-01T12:00:00Z",
+     "hash": "976807174172973514996:109",
+     "provisional_rows": 0,
+     "rows": 109,
+     "size": 31893,
+     "start": "1949-12-09T00:00:00Z",
+     "storms": 109,
+     "versions": []
+    },
+    "1951": {
+     "bbox": [
+      -180.0,
+      -38.0,
+      180.0,
+      81.0
+     ],
+     "checksum": "12207a4d716059220a25fa06b39cf552d370642d2b17314ab1b940d177972591f583",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1951-12-19T00:00:00Z",
+     "hash": "907768417445773577739:93",
+     "provisional_rows": 0,
+     "rows": 93,
+     "size": 31707,
+     "start": "1950-08-19T00:00:00Z",
+     "storms": 93,
+     "versions": []
+    },
+    "1952": {
+     "bbox": [
+      -180.0,
+      -32.9,
+      180.0,
+      57.7
+     ],
+     "checksum": "12208c3d48aab44eb0ee4ecdd2e93ed23b18c9caadd3f69aa680164b3d42f7f2da8f",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1953-01-06T06:00:00Z",
+     "hash": "919072572357639298023:100",
+     "provisional_rows": 0,
+     "rows": 100,
+     "size": 31497,
+     "start": "1951-11-17T06:00:00Z",
+     "storms": 100,
+     "versions": []
+    },
+    "1953": {
+     "bbox": [
+      -180.0,
+      -31.7,
+      180.0,
+      62.5
+     ],
+     "checksum": "12206cc73e5383f647d4846e9acc23323f3edcc8b0a7d9dd2fdbefcf74d789026124",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1953-12-23T18:00:00Z",
+     "hash": "827111702950878366598:85",
+     "provisional_rows": 0,
+     "rows": 85,
+     "size": 27577,
+     "start": "1952-10-26T20:00:00Z",
+     "storms": 85,
+     "versions": []
+    },
+    "1954": {
+     "bbox": [
+      -180.0,
+      -36.0,
+      180.0,
+      61.3
+     ],
+     "checksum": "1220c75b5001a5a92d3e57e8a7780cc3bdc0723657a15e33a1cd8325546ba1614de9",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1955-01-06T00:00:00Z",
+     "hash": "889209368105581098868:90",
+     "provisional_rows": 0,
+     "rows": 90,
+     "size": 27902,
+     "start": "1953-12-27T18:00:00Z",
+     "storms": 90,
+     "versions": []
+    },
+    "1955": {
+     "bbox": [
+      -180.0,
+      -43.0,
+      180.0,
+      73.0
+     ],
+     "checksum": "12207360b0c2053a1348080223303e97cad9cef8353c8f9e2db9b4f86cb1ffb3f9a7",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1955-12-18T12:00:00Z",
+     "hash": "895799382123619732975:97",
+     "provisional_rows": 0,
+     "rows": 97,
+     "size": 31587,
+     "start": "1954-07-20T06:00:00Z",
+     "storms": 97,
+     "versions": []
+    },
+    "1956": {
+     "bbox": [
+      -180.0,
+      -45.1,
+      180.0,
+      73.0
+     ],
+     "checksum": "1220d64b142759f2e212803abbbdc00367c634222c507c702c26e51a74be5191baba",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1957-01-01T00:00:00Z",
+     "hash": "1014910457667353607375:115",
+     "provisional_rows": 0,
+     "rows": 115,
+     "size": 32355,
+     "start": "1955-11-12T01:00:00Z",
+     "storms": 115,
+     "versions": []
+    },
+    "1957": {
+     "bbox": [
+      -180.0,
+      -33.8,
+      180.0,
+      54.3
+     ],
+     "checksum": "122095de09acd48b906da033cd3eeccab1a6c33ed6d1b510747838f1c21b5e6c62cc",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1957-12-26T03:00:00Z",
+     "hash": "836515851215603886815:86",
+     "provisional_rows": 0,
+     "rows": 86,
+     "size": 30862,
+     "start": "1956-08-26T16:00:00Z",
+     "storms": 86,
+     "versions": []
+    },
+    "1958": {
+     "bbox": [
+      -180.0,
+      -34.9,
+      180.0,
+      57.1
+     ],
+     "checksum": "12209cba6d4653701b45b01ba7be87ab974047f00fd15df4514299043353635de742",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1958-12-12T18:00:00Z",
+     "hash": "1022510405918472495337:115",
+     "provisional_rows": 0,
+     "rows": 115,
+     "size": 35335,
+     "start": "1957-11-07T06:00:00Z",
+     "storms": 115,
+     "versions": []
+    },
+    "1959": {
+     "bbox": [
+      -180.0,
+      -37.3,
+      180.0,
+      58.5
+     ],
+     "checksum": "1220d1712e45e52bec55d0856661f98d215d1f49ff4fcb9696971662b70202877edb",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1960-01-03T18:00:00Z",
+     "hash": "989535763688004855594:107",
+     "provisional_rows": 0,
+     "rows": 107,
+     "size": 34309,
+     "start": "1958-10-08T06:00:00Z",
+     "storms": 107,
+     "versions": []
+    },
+    "1960": {
+     "bbox": [
+      -180.0,
+      -39.7,
+      180.0,
+      61.5
+     ],
+     "checksum": "1220dea0ec9b47c43d210dec1db2c7644ae845994ed5a7df4b739bf67b75b3d9eb65",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1960-12-20T18:00:00Z",
+     "hash": "932255149300018101645:98",
+     "provisional_rows": 0,
+     "rows": 98,
+     "size": 34345,
+     "start": "1959-10-29T18:00:00Z",
+     "storms": 98,
+     "versions": []
+    },
+    "1961": {
+     "bbox": [
+      -180.0,
+      -44.4,
+      180.0,
+      69.5
+     ],
+     "checksum": "12200851309ea8dba7a2ef1fc9ddc86ae28ce55f97e2541b7187aa519ea1034d438b",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1961-12-14T06:00:00Z",
+     "hash": "1201095815983612275867:125",
+     "provisional_rows": 0,
+     "rows": 125,
+     "size": 38557,
+     "start": "1960-07-15T00:00:00Z",
+     "storms": 125,
+     "versions": []
+    },
+    "1962": {
+     "bbox": [
+      -180.0,
+      -39.8,
+      180.0,
+      62.8
+     ],
+     "checksum": "122016a098244226c04c23a96c6581f9fe1c9d2882176021db80c60c9a43b4b23159",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1962-12-13T03:00:00Z",
+     "hash": "950212630565336841714:103",
+     "provisional_rows": 0,
+     "rows": 103,
+     "size": 34217,
+     "start": "1961-11-28T23:00:00Z",
+     "storms": 103,
+     "versions": []
+    },
+    "1963": {
+     "bbox": [
+      -180.0,
+      -45.9,
+      180.0,
+      73.6
+     ],
+     "checksum": "1220b99a2588f1429fd894124befa965170f7a41d80a0d114f218b7b071f7321c30d",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1963-12-29T12:00:00Z",
+     "hash": "1035038015399729904457:121",
+     "provisional_rows": 0,
+     "rows": 121,
+     "size": 41075,
+     "start": "1962-10-06T00:00:00Z",
+     "storms": 121,
+     "versions": []
+    },
+    "1964": {
+     "bbox": [
+      -180.0,
+      -46.0,
+      180.0,
+      60.5
+     ],
+     "checksum": "122013d526a369f5f4defd615560777ca51de6efe2ad3eb02710e8de9499a60122c9",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1965-01-01T12:00:00Z",
+     "hash": "1130057821595364915577:121",
+     "provisional_rows": 0,
+     "rows": 121,
+     "size": 39809,
+     "start": "1963-11-14T00:00:00Z",
+     "storms": 121,
+     "versions": []
+    },
+    "1965": {
+     "bbox": [
+      -180.0,
+      -39.7,
+      180.0,
+      64.0
+     ],
+     "checksum": "1220a1d98bd83d74c86624eb88c30dfe5dea8353f11d6d36f2e0a68076fb7c513264",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1966-01-04T03:00:00Z",
+     "hash": "1110773623918091135788:124",
+     "provisional_rows": 0,
+     "rows": 124,
+     "size": 39213,
+     "start": "1964-11-01T16:00:00Z",
+     "storms": 124,
+     "versions": []
+    },
+    "1966": {
+     "bbox": [
+      -180.0,
+      -40.0,
+      180.0,
+      83.0
+     ],
+     "checksum": "122040348e8bc4887025f8dd347f694b62b5fe5507c7a95957f8d70b4485da400f01",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1967-01-04T03:00:00Z",
+     "hash": "1188330171957459861328:127",
+     "provisional_rows": 0,
+     "rows": 127,
+     "size": 41315,
+     "start": "1965-08-09T18:00:00Z",
+     "storms": 127,
+     "versions": []
+    },
+    "1967": {
+     "bbox": [
+      -180.0,
+      -42.5,
+      180.0,
+      59.5
+     ],
+     "checksum": "12209f72a359bf2be16b15c88a555f8a21ef0e4e4a71705864f364fdb74c9567dc55",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1967-12-21T06:00:00Z",
+     "hash": "1166172572602870453451:135",
+     "provisional_rows": 0,
+     "rows": 135,
+     "size": 43994,
+     "start": "1966-09-28T06:00:00Z",
+     "storms": 135,
+     "versions": []
+    },
+    "1968": {
+     "bbox": [
+      -180.0,
+      -46.0,
+      180.0,
+      58.5
+     ],
+     "checksum": "12203b851281dd1d5522e361984a2cc3f86d5b34022aa58d9b841b4442438bfcd8a1",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1968-12-17T15:00:00Z",
+     "hash": "1102089974833952292267:122",
+     "provisional_rows": 0,
+     "rows": 122,
+     "size": 41027,
+     "start": "1967-10-30T06:00:00Z",
+     "storms": 122,
+     "versions": []
+    },
+    "1969": {
+     "bbox": [
+      -180.0,
+      -36.0,
+      180.0,
+      67.0
+     ],
+     "checksum": "1220bae3eddb120d3aa0ce063cac9ca19099001784ad8f655216886d5fd352fa352f",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1969-12-26T15:00:00Z",
+     "hash": "1161695671025080715688:113",
+     "provisional_rows": 0,
+     "rows": 113,
+     "size": 35586,
+     "start": "1968-10-28T00:00:00Z",
+     "storms": 113,
+     "versions": []
+    },
+    "1970": {
+     "bbox": [
+      -180.0,
+      -40.0,
+      180.0,
+      67.3
+     ],
+     "checksum": "122047246e12462640343dab8d92e4bc1e12a67aeeba47bef75d39c52123c44360c8",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1970-12-17T00:00:00Z",
+     "hash": "1419202296741450073953:143",
+     "provisional_rows": 0,
+     "rows": 143,
+     "size": 43981,
+     "start": "1969-08-18T18:00:00Z",
+     "storms": 143,
+     "versions": []
+    },
+    "1971": {
+     "bbox": [
+      -180.0,
+      -40.0,
+      180.0,
+      68.0
+     ],
+     "checksum": "1220e045640367aef4909f1b4aca0a233cca1bd19ff5e853eabc5d1b6933b55d2030",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1971-12-29T18:00:00Z",
+     "hash": "1285707532443713126562:143",
+     "provisional_rows": 0,
+     "rows": 143,
+     "size": 48663,
+     "start": "1970-09-16T06:00:00Z",
+     "storms": 143,
+     "versions": []
+    },
+    "1972": {
+     "bbox": [
+      -180.0,
+      -39.0,
+      180.0,
+      63.0
+     ],
+     "checksum": "12203e201041517e84ae1985601fef458c230f4eb52f69a3c6288f837cd4440f82d8",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1972-12-21T12:00:00Z",
+     "hash": "1184889286103410962116:126",
+     "provisional_rows": 0,
+     "rows": 126,
+     "size": 46901,
+     "start": "1971-07-09T06:00:00Z",
+     "storms": 126,
+     "versions": []
+    },
+    "1973": {
+     "bbox": [
+      -180.0,
+      -46.9,
+      180.0,
+      65.0
+     ],
+     "checksum": "1220792bd5968d3b6032a5872b9930662e162273c9006e5a85e204fc6e9691a11a06",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1973-12-27T12:00:00Z",
+     "hash": "1122155108561315731581:124",
+     "provisional_rows": 0,
+     "rows": 124,
+     "size": 39116,
+     "start": "1972-10-19T00:00:00Z",
+     "storms": 124,
+     "versions": []
+    },
+    "1974": {
+     "bbox": [
+      -180.0,
+      -46.1,
+      180.0,
+      64.0
+     ],
+     "checksum": "1220174f54ca55cc331c6315b2173708a2a2f436e8744e37f31051c5cb083ad4f5ad",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1974-12-24T12:00:00Z",
+     "hash": "1252112178413888636139:137",
+     "provisional_rows": 0,
+     "rows": 137,
+     "size": 44299,
+     "start": "1973-07-07T00:00:00Z",
+     "storms": 137,
+     "versions": []
+    },
+    "1975": {
+     "bbox": [
+      -180.0,
+      -45.4,
+      180.0,
+      65.5
+     ],
+     "checksum": "12202d496a596fbaaa880368b42192294d3d5bd0bd848790111869f6118796aa51ae",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1975-12-30T12:00:00Z",
+     "hash": "1493825718507634232662:140",
+     "provisional_rows": 0,
+     "rows": 140,
+     "size": 39326,
+     "start": "1974-10-17T00:00:00Z",
+     "storms": 140,
+     "versions": []
+    },
+    "1976": {
+     "bbox": [
+      -180.0,
+      -46.4,
+      180.0,
+      58.0
+     ],
+     "checksum": "1220a3e71fa7fd3f7b0d657c9c319adf9c4b420a2d4a32448f5a0393627c410e57ef",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1977-01-03T12:00:00Z",
+     "hash": "1081700675238002437568:117",
+     "provisional_rows": 0,
+     "rows": 117,
+     "size": 41337,
+     "start": "1975-07-31T00:00:00Z",
+     "storms": 117,
+     "versions": []
+    },
+    "1977": {
+     "bbox": [
+      -180.0,
+      -44.0,
+      180.0,
+      60.0
+     ],
+     "checksum": "12201c9d533a5eaa53f15ec43d3a47fe32d18468e92c54091a31b4228b7948e49b5d",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1978-01-08T00:00:00Z",
+     "hash": "836530963624734463343:98",
+     "provisional_rows": 0,
+     "rows": 98,
+     "size": 32742,
+     "start": "1976-10-02T18:00:00Z",
+     "storms": 98,
+     "versions": []
+    },
+    "1978": {
+     "bbox": [
+      -180.0,
+      -44.5,
+      180.0,
+      61.0
+     ],
+     "checksum": "1220d007779845a29dba19cf147e60d4311c574cdade73139324bbc91a8c31729025",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1978-12-18T00:00:00Z",
+     "hash": "1288397329526691542236:128",
+     "provisional_rows": 0,
+     "rows": 128,
+     "size": 43411,
+     "start": "1977-11-05T12:00:00Z",
+     "storms": 128,
+     "versions": []
+    },
+    "1979": {
+     "bbox": [
+      -180.0,
+      -46.0,
+      180.0,
+      59.0
+     ],
+     "checksum": "1220ae93706eb05d1df01691fd3e40ffb785718a529c802bd359c51cc118481fb218",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1979-12-23T12:00:00Z",
+     "hash": "940487778601827697176:105",
+     "provisional_rows": 0,
+     "rows": 105,
+     "size": 39312,
+     "start": "1978-11-19T12:00:00Z",
+     "storms": 105,
+     "versions": []
+    },
+    "1980": {
+     "bbox": [
+      -180.0,
+      -50.0,
+      180.0,
+      59.0
+     ],
+     "checksum": "12203e877715edcea298648586241d639c20910970221cfc0839c88d2e832279ef8a",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1980-12-24T00:00:00Z",
+     "hash": "915864792824452433317:105",
+     "provisional_rows": 0,
+     "rows": 105,
+     "size": 37552,
+     "start": "1979-08-26T00:00:00Z",
+     "storms": 105,
+     "versions": []
+    },
+    "1981": {
+     "bbox": [
+      -180.0,
+      -37.6,
+      180.0,
+      58.1
+     ],
+     "checksum": "1220d096cf55aa425c0826994bce17758022c3538057905e5399aa66c2bf2ec48a66",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1981-12-29T18:00:00Z",
+     "hash": "992534225710512447163:112",
+     "provisional_rows": 0,
+     "rows": 112,
+     "size": 38600,
+     "start": "1980-11-03T00:00:00Z",
+     "storms": 112,
+     "versions": []
+    },
+    "1982": {
+     "bbox": [
+      -180.0,
+      -45.2,
+      180.0,
+      61.0
+     ],
+     "checksum": "12204fdc80b2cb07849b2c61e2fea1a73453adb5a182e2eebae2985f519b5c28b4af",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1982-12-11T18:00:00Z",
+     "hash": "1030820972619119858399:116",
+     "provisional_rows": 0,
+     "rows": 116,
+     "size": 39899,
+     "start": "1981-07-25T12:00:00Z",
+     "storms": 116,
+     "versions": []
+    },
+    "1983": {
+     "bbox": [
+      -180.0,
+      -41.1,
+      180.0,
+      46.4
+     ],
+     "checksum": "122006944866f101d383ee15d4d3c4d23aaea551e03ffe8dc4a9e115d0a0ec995612",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1983-12-22T12:00:00Z",
+     "hash": "790876359465139935118:95",
+     "provisional_rows": 0,
+     "rows": 95,
+     "size": 33887,
+     "start": "1982-07-04T18:00:00Z",
+     "storms": 95,
+     "versions": []
+    },
+    "1984": {
+     "bbox": [
+      -180.0,
+      -39.2,
+      180.0,
+      51.0
+     ],
+     "checksum": "12201336d38c7b17248f3da30aea591f9daeb0be68c55ae4261d068b420bd522b039",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1984-12-24T12:00:00Z",
+     "hash": "1051754832107344842895:120",
+     "provisional_rows": 0,
+     "rows": 120,
+     "size": 42099,
+     "start": "1983-07-11T06:00:00Z",
+     "storms": 120,
+     "versions": []
+    },
+    "1985": {
+     "bbox": [
+      -180.0,
+      -50.0,
+      180.0,
+      60.0
+     ],
+     "checksum": "122083d22002cb52360af2c75e70e6964552dc32c60371129e42f80fe414c6c69035",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1985-12-25T18:00:00Z",
+     "hash": "1129197215027901475622:128",
+     "provisional_rows": 0,
+     "rows": 128,
+     "size": 44360,
+     "start": "1984-11-09T06:00:00Z",
+     "storms": 128,
+     "versions": []
+    },
+    "1986": {
+     "bbox": [
+      -180.0,
+      -41.6,
+      180.0,
+      57.0
+     ],
+     "checksum": "1220486115ce0d31600e2f85fe88a7059f84eb32b4a841acfd645c20e5dd77441027",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1987-01-03T00:00:00Z",
+     "hash": "940434003567370054453:110",
+     "provisional_rows": 0,
+     "rows": 110,
+     "size": 40185,
+     "start": "1985-09-22T06:00:00Z",
+     "storms": 110,
+     "versions": []
+    },
+    "1987": {
+     "bbox": [
+      -180.0,
+      -44.5,
+      180.0,
+      54.2
+     ],
+     "checksum": "122074c7bfdae03bfedfd5fba77f96aa60b14d7601b8a68322780ee289ec83f555fa",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1987-12-23T06:00:00Z",
+     "hash": "978372762637040476034:104",
+     "provisional_rows": 0,
+     "rows": 104,
+     "size": 36919,
+     "start": "1986-07-30T12:00:00Z",
+     "storms": 104,
+     "versions": []
+    },
+    "1988": {
+     "bbox": [
+      -180.0,
+      -44.3,
+      180.0,
+      56.0
+     ],
+     "checksum": "1220a22f58179fdce2cba7ee2a44b458bfa27be85046cbbffa504f794162b0bd3956",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1988-12-27T12:00:00Z",
+     "hash": "1094866757755948010373:108",
+     "provisional_rows": 0,
+     "rows": 108,
+     "size": 35610,
+     "start": "1987-10-31T06:00:00Z",
+     "storms": 108,
+     "versions": []
+    },
+    "1989": {
+     "bbox": [
+      -180.0,
+      -49.0,
+      180.0,
+      61.5
+     ],
+     "checksum": "1220578b77bff7ced32ef6a32c917f2fadca8109921b90e32c6f3a93a5c16d2e6a0c",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1989-12-29T12:00:00Z",
+     "hash": "1097843939112312842209:123",
+     "provisional_rows": 0,
+     "rows": 123,
+     "size": 42639,
+     "start": "1988-10-30T06:00:00Z",
+     "storms": 123,
+     "versions": []
+    },
+    "1990": {
+     "bbox": [
+      -180.0,
+      -43.0,
+      180.0,
+      61.0
+     ],
+     "checksum": "1220e48a4317385b0f1f7a749481c005ed40332ec066883c4c50628e91052a8a858c",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1990-12-24T18:00:00Z",
+     "hash": "1130607941181583273489:120",
+     "provisional_rows": 0,
+     "rows": 120,
+     "size": 44597,
+     "start": "1989-07-07T12:00:00Z",
+     "storms": 120,
+     "versions": []
+    },
+    "1991": {
+     "bbox": [
+      -180.0,
+      -53.0,
+      180.0,
+      55.0
+     ],
+     "checksum": "122021a174ae852a996eda3650f5dc49a49762d68bfc45a28659a481ccf72db56ebb",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1991-12-07T00:00:00Z",
+     "hash": "842548609363586610712:94",
+     "provisional_rows": 0,
+     "rows": 94,
+     "size": 37184,
+     "start": "1990-09-19T06:00:00Z",
+     "storms": 94,
+     "versions": []
+    },
+    "1992": {
+     "bbox": [
+      -180.0,
+      -52.0,
+      180.0,
+      60.5
+     ],
+     "checksum": "1220e09ee1171ec4ddf41c24101f69eb97d24a6ec1ec0303fa05f19060f0be2182c1",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1992-12-24T18:00:00Z",
+     "hash": "1197313054485253463321:126",
+     "provisional_rows": 0,
+     "rows": 126,
+     "size": 47554,
+     "start": "1991-09-10T06:00:00Z",
+     "storms": 126,
+     "versions": []
+    },
+    "1993": {
+     "bbox": [
+      -180.0,
+      -49.0,
+      180.0,
+      61.5
+     ],
+     "checksum": "1220956a559c431a21e55078d7e5a29d39e63063fccd6e1f90ec68b5a3bc193115b4",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1994-01-01T06:00:00Z",
+     "hash": "877662476994738276897:101",
+     "provisional_rows": 0,
+     "rows": 101,
+     "size": 39814,
+     "start": "1992-09-25T00:00:00Z",
+     "storms": 101,
+     "versions": []
+    },
+    "1994": {
+     "bbox": [
+      -180.0,
+      -52.0,
+      180.0,
+      69.0
+     ],
+     "checksum": "1220f1232f9f11dcd4e1e573c2909ab2112381723884ca1ec995c02a5c2e8f09b657",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1994-12-29T12:00:00Z",
+     "hash": "1069596702318979663606:113",
+     "provisional_rows": 0,
+     "rows": 113,
+     "size": 45607,
+     "start": "1993-11-07T18:00:00Z",
+     "storms": 113,
+     "versions": []
+    },
+    "1995": {
+     "bbox": [
+      -180.0,
+      -41.7,
+      180.0,
+      65.0
+     ],
+     "checksum": "1220732c766a8a3eb149e90ae975ecd93a21be0b0634246459762df1f04f98d925a9",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1996-01-03T06:00:00Z",
+     "hash": "885665588606218612924:98",
+     "provisional_rows": 0,
+     "rows": 98,
+     "size": 37833,
+     "start": "1994-10-02T06:00:00Z",
+     "storms": 98,
+     "versions": []
+    },
+    "1996": {
+     "bbox": [
+      -180.0,
+      -52.0,
+      180.0,
+      63.0
+     ],
+     "checksum": "122065f90243757f43bf1f0a42a5c4feaf5897552d7bdcedb74f6b24b93602150e54",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1996-12-31T12:00:00Z",
+     "hash": "904340506329490952068:115",
+     "provisional_rows": 0,
+     "rows": 115,
+     "size": 46691,
+     "start": "1995-11-15T00:00:00Z",
+     "storms": 115,
+     "versions": []
+    },
+    "1997": {
+     "bbox": [
+      -180.0,
+      -53.5,
+      180.0,
+      52.0
+     ],
+     "checksum": "12203e95085d05691f4732433f1616cc80fe1f55d65caf96f1b39e3980c71df8bbd6",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1997-12-23T00:00:00Z",
+     "hash": "1068609194421141183575:112",
+     "provisional_rows": 0,
+     "rows": 112,
+     "size": 49978,
+     "start": "1996-07-08T06:00:00Z",
+     "storms": 112,
+     "versions": []
+    },
+    "1998": {
+     "bbox": [
+      -180.0,
+      -68.5,
+      180.0,
+      63.5
+     ],
+     "checksum": "12200251bfc48b7b124d3f410906f4c8598f04ffcf61f3bf60f557d7507d4cc5c57f",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1998-12-22T00:00:00Z",
+     "hash": "988831765988359555553:107",
+     "provisional_rows": 0,
+     "rows": 107,
+     "size": 38336,
+     "start": "1997-07-18T00:00:00Z",
+     "storms": 107,
+     "versions": []
+    },
+    "1999": {
+     "bbox": [
+      -180.0,
+      -60.5,
+      180.0,
+      55.8
+     ],
+     "checksum": "12208afe22b1c906a163e154bc2398de753cef63c9abb2b7250697bfef6adfa7cfa6",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1999-12-16T06:00:00Z",
+     "hash": "1056263598024624385051:110",
+     "provisional_rows": 0,
+     "rows": 110,
+     "size": 37071,
+     "start": "1998-07-20T00:00:00Z",
+     "storms": 110,
+     "versions": []
+    },
+    "2000": {
+     "bbox": [
+      -180.0,
+      -55.0,
+      180.0,
+      70.7
+     ],
+     "checksum": "1220e6ab35cfd4bc07ddc28966aafe62ba45d6cb091a64c36507510e3682cdc52985",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2001-01-05T06:00:00Z",
+     "hash": "1060763743492605922979:110",
+     "provisional_rows": 0,
+     "rows": 110,
+     "size": 39063,
+     "start": "1999-12-08T22:00:00Z",
+     "storms": 110,
+     "versions": []
+    },
+    "2001": {
+     "bbox": [
+      -180.0,
+      -60.0,
+      180.0,
+      65.0
+     ],
+     "checksum": "1220e429ce50920628a07d4b05e76a2e0aedcca7656c3f055e02dbb2d277d61b331f",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2002-01-01T06:00:00Z",
+     "hash": "1036944920624893761147:102",
+     "provisional_rows": 0,
+     "rows": 102,
+     "size": 35013,
+     "start": "2000-08-01T00:00:00Z",
+     "storms": 102,
+     "versions": []
+    },
+    "2002": {
+     "bbox": [
+      -180.0,
+      -56.8,
+      180.0,
+      62.5
+     ],
+     "checksum": "1220b6b624126000d338da9e4cfc96d188b38b95f5bbbedad4a19255da47993e6337",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2002-12-25T18:00:00Z",
+     "hash": "933012143606226985841:101",
+     "provisional_rows": 0,
+     "rows": 101,
+     "size": 35726,
+     "start": "2001-10-04T06:00:00Z",
+     "storms": 101,
+     "versions": []
+    },
+    "2003": {
+     "bbox": [
+      -180.0,
+      -44.0,
+      180.0,
+      63.0
+     ],
+     "checksum": "1220e5a35545749b6ec2fd595c0068efea8ce79a63b31ca8d83b59547bdff3e93ca1",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2003-12-27T18:00:00Z",
+     "hash": "983343782124283762154:105",
+     "provisional_rows": 0,
+     "rows": 105,
+     "size": 39929,
+     "start": "2002-09-04T06:00:00Z",
+     "storms": 105,
+     "versions": []
+    },
+    "2004": {
+     "bbox": [
+      -180.0,
+      -53.5,
+      180.0,
+      65.5
+     ],
+     "checksum": "12208840483ca26d4bb608ad11a967bfcc580a93ef6905cbc8447e9384f7d0b7a245",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2004-12-23T06:00:00Z",
+     "hash": "958273645284882944790:101",
+     "provisional_rows": 0,
+     "rows": 101,
+     "size": 40061,
+     "start": "2003-09-28T12:00:00Z",
+     "storms": 101,
+     "versions": []
+    },
+    "2005": {
+     "bbox": [
+      -180.0,
+      -50.0,
+      180.0,
+      68.8
+     ],
+     "checksum": "1220cfe1a3853e5c77ad6316ab167e3a78a41202e56bdcd9a23ac7fc34e1bf175fe0",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2006-01-07T18:00:00Z",
+     "hash": "1016282337430430019596:120",
+     "provisional_rows": 0,
+     "rows": 120,
+     "size": 41584,
+     "start": "2004-08-30T06:00:00Z",
+     "storms": 120,
+     "versions": []
+    },
+    "2006": {
+     "bbox": [
+      -180.0,
+      -41.8,
+      180.0,
+      63.1
+     ],
+     "checksum": "1220579e6b2f670c63313620ab2ad314c317d2912b33257c5c69d98dd2c249794fa3",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2006-12-20T06:00:00Z",
+     "hash": "886297548516338664122:98",
+     "provisional_rows": 0,
+     "rows": 98,
+     "size": 35134,
+     "start": "2005-10-13T18:00:00Z",
+     "storms": 98,
+     "versions": []
+    },
+    "2007": {
+     "bbox": [
+      -180.0,
+      -44.1,
+      180.0,
+      66.0
+     ],
+     "checksum": "122029a329650ebb57c87f721ef4724f05f772f33d7a28bc49729445a352b73dd9e7",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2007-12-16T06:00:00Z",
+     "hash": "741415185002254507285:91",
+     "provisional_rows": 0,
+     "rows": 91,
+     "size": 32196,
+     "start": "2006-10-20T12:00:00Z",
+     "storms": 91,
+     "versions": []
+    },
+    "2008": {
+     "bbox": [
+      -180.0,
+      -44.0,
+      180.0,
+      58.5
+     ],
+     "checksum": "1220c995e5497ebd8685600990af6145da7e06d86525328cfe72169f005ff0cdf648",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2008-12-18T18:00:00Z",
+     "hash": "931187230719695040541:103",
+     "provisional_rows": 0,
+     "rows": 103,
+     "size": 36678,
+     "start": "2007-07-26T12:00:00Z",
+     "storms": 103,
+     "versions": []
+    },
+    "2009": {
+     "bbox": [
+      -180.0,
+      -41.0,
+      180.0,
+      58.5
+     ],
+     "checksum": "1220c4fa459ed2df11d12d896389939d4ea9010a51864f09ac8cef6c456728db3fd2",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2009-12-15T00:00:00Z",
+     "hash": "976056088667679241628:100",
+     "provisional_rows": 0,
+     "rows": 100,
+     "size": 34186,
+     "start": "2008-10-15T18:00:00Z",
+     "storms": 100,
+     "versions": []
+    },
+    "2010": {
+     "bbox": [
+      -180.0,
+      -62.3,
+      180.0,
+      58.5
+     ],
+     "checksum": "12205ac2c9112acc9da0113a86acc6af7e687be4c4ed8cec3555abbcb5859ebcf88a",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2010-12-22T18:00:00Z",
+     "hash": "783885794372770925762:88",
+     "provisional_rows": 0,
+     "rows": 88,
+     "size": 32110,
+     "start": "2009-11-13T06:00:00Z",
+     "storms": 88,
+     "versions": []
+    },
+    "2011": {
+     "bbox": [
+      -180.0,
+      -57.0,
+      180.0,
+      61.5
+     ],
+     "checksum": "122022e1cf4b2f39652b562a70ec1a438def29bc2baebaf4554b7e4b345f00e65309",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2011-12-30T12:00:00Z",
+     "hash": "995420525890856385205:95",
+     "provisional_rows": 0,
+     "rows": 95,
+     "size": 34155,
+     "start": "2010-10-25T00:00:00Z",
+     "storms": 95,
+     "versions": []
+    },
+    "2012": {
+     "bbox": [
+      -180.0,
+      -37.0,
+      180.0,
+      61.2
+     ],
+     "checksum": "1220b0065d62b6e8694045dd2d12c9277c21dc6b13aae780489922abff1d083b116d",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2012-12-29T12:00:00Z",
+     "hash": "811376021685806581551:92",
+     "provisional_rows": 0,
+     "rows": 92,
+     "size": 35934,
+     "start": "2011-12-02T00:00:00Z",
+     "storms": 92,
+     "versions": []
+    },
+    "2013": {
+     "bbox": [
+      -180.0,
+      -47.4,
+      180.0,
+      60.9
+     ],
+     "checksum": "122041b66f9feb058499e9aa81e66e3020779c8676e518966a5a7b4a0f4f03cf7246",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2013-12-12T18:00:00Z",
+     "hash": "935620467397978108664:103",
+     "provisional_rows": 0,
+     "rows": 103,
+     "size": 36125,
+     "start": "2012-10-10T12:00:00Z",
+     "storms": 103,
+     "versions": []
+    },
+    "2014": {
+     "bbox": [
+      -180.0,
+      -51.0,
+      180.0,
+      69.0
+     ],
+     "checksum": "1220eaa7a31e1a62710a43ac1fa6f368e02632910c1cfb3be54ab805fc08240ba79b",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2015-01-01T12:00:00Z",
+     "hash": "981680040423606718447:91",
+     "provisional_rows": 0,
+     "rows": 91,
+     "size": 36783,
+     "start": "2013-10-23T00:00:00Z",
+     "storms": 91,
+     "versions": []
+    },
+    "2015": {
+     "bbox": [
+      -180.0,
+      -47.1,
+      180.0,
+      63.0
+     ],
+     "checksum": "12200ed7b92449129ec4137dad4512a9e8521435b4091b5871e475ba242eec1de73a",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2016-01-01T12:00:00Z",
+     "hash": "943232294264895152044:109",
+     "provisional_rows": 0,
+     "rows": 109,
+     "size": 41010,
+     "start": "2014-11-15T00:00:00Z",
+     "storms": 109,
+     "versions": []
+    },
+    "2016": {
+     "bbox": [
+      -180.0,
+      -44.6,
+      180.0,
+      60.6
+     ],
+     "checksum": "122063e5a0a3b420e365fd2b3ee9be885e05062727b61349000afbe5952eab5f186c",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2016-12-28T12:00:00Z",
+     "hash": "937011448108716604406:99",
+     "provisional_rows": 0,
+     "rows": 99,
+     "size": 36197,
+     "start": "2015-07-31T18:00:00Z",
+     "storms": 99,
+     "versions": []
+    },
+    "2017": {
+     "bbox": [
+      -180.0,
+      -52.6,
+      180.0,
+      60.1
+     ],
+     "checksum": "1220f0d478fcfb464451346fabb8d20d691244ff31e828fb8a9af5a0dea2e95322ea",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2017-12-26T12:00:00Z",
+     "hash": "1061213524575296252978:106",
+     "provisional_rows": 0,
+     "rows": 106,
+     "size": 34833,
+     "start": "2016-07-12T12:00:00Z",
+     "storms": 106,
+     "versions": []
+    },
+    "2018": {
+     "bbox": [
+      -180.0,
+      -50.0,
+      180.0,
+      63.5
+     ],
+     "checksum": "122034465b99763b5ff0e43b10f53307d1176bda403316c056ab0e03767ddb6b6cc8",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2019-01-07T18:00:00Z",
+     "hash": "961879914464402686229:114",
+     "provisional_rows": 0,
+     "rows": 114,
+     "size": 42330,
+     "start": "2017-11-25T00:00:00Z",
+     "storms": 114,
+     "versions": []
+    },
+    "2019": {
+     "bbox": [
+      -180.0,
+      -41.2,
+      180.0,
+      61.1
+     ],
+     "checksum": "122022e8f578e92056d14dfc6ac9d4954661fe9208331de149fcd91fbb7b154648ea",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2019-12-29T06:00:00Z",
+     "hash": "1020204749374014500362:113",
+     "provisional_rows": 0,
+     "rows": 113,
+     "size": 41695,
+     "start": "2018-09-13T06:00:00Z",
+     "storms": 113,
+     "versions": []
+    },
+    "2020": {
+     "bbox": [
+      -180.0,
+      -48.6,
+      180.0,
+      53.4
+     ],
+     "checksum": "12205496047969a98a18be3b84b6f88270b82fea077da7f63e69104c1f582b97fdf5",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2020-12-25T12:00:00Z",
+     "hash": "1078099245767023060915:117",
+     "provisional_rows": 0,
+     "rows": 117,
+     "size": 37997,
+     "start": "2019-11-22T00:00:00Z",
+     "storms": 117,
+     "versions": []
+    },
+    "2021": {
+     "bbox": [
+      -180.0,
+      -38.7,
+      180.0,
+      62.5
+     ],
+     "checksum": "122021c0cf797cabf5bbb420d9555dd1d189beb921d8ed095c3f7d26033f952539df",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2021-12-21T12:00:00Z",
+     "hash": "962205677532350901419:111",
+     "provisional_rows": 0,
+     "rows": 111,
+     "size": 39821,
+     "start": "2020-11-11T12:00:00Z",
+     "storms": 111,
+     "versions": []
+    },
+    "2022": {
+     "bbox": [
+      -180.0,
+      -50.3,
+      180.0,
+      70.1
+     ],
+     "checksum": "1220ce476df6eb1c8e591c42ff94f3d4cf617104e2daa9cefb8bd7b221a78a1a77b7",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2022-12-25T06:00:00Z",
+     "hash": "1116670366218494612043:111",
+     "provisional_rows": 0,
+     "rows": 111,
+     "size": 37940,
+     "start": "2021-11-19T06:00:00Z",
+     "storms": 111,
+     "versions": []
+    },
+    "2023": {
+     "bbox": [
+      -180.0,
+      -59.7,
+      180.0,
+      61.5
+     ],
+     "checksum": "1220723d11c21463d6eba3fa92e04c0ca645ad3cc69bda3c36c53a9c7d9fa01d42ea",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2023-12-18T18:00:00Z",
+     "hash": "803535928353853199926:92",
+     "provisional_rows": 0,
+     "rows": 92,
+     "size": 38357,
+     "start": "2022-07-27T00:00:00Z",
+     "storms": 92,
+     "versions": []
+    },
+    "2024": {
+     "bbox": [
+      -180.0,
+      -46.5,
+      180.0,
+      62.5
+     ],
+     "checksum": "1220dc498aa40a4634602472bb3e4c5fd81ca52df1d2e83ae2f05b5ffae46a1a37d5",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2024-12-26T06:00:00Z",
+     "hash": "1021061044177499414606:101",
+     "provisional_rows": 0,
+     "rows": 101,
+     "size": 35385,
+     "start": "2023-10-19T00:00:00Z",
+     "storms": 101,
+     "versions": []
+    },
+    "2025": {
+     "bbox": [
+      -180.0,
+      -48.5,
+      180.0,
+      60.3
+     ],
+     "checksum": "1220e5f656506a68de1c5de1ec2691fcffec17947640350f0e13aa44020e23782126",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2025-12-07T15:00:00Z",
+     "hash": "1108605732658599304827:116",
+     "provisional_rows": 0,
+     "rows": 116,
+     "size": 39704,
+     "start": "2024-09-29T18:00:00Z",
+     "storms": 116,
+     "versions": []
+    },
+    "2026": {
+     "bbox": [
+      -180.0,
+      -53.5,
+      180.0,
+      42.5
+     ],
+     "checksum": "1220ac2764f05a32288156ca7f5863249e92ec9f4ea1ab2b8e8e3d7aee58cb7f885d",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2026-12-11T06:00:00Z",
+     "hash": "945047832598786846565:106",
+     "provisional_rows": 104,
+     "rows": 106,
+     "size": 38190,
+     "start": "2025-07-14T06:00:00Z",
+     "storms": 106,
+     "versions": []
+    },
+    "2027": {
+     "bbox": [
+      -171.2,
+      -21.5,
+      175.4,
+      -4.5
+     ],
+     "checksum": "122058a4794114447a57dafc1411436dce8e840a53de7b1ee5a03d5c5eca9063b971",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2026-12-20T12:00:00Z",
+     "hash": "66466843103668460690:8",
+     "provisional_rows": 8,
+     "rows": 8,
+     "size": 5962,
+     "start": "2026-10-16T06:00:00Z",
+     "storms": 8,
+     "versions": []
+    }
+   },
+   "skipped_single_position_storms": 86
+  },
+  "track-points": {
+   "partitions": {
+    "1842": {
+     "bbox": [
+      59.7,
+      10.8,
+      80.3,
+      13.6
+     ],
+     "checksum": "122055f60593d1597a6b69ae80aa4b61b98dbb89c3fe2a06ac70bd6f1b176972ea0d",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1842-11-02T03:00:00Z",
+     "hash": "582890751549679698926:65",
+     "provisional_rows": 0,
+     "rows": 65,
+     "size": 22246,
+     "start": "1842-10-25T03:00:00Z",
+     "storms": 1,
+     "versions": []
+    },
+    "1845": {
+     "bbox": [
+      71.5,
+      10.0,
+      74.3,
+      13.3
+     ],
+     "checksum": "1220e3098bfa7e61e7024945212d9bbc41a987e1a5dd97f03d3aba447adbc7f8ef6a",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1845-12-05T03:00:00Z",
+     "hash": "183851133827807575674:25",
+     "provisional_rows": 0,
+     "rows": 25,
+     "size": 20035,
+     "start": "1845-12-02T03:00:00Z",
+     "storms": 1,
+     "versions": []
+    },
+    "1848": {
+     "bbox": [
+      46.7,
+      -34.5,
+      88.3,
+      -6.7
+     ],
+     "checksum": "1220fd7d2aec5b35a3d9b729c7afb4cf6b93027558ccc9ccdb58b8c70b2918284d20",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1848-04-26T06:00:00Z",
+     "hash": "3000621266217096816697:319",
+     "provisional_rows": 0,
+     "rows": 319,
+     "size": 30999,
+     "start": "1848-01-11T06:00:00Z",
+     "storms": 7,
+     "versions": []
+    },
+    "1851": {
+     "bbox": [
+      -100.2,
+      -26.8,
+      62.5,
+      54.5
+     ],
+     "checksum": "12200741ce8da58f170e69d72acd54530707826abc8541418a6041498cb5a57a11df",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1851-11-19T12:00:00Z",
+     "hash": "7491233145082684821117:801",
+     "provisional_rows": 0,
+     "rows": 801,
+     "size": 49640,
+     "start": "1851-03-20T18:00:00Z",
+     "storms": 19,
+     "versions": []
+    },
+    "1852": {
+     "bbox": [
+      -88.9,
+      -30.1,
+      88.6,
+      44.7
+     ],
+     "checksum": "1220d5f0fb9a3b92e1f5f71451564de305c489f67302b14b5e15cfcc1dded0a61802",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1852-11-27T12:00:00Z",
+     "hash": "7742153923287593333755:863",
+     "provisional_rows": 0,
+     "rows": 863,
+     "size": 55061,
+     "start": "1851-11-01T06:00:00Z",
+     "storms": 15,
+     "versions": []
+    },
+    "1853": {
+     "bbox": [
+      -98.3,
+      10.5,
+      -13.5,
+      55.8
+     ],
+     "checksum": "12209f0e35dff21be30332d762622c1fe27dc97020c5b615a722788ae2cebff2f207",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1853-11-28T18:00:00Z",
+     "hash": "5995663148209297587917:635",
+     "provisional_rows": 0,
+     "rows": 635,
+     "size": 43949,
+     "start": "1853-08-03T12:00:00Z",
+     "storms": 15,
+     "versions": []
+    },
+    "1854": {
+     "bbox": [
+      -102.5,
+      -22.2,
+      73.2,
+      49.8
+     ],
+     "checksum": "12202588923fa6f35c8372a1159f60b3a61d959ed58c5609d98f08bd3356b0063f6d",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1854-11-05T12:00:00Z",
+     "hash": "6399666157400049509278:670",
+     "provisional_rows": 0,
+     "rows": 670,
+     "size": 46202,
+     "start": "1854-02-01T06:00:00Z",
+     "storms": 17,
+     "versions": []
+    },
+    "1855": {
+     "bbox": [
+      -98.5,
+      -27.3,
+      76.3,
+      54.0
+     ],
+     "checksum": "1220f2528f0abf3c699a7f75bbf5413bbb55f352b65a86640ee2040fa3be7878d208",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1855-11-09T12:00:00Z",
+     "hash": "7419319149163054703586:801",
+     "provisional_rows": 0,
+     "rows": 801,
+     "size": 50172,
+     "start": "1854-10-31T18:00:00Z",
+     "storms": 17,
+     "versions": []
+    },
+    "1856": {
+     "bbox": [
+      -92.7,
+      -25.8,
+      63.5,
+      56.0
+     ],
+     "checksum": "122091bb0ffe3e3a841be0046ad7698ee4cd67ccd889915e9c715ad24c9ec1490033",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1856-10-18T00:00:00Z",
+     "hash": "5843996940988316218094:627",
+     "provisional_rows": 0,
+     "rows": 627,
+     "size": 46563,
+     "start": "1856-02-01T06:00:00Z",
+     "storms": 14,
+     "versions": []
+    },
+    "1857": {
+     "bbox": [
+      -99.1,
+      -24.6,
+      66.1,
+      50.0
+     ],
+     "checksum": "1220a238700e11dd3b36afa1cb323c820c82c574c0dd2124ab7bdd68d1ccea17d27b",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1857-11-15T12:00:00Z",
+     "hash": "7036299037962419305079:777",
+     "provisional_rows": 0,
+     "rows": 777,
+     "size": 48493,
+     "start": "1857-01-21T06:00:00Z",
+     "storms": 16,
+     "versions": []
+    },
+    "1858": {
+     "bbox": [
+      -99.9,
+      -27.1,
+      85.9,
+      50.7
+     ],
+     "checksum": "12203e5b5d9c9cf4cf8d1dad59c47d2fa01116f03c745d401e1884b004bccc8c95f0",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1858-11-18T12:00:00Z",
+     "hash": "8761376596664695392100:952",
+     "provisional_rows": 0,
+     "rows": 952,
+     "size": 56565,
+     "start": "1857-11-30T18:00:00Z",
+     "storms": 21,
+     "versions": []
+    },
+    "1859": {
+     "bbox": [
+      -98.5,
+      -35.5,
+      93.5,
+      53.0
+     ],
+     "checksum": "1220f6cd9d1f240168e3001ef08838c65b8037376f32ba5ff7c3fc71a7e1929be273",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1859-11-15T00:00:00Z",
+     "hash": "12252622610363895874453:1325",
+     "provisional_rows": 0,
+     "rows": 1325,
+     "size": 67555,
+     "start": "1858-10-31T18:00:00Z",
+     "storms": 31,
+     "versions": []
+    },
+    "1860": {
+     "bbox": [
+      -96.6,
+      -30.9,
+      105.0,
+      50.5
+     ],
+     "checksum": "1220209d355f31703680da14ee7384187c9061a7e4d456acbe2153550804ad886f25",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1860-10-24T06:00:00Z",
+     "hash": "15608111935608666284754:1722",
+     "provisional_rows": 0,
+     "rows": 1722,
+     "size": 77710,
+     "start": "1859-11-30T18:00:00Z",
+     "storms": 35,
+     "versions": []
+    },
+    "1861": {
+     "bbox": [
+      -98.8,
+      -33.5,
+      100.2,
+      51.5
+     ],
+     "checksum": "12204018bff1d98320e4850343aefbcb07ad7e156744b9f23af2af236a909995cedb",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1861-11-03T18:00:00Z",
+     "hash": "14758347959445339341262:1627",
+     "provisional_rows": 0,
+     "rows": 1627,
+     "size": 76074,
+     "start": "1860-12-01T06:00:00Z",
+     "storms": 33,
+     "versions": []
+    },
+    "1862": {
+     "bbox": [
+      -98.7,
+      -26.2,
+      104.0,
+      50.0
+     ],
+     "checksum": "12204575df9092bd8bf9be06b7f274e38d9c59137f61e5a7c7ad339b985434bb5158",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1862-11-25T06:00:00Z",
+     "hash": "11211416084754036788526:1197",
+     "provisional_rows": 0,
+     "rows": 1197,
+     "size": 62062,
+     "start": "1861-10-31T18:00:00Z",
+     "storms": 29,
+     "versions": []
+    },
+    "1863": {
+     "bbox": [
+      -98.5,
+      -34.6,
+      90.2,
+      51.0
+     ],
+     "checksum": "1220f65609843ebe97c1b8f855a3455fbe41c10c166fb4cea33121720b8778c5ad8c",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1863-10-09T12:00:00Z",
+     "hash": "12168837250889729122423:1295",
+     "provisional_rows": 0,
+     "rows": 1295,
+     "size": 66836,
+     "start": "1862-09-30T18:00:00Z",
+     "storms": 30,
+     "versions": []
+    },
+    "1864": {
+     "bbox": [
+      -96.9,
+      -32.6,
+      86.4,
+      46.0
+     ],
+     "checksum": "1220a49f00e82115b584cf934bfd16239f35bacdacf4106c0389f75667352ef9e483",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1864-10-24T18:00:00Z",
+     "hash": "8927670026870262601728:995",
+     "provisional_rows": 0,
+     "rows": 995,
+     "size": 54994,
+     "start": "1863-10-31T18:00:00Z",
+     "storms": 21,
+     "versions": []
+    },
+    "1865": {
+     "bbox": [
+      -97.5,
+      -33.4,
+      94.6,
+      60.0
+     ],
+     "checksum": "12206e8b8d855b56c81cc1eb09dab1cd26494e956646c9aba108c4dc8148f266ad4a",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1865-10-30T12:00:00Z",
+     "hash": "8824915164874242826614:930",
+     "provisional_rows": 0,
+     "rows": 930,
+     "size": 56956,
+     "start": "1865-01-11T06:00:00Z",
+     "storms": 22,
+     "versions": []
+    },
+    "1866": {
+     "bbox": [
+      -100.5,
+      -28.6,
+      90.6,
+      52.5
+     ],
+     "checksum": "122021a7284968b26a9e626290e51856b3273a1155762e94b091bfffa5d7c91fa786",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1866-10-31T12:00:00Z",
+     "hash": "10402054481503894066791:1132",
+     "provisional_rows": 0,
+     "rows": 1132,
+     "size": 62193,
+     "start": "1865-11-30T18:00:00Z",
+     "storms": 25,
+     "versions": []
+    },
+    "1867": {
+     "bbox": [
+      -97.5,
+      -24.9,
+      80.9,
+      50.5
+     ],
+     "checksum": "1220e6e7d4d8b858978372b903a077651565e22795e8e2e2007ef8c17a2de776ca16",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1867-11-01T00:00:00Z",
+     "hash": "10271500411018150869653:1090",
+     "provisional_rows": 0,
+     "rows": 1090,
+     "size": 60076,
+     "start": "1866-10-31T18:00:00Z",
+     "storms": 25,
+     "versions": []
+    },
+    "1868": {
+     "bbox": [
+      -95.0,
+      -33.7,
+      80.6,
+      52.5
+     ],
+     "checksum": "1220bb98d55a58aef03d11ee45e20e908f9ddd2b164d7a9dfcb71eeac1412b76ab36",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1868-11-02T12:00:00Z",
+     "hash": "7611360414720594827948:848",
+     "provisional_rows": 0,
+     "rows": 848,
+     "size": 52851,
+     "start": "1867-12-11T00:00:00Z",
+     "storms": 17,
+     "versions": []
+    },
+    "1869": {
+     "bbox": [
+      -104.1,
+      -31.2,
+      85.9,
+      51.0
+     ],
+     "checksum": "12200209d6ace0ef391336ba56b711da6894d9448ef8d4e220b26edffb000379447d",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1869-10-05T12:00:00Z",
+     "hash": "8247867920096133653219:871",
+     "provisional_rows": 0,
+     "rows": 871,
+     "size": 54135,
+     "start": "1868-10-31T18:00:00Z",
+     "storms": 24,
+     "versions": []
+    },
+    "1870": {
+     "bbox": [
+      -88.3,
+      -38.5,
+      109.1,
+      58.3
+     ],
+     "checksum": "1220cf6c145008ebf76822127c9a3b010cca19df53d7e334d2b1cb209281df494356",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1870-11-26T18:00:00Z",
+     "hash": "13984275986217051115361:1510",
+     "provisional_rows": 0,
+     "rows": 1510,
+     "size": 76727,
+     "start": "1869-10-31T18:00:00Z",
+     "storms": 28,
+     "versions": []
+    },
+    "1871": {
+     "bbox": [
+      -96.6,
+      -31.1,
+      108.3,
+      52.6
+     ],
+     "checksum": "12208b271dac1e1370403cc48296a05b093f17e06b5912dfa0b67e333a4d4f62a8f1",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1871-10-21T00:00:00Z",
+     "hash": "11662799715540450348390:1271",
+     "provisional_rows": 0,
+     "rows": 1271,
+     "size": 67674,
+     "start": "1871-01-01T06:00:00Z",
+     "storms": 22,
+     "versions": []
+    },
+    "1872": {
+     "bbox": [
+      -91.8,
+      -35.9,
+      104.3,
+      51.5
+     ],
+     "checksum": "12207a2547e89de42d7a8823879a990bff4944333512aec1f5da7701d6cdc15160fc",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1872-10-28T06:00:00Z",
+     "hash": "13208727167013774492132:1462",
+     "provisional_rows": 0,
+     "rows": 1462,
+     "size": 71782,
+     "start": "1871-07-01T06:00:00Z",
+     "storms": 29,
+     "versions": []
+    },
+    "1873": {
+     "bbox": [
+      -88.8,
+      -34.3,
+      88.0,
+      53.0
+     ],
+     "checksum": "1220b6d1bfe119ea60bb336d2f998d3675091c522bee015431340d5f56e0e58af610",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1873-10-18T18:00:00Z",
+     "hash": "10614938029693958495213:1168",
+     "provisional_rows": 0,
+     "rows": 1168,
+     "size": 64092,
+     "start": "1872-09-30T18:00:00Z",
+     "storms": 21,
+     "versions": []
+    },
+    "1874": {
+     "bbox": [
+      -102.3,
+      -36.6,
+      79.5,
+      54.5
+     ],
+     "checksum": "1220f7e1504d0b699c94d3cb87da3c5836f3e2b68b0747c5c16645f54264aea6d37d",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1874-11-04T18:00:00Z",
+     "hash": "8387231366457492273593:920",
+     "provisional_rows": 0,
+     "rows": 920,
+     "size": 54223,
+     "start": "1874-01-11T06:00:00Z",
+     "storms": 19,
+     "versions": []
+    },
+    "1875": {
+     "bbox": [
+      -96.9,
+      -27.8,
+      88.0,
+      52.0
+     ],
+     "checksum": "12200ed721956e14a59fc0797cfefc7f0b9ff1bda3d33fb227da9e1ca23b0857037d",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1875-10-16T18:00:00Z",
+     "hash": "6958866720340299581862:745",
+     "provisional_rows": 0,
+     "rows": 745,
+     "size": 49978,
+     "start": "1875-01-11T06:00:00Z",
+     "storms": 14,
+     "versions": []
+    },
+    "1876": {
+     "bbox": [
+      -98.9,
+      -23.9,
+      82.7,
+      48.0
+     ],
+     "checksum": "12201cb2b935faf24cfdc3c9c7f3706f7451d46469bb4f2f088ea83edd09b508de1c",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1876-11-12T12:00:00Z",
+     "hash": "9196784906690963846347:989",
+     "provisional_rows": 0,
+     "rows": 989,
+     "size": 57872,
+     "start": "1875-12-21T06:00:00Z",
+     "storms": 22,
+     "versions": []
+    },
+    "1877": {
+     "bbox": [
+      -95.3,
+      -34.4,
+      91.8,
+      52.5
+     ],
+     "checksum": "1220549fed2488903f551e87a05765d4802e33fdf0117b527bc97bb4f47835cb19e7",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1877-11-30T18:00:00Z",
+     "hash": "13798614099950298440446:1518",
+     "provisional_rows": 0,
+     "rows": 1518,
+     "size": 75075,
+     "start": "1876-11-30T18:00:00Z",
+     "storms": 36,
+     "versions": []
+    },
+    "1878": {
+     "bbox": [
+      -98.7,
+      -35.8,
+      90.0,
+      52.2
+     ],
+     "checksum": "1220e5c90315ea525e50a42b986fb7ebe25410d07313fe57dcc21740cc998c9644b3",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1878-12-08T03:00:00Z",
+     "hash": "17202411952047487704046:1847",
+     "provisional_rows": 0,
+     "rows": 1847,
+     "size": 85288,
+     "start": "1878-01-10T00:00:00Z",
+     "storms": 36,
+     "versions": []
+    },
+    "1879": {
+     "bbox": [
+      -94.3,
+      -33.0,
+      97.0,
+      55.0
+     ],
+     "checksum": "12203ce99299d686129e149f21b3484378a45400f9aa4a8a3107005c6c01b467e95e",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1879-11-21T18:00:00Z",
+     "hash": "13937686555133816255823:1538",
+     "provisional_rows": 0,
+     "rows": 1538,
+     "size": 79245,
+     "start": "1878-12-10T00:00:00Z",
+     "storms": 34,
+     "versions": []
+    },
+    "1880": {
+     "bbox": [
+      -101.9,
+      -24.8,
+      89.2,
+      50.8
+     ],
+     "checksum": "12207c047777d143bade2383df2f68b6c8b7a1ed0fa4f4728d4990c705e542d5f23e",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1880-11-21T03:00:00Z",
+     "hash": "14328510734191671285883:1537",
+     "provisional_rows": 0,
+     "rows": 1537,
+     "size": 76467,
+     "start": "1879-12-10T00:00:00Z",
+     "storms": 34,
+     "versions": []
+    },
+    "1881": {
+     "bbox": [
+      -99.0,
+      -27.9,
+      95.6,
+      54.0
+     ],
+     "checksum": "12202a1d381d63ff01a4b9e4d8fae8a80a044bb4941b404f338956311099cbfa20a4",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1881-12-08T18:00:00Z",
+     "hash": "17444977726352017190759:1879",
+     "provisional_rows": 0,
+     "rows": 1879,
+     "size": 86296,
+     "start": "1880-12-10T00:00:00Z",
+     "storms": 43,
+     "versions": []
+    },
+    "1882": {
+     "bbox": [
+      -97.8,
+      -31.9,
+      93.3,
+      51.0
+     ],
+     "checksum": "12202b523b42ca6c0852ec4caa5bc7c136203cd844db0c6f032f2a5cd7c74747d474",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1882-11-30T03:00:00Z",
+     "hash": "14713846710533395410504:1557",
+     "provisional_rows": 0,
+     "rows": 1557,
+     "size": 76690,
+     "start": "1882-01-01T06:00:00Z",
+     "storms": 41,
+     "versions": []
+    },
+    "1883": {
+     "bbox": [
+      -94.0,
+      -39.9,
+      100.2,
+      57.7
+     ],
+     "checksum": "1220d661bdc179fea087e72432a8f15d25d03ad1e659c510d0adfeb6383bec02107a",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1883-12-12T00:00:00Z",
+     "hash": "11812851455651913018886:1268",
+     "provisional_rows": 0,
+     "rows": 1268,
+     "size": 67924,
+     "start": "1883-01-11T00:00:00Z",
+     "storms": 34,
+     "versions": []
+    },
+    "1884": {
+     "bbox": [
+      -81.6,
+      -32.0,
+      129.7,
+      53.6
+     ],
+     "checksum": "122020601debe1306a94dfb2f08eb223e9201c5b11526a6c9d20ca8a121870c779fa",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1884-12-18T03:00:00Z",
+     "hash": "23727556203848199917538:2562",
+     "provisional_rows": 0,
+     "rows": 2562,
+     "size": 105443,
+     "start": "1883-11-30T18:00:00Z",
+     "storms": 52,
+     "versions": []
+    },
+    "1885": {
+     "bbox": [
+      -96.0,
+      -26.1,
+      140.8,
+      53.5
+     ],
+     "checksum": "1220ddf40706863632513e0e9b876a95c7969b6f37b97e68db089f8934198bf514eb",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1885-11-23T03:00:00Z",
+     "hash": "22890029213266190875875:2477",
+     "provisional_rows": 0,
+     "rows": 2477,
+     "size": 102459,
+     "start": "1884-10-31T18:00:00Z",
+     "storms": 53,
+     "versions": []
+    },
+    "1886": {
+     "bbox": [
+      -101.5,
+      -33.5,
+      141.4,
+      57.3
+     ],
+     "checksum": "122029dd5e377d06c2bc6c0c48a4373efff197e9725151c88b8a54d10b0e880bc016",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1886-12-23T04:00:00Z",
+     "hash": "26799205348459812228776:2904",
+     "provisional_rows": 0,
+     "rows": 2904,
+     "size": 121342,
+     "start": "1885-12-10T00:00:00Z",
+     "storms": 53,
+     "versions": []
+    },
+    "1887": {
+     "bbox": [
+      -99.6,
+      -29.2,
+      136.5,
+      55.9
+     ],
+     "checksum": "1220f40970c1946f54b407a68f739d14825eada9498b1b14d09fe089ff1ebe5817a8",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1887-12-12T18:00:00Z",
+     "hash": "29513132941087580991589:3218",
+     "provisional_rows": 0,
+     "rows": 3218,
+     "size": 131473,
+     "start": "1887-01-10T00:00:00Z",
+     "storms": 73,
+     "versions": []
+    },
+    "1888": {
+     "bbox": [
+      -97.7,
+      -29.3,
+      134.0,
+      55.2
+     ],
+     "checksum": "1220b759d862aaca24a7f3c069809c9fb66043eb830acae2fab0908e841225519900",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1888-12-15T03:00:00Z",
+     "hash": "20937014600676734914323:2277",
+     "provisional_rows": 0,
+     "rows": 2277,
+     "size": 98524,
+     "start": "1888-01-01T06:00:00Z",
+     "storms": 59,
+     "versions": []
+    },
+    "1889": {
+     "bbox": [
+      -95.7,
+      -26.6,
+      136.7,
+      63.0
+     ],
+     "checksum": "12203aceb2d9bdd50a8db69fc3283cfc01758176682adc2d0d86ff039e8bb3a14bb8",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1889-12-26T03:00:00Z",
+     "hash": "16135903064504919912697:1758",
+     "provisional_rows": 0,
+     "rows": 1758,
+     "size": 81493,
+     "start": "1888-12-10T00:00:00Z",
+     "storms": 41,
+     "versions": []
+    },
+    "1890": {
+     "bbox": [
+      -91.3,
+      -23.6,
+      147.9,
+      62.5
+     ],
+     "checksum": "1220e3edd481d85c59e56940810357fe307cd27cf2fbfedf2631a9e5373b9aa76d74",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1890-11-16T04:00:00Z",
+     "hash": "14226973113424246649128:1559",
+     "provisional_rows": 0,
+     "rows": 1559,
+     "size": 73174,
+     "start": "1889-12-10T00:00:00Z",
+     "storms": 42,
+     "versions": []
+    },
+    "1891": {
+     "bbox": [
+      -95.6,
+      -30.8,
+      148.3,
+      59.7
+     ],
+     "checksum": "1220a9023dfeb09bb8048daf9cabf8beda3687f411d5f930394ea6523d82e10e2a4c",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1891-11-25T04:00:00Z",
+     "hash": "24476826583117814368502:2637",
+     "provisional_rows": 0,
+     "rows": 2637,
+     "size": 109793,
+     "start": "1891-01-31T18:00:00Z",
+     "storms": 56,
+     "versions": []
+    },
+    "1892": {
+     "bbox": [
+      -100.2,
+      -30.6,
+      143.5,
+      60.9
+     ],
+     "checksum": "1220e57f26daf69fd523f206c8b4654a0155a82e2da8a1b1be6c62070550ab9fb211",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1892-12-15T12:00:00Z",
+     "hash": "26542117118633203726785:2855",
+     "provisional_rows": 0,
+     "rows": 2855,
+     "size": 117146,
+     "start": "1891-10-31T18:00:00Z",
+     "storms": 65,
+     "versions": []
+    },
+    "1893": {
+     "bbox": [
+      -97.0,
+      -26.6,
+      147.5,
+      57.0
+     ],
+     "checksum": "1220a72c573336a020adc0a6de2ebfbdae3f3feeb50611f9dc0c02054a818ff62174",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1893-11-24T04:00:00Z",
+     "hash": "26717778174845501847039:2900",
+     "provisional_rows": 0,
+     "rows": 2900,
+     "size": 123523,
+     "start": "1893-01-10T00:00:00Z",
+     "storms": 58,
+     "versions": []
+    },
+    "1894": {
+     "bbox": [
+      -91.5,
+      -26.2,
+      139.0,
+      56.5
+     ],
+     "checksum": "12208ca62b6be1beeb9cad1e1354b0403c428c45370e7f73e4438f8a6a60033f403f",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1894-12-09T12:00:00Z",
+     "hash": "20493508038491395654400:2213",
+     "provisional_rows": 0,
+     "rows": 2213,
+     "size": 98132,
+     "start": "1894-01-10T00:00:00Z",
+     "storms": 52,
+     "versions": []
+    },
+    "1895": {
+     "bbox": [
+      -99.5,
+      -25.1,
+      142.0,
+      49.0
+     ],
+     "checksum": "1220f5e8b2edf1e42eb72aba6e497b67d176feea3fc5302cc207c489f27ffcc57b28",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1895-12-12T03:00:00Z",
+     "hash": "18793091659783942918319:2026",
+     "provisional_rows": 0,
+     "rows": 2026,
+     "size": 89081,
+     "start": "1894-11-30T18:00:00Z",
+     "storms": 51,
+     "versions": []
+    },
+    "1896": {
+     "bbox": [
+      -91.2,
+      -39.5,
+      146.0,
+      60.8
+     ],
+     "checksum": "1220e2be0b8b7df1a4457dd247773ce821945e880d9db9e460cd3e324fb312bfb8b1",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1896-11-29T18:00:00Z",
+     "hash": "19198057060789808921989:2048",
+     "provisional_rows": 0,
+     "rows": 2048,
+     "size": 95804,
+     "start": "1896-01-11T00:00:00Z",
+     "storms": 46,
+     "versions": []
+    },
+    "1897": {
+     "bbox": [
+      -97.3,
+      -39.9,
+      142.9,
+      52.5
+     ],
+     "checksum": "1220c7e6bf170704224db79d8a5c2acfb0338e7ac6349b6eb84f698360e24dce6356",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1897-12-29T03:00:00Z",
+     "hash": "15634631540160313912433:1732",
+     "provisional_rows": 0,
+     "rows": 1732,
+     "size": 82225,
+     "start": "1897-01-04T12:00:00Z",
+     "storms": 45,
+     "versions": []
+    },
+    "1898": {
+     "bbox": [
+      -94.9,
+      -39.8,
+      156.2,
+      52.0
+     ],
+     "checksum": "122024b592cebc688e2c3acd62be054bd4a6cb5de53200d40088e6f9539d710896f5",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1898-11-22T04:00:00Z",
+     "hash": "28373263226972773700351:3118",
+     "provisional_rows": 0,
+     "rows": 3118,
+     "size": 124770,
+     "start": "1897-12-01T06:00:00Z",
+     "storms": 68,
+     "versions": []
+    },
+    "1899": {
+     "bbox": [
+      -96.2,
+      -39.1,
+      145.4,
+      57.8
+     ],
+     "checksum": "1220b1f03e8a1d7445e58b33d08274b0c37cfe92e534ed706ab3b537a9befdefba66",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1899-11-17T04:00:00Z",
+     "hash": "23154162924756771804888:2496",
+     "provisional_rows": 0,
+     "rows": 2496,
+     "size": 101148,
+     "start": "1898-12-11T00:00:00Z",
+     "storms": 49,
+     "versions": []
+    },
+    "1900": {
+     "bbox": [
+      -97.8,
+      -41.7,
+      142.7,
+      60.0
+     ],
+     "checksum": "1220500b43b1ce7a2709bbd0989ae2922f6b5392c1179ac8831c2e94da910145f8ed",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1900-11-16T04:00:00Z",
+     "hash": "22442739739620537047167:2386",
+     "provisional_rows": 0,
+     "rows": 2386,
+     "size": 94562,
+     "start": "1899-10-31T18:00:00Z",
+     "storms": 48,
+     "versions": []
+    },
+    "1901": {
+     "bbox": [
+      -97.8,
+      -39.7,
+      143.0,
+      55.3
+     ],
+     "checksum": "1220ff833fa8fe64b01d76ad06818c53be939b35ea43ad0d515b946934d89e085cc0",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1901-11-27T03:00:00Z",
+     "hash": "19971845865749401182446:2230",
+     "provisional_rows": 0,
+     "rows": 2230,
+     "size": 96243,
+     "start": "1900-12-31T18:00:00Z",
+     "storms": 45,
+     "versions": []
+    },
+    "1902": {
+     "bbox": [
+      -97.4,
+      -37.8,
+      156.7,
+      51.6
+     ],
+     "checksum": "1220a28e3189ac5ea9b21fb2fff77263384c3d5dcf08dcdcc5eca093aa1b46c50de7",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1902-12-12T03:00:00Z",
+     "hash": "20416502830668982935366:2214",
+     "provisional_rows": 0,
+     "rows": 2214,
+     "size": 93823,
+     "start": "1901-10-31T18:00:00Z",
+     "storms": 55,
+     "versions": []
+    },
+    "1903": {
+     "bbox": [
+      -99.6,
+      -36.1,
+      135.4,
+      55.2
+     ],
+     "checksum": "1220158972a04bd4b70122b105ed784cb0f5b0ca49c4052177dd9f1b4ebae06d5599",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1903-11-27T03:00:00Z",
+     "hash": "25749526527886059793874:2786",
+     "provisional_rows": 0,
+     "rows": 2786,
+     "size": 108961,
+     "start": "1902-10-31T18:00:00Z",
+     "storms": 69,
+     "versions": []
+    },
+    "1904": {
+     "bbox": [
+      -92.8,
+      -27.5,
+      150.0,
+      57.8
+     ],
+     "checksum": "122026a118caaaa8adda6d92a6f9b899fb988756bd972f13d92b29eb47efd312b9e8",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1904-11-23T03:00:00Z",
+     "hash": "13765529497215802455487:1509",
+     "provisional_rows": 0,
+     "rows": 1509,
+     "size": 70970,
+     "start": "1904-02-11T00:00:00Z",
+     "storms": 42,
+     "versions": []
+    },
+    "1905": {
+     "bbox": [
+      -93.4,
+      -33.5,
+      150.0,
+      54.0
+     ],
+     "checksum": "1220564ce5014ff37f249136d204c9aedd80d10f99fb90dd331dfa0833983bc55409",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1905-12-30T04:00:00Z",
+     "hash": "20298935593073814335844:2201",
+     "provisional_rows": 0,
+     "rows": 2201,
+     "size": 91794,
+     "start": "1904-07-07T12:00:00Z",
+     "storms": 57,
+     "versions": []
+    },
+    "1906": {
+     "bbox": [
+      -90.5,
+      -27.6,
+      148.6,
+      54.0
+     ],
+     "checksum": "12205c0653d936747945f76e49b4d00f5ccc094b3e0b7ab3041ddcdf88ab7170a18a",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1906-12-27T03:00:00Z",
+     "hash": "22754219260730931882197:2437",
+     "provisional_rows": 0,
+     "rows": 2437,
+     "size": 102252,
+     "start": "1905-12-11T00:00:00Z",
+     "storms": 58,
+     "versions": []
+    },
+    "1907": {
+     "bbox": [
+      -94.1,
+      -37.3,
+      150.0,
+      45.0
+     ],
+     "checksum": "122044ba3f9254732b937b6f19f5609ce27733c211a4c62b4475122ecd720bad5d24",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1907-11-26T03:00:00Z",
+     "hash": "18134762198346258215447:1993",
+     "provisional_rows": 0,
+     "rows": 1993,
+     "size": 87064,
+     "start": "1906-12-11T00:00:00Z",
+     "storms": 65,
+     "versions": []
+    },
+    "1908": {
+     "bbox": [
+      -94.0,
+      -44.2,
+      156.0,
+      56.2
+     ],
+     "checksum": "1220f1c019d6daf8f2e51086843b92c1da1d51f57f6ce14785624f42ce455e18d3d6",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1909-01-02T03:00:00Z",
+     "hash": "26983402705170983660015:2890",
+     "provisional_rows": 0,
+     "rows": 2890,
+     "size": 112589,
+     "start": "1907-11-01T12:00:00Z",
+     "storms": 58,
+     "versions": []
+    },
+    "1909": {
+     "bbox": [
+      -99.8,
+      -36.8,
+      159.8,
+      36.8
+     ],
+     "checksum": "1220eff2e2c08ed9786aa82614211173fe2efa9f4a8a491adc799c3eb490d3178d13",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1909-12-17T04:00:00Z",
+     "hash": "25048102219798151794858:2742",
+     "provisional_rows": 0,
+     "rows": 2742,
+     "size": 110523,
+     "start": "1908-07-31T12:00:00Z",
+     "storms": 68,
+     "versions": []
+    },
+    "1910": {
+     "bbox": [
+      -99.6,
+      -40.2,
+      154.8,
+      42.1
+     ],
+     "checksum": "12205321ee3bd32d76d3a70e92f38df9f69f34aafb2ccc1a2a1c4a2ed165a356f23b",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1910-12-05T04:00:00Z",
+     "hash": "20698493750288029449978:2209",
+     "provisional_rows": 0,
+     "rows": 2209,
+     "size": 94992,
+     "start": "1910-01-10T00:00:00Z",
+     "storms": 53,
+     "versions": []
+    },
+    "1911": {
+     "bbox": [
+      -94.0,
+      -41.6,
+      157.0,
+      51.2
+     ],
+     "checksum": "1220eeb76c9a03758111050baf88afd2c1788b1e2574325ac85c1552a59ba9f01dd7",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1911-12-10T04:00:00Z",
+     "hash": "33736999488581879042878:3632",
+     "provisional_rows": 0,
+     "rows": 3632,
+     "size": 135811,
+     "start": "1910-09-26T12:00:00Z",
+     "storms": 72,
+     "versions": []
+    },
+    "1912": {
+     "bbox": [
+      -97.8,
+      -45.3,
+      168.1,
+      50.0
+     ],
+     "checksum": "1220dc687c5005341b915d0a0e858a1bcc3ee0f66fb84f6f23a2b1325f37ea32634d",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1912-12-29T21:00:00Z",
+     "hash": "30511483461130605197270:3346",
+     "provisional_rows": 0,
+     "rows": 3346,
+     "size": 131191,
+     "start": "1911-11-22T06:00:00Z",
+     "storms": 73,
+     "versions": []
+    },
+    "1913": {
+     "bbox": [
+      -100.8,
+      -43.2,
+      171.3,
+      48.0
+     ],
+     "checksum": "1220e47a5a90f33daa3500a1d5defe1e7ad046ee800d1b3b19c1a8a697d9c7d8fd31",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1913-12-27T22:00:00Z",
+     "hash": "26794183767400836390191:2866",
+     "provisional_rows": 0,
+     "rows": 2866,
+     "size": 120136,
+     "start": "1912-07-11T12:00:00Z",
+     "storms": 63,
+     "versions": []
+    },
+    "1914": {
+     "bbox": [
+      -93.7,
+      -29.9,
+      164.3,
+      31.2
+     ],
+     "checksum": "1220d225534f32ef25808a9532a00b718b14ce345d9fc0bf64de818c475c2451bb89",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1914-12-21T03:00:00Z",
+     "hash": "16191314162434981870150:1756",
+     "provisional_rows": 0,
+     "rows": 1756,
+     "size": 79442,
+     "start": "1913-12-27T00:00:00Z",
+     "storms": 42,
+     "versions": []
+    },
+    "1915": {
+     "bbox": [
+      -96.7,
+      -43.3,
+      159.7,
+      52.2
+     ],
+     "checksum": "12208f636559d38b50b3ce6abe0f8cc1c6f21760f0d4f038d7f196443d06d9fb1287",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1915-12-09T22:00:00Z",
+     "hash": "22750642214465139287832:2505",
+     "provisional_rows": 0,
+     "rows": 2505,
+     "size": 105578,
+     "start": "1914-12-27T23:00:00Z",
+     "storms": 55,
+     "versions": []
+    },
+    "1916": {
+     "bbox": [
+      -102.5,
+      -38.3,
+      178.8,
+      51.0
+     ],
+     "checksum": "12204f66147f44ee7ea614b495094e60b651a8efb172033663e21df71d03d83cce8b",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1916-11-23T03:00:00Z",
+     "hash": "26314747539046919570331:2826",
+     "provisional_rows": 0,
+     "rows": 2826,
+     "size": 119403,
+     "start": "1915-12-21T23:30:00Z",
+     "storms": 70,
+     "versions": []
+    },
+    "1917": {
+     "bbox": [
+      -98.0,
+      -45.4,
+      163.8,
+      63.0
+     ],
+     "checksum": "1220a97df8ee3369648ecb13e7dcb6cd128f303a69a9dc549e2e286df566b8409cb6",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1917-11-13T22:00:00Z",
+     "hash": "22361870598336626403760:2387",
+     "provisional_rows": 0,
+     "rows": 2387,
+     "size": 99426,
+     "start": "1916-07-15T12:00:00Z",
+     "storms": 55,
+     "versions": []
+    },
+    "1918": {
+     "bbox": [
+      -95.2,
+      -43.2,
+      167.3,
+      49.0
+     ],
+     "checksum": "12200b0b015bd8e100095ad1e6d1a4941a68d66e92008a71e23d9e65e466e585f368",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1918-12-30T22:00:00Z",
+     "hash": "25912662130655001749326:2799",
+     "provisional_rows": 0,
+     "rows": 2799,
+     "size": 110302,
+     "start": "1917-09-01T12:00:00Z",
+     "storms": 72,
+     "versions": []
+    },
+    "1919": {
+     "bbox": [
+      -179.6,
+      -35.9,
+      179.5,
+      51.1
+     ],
+     "checksum": "12206432b2c7682329262ab3a5dab55b6ded0b2655325efcf335a31139d53b80fb32",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1920-01-02T03:00:00Z",
+     "hash": "19524688949195264693695:2109",
+     "provisional_rows": 0,
+     "rows": 2109,
+     "size": 91991,
+     "start": "1919-02-09T06:00:00Z",
+     "storms": 52,
+     "versions": []
+    },
+    "1920": {
+     "bbox": [
+      -94.8,
+      -32.0,
+      167.5,
+      42.1
+     ],
+     "checksum": "1220ee88d0cd14b66280965b620bc19b3f53dee60f4db0ee632866fb57c080f81b84",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1920-11-28T03:00:00Z",
+     "hash": "20955516927267838234424:2234",
+     "provisional_rows": 0,
+     "rows": 2234,
+     "size": 95072,
+     "start": "1920-01-04T06:00:00Z",
+     "storms": 52,
+     "versions": []
+    },
+    "1921": {
+     "bbox": [
+      -98.9,
+      -36.6,
+      160.0,
+      56.5
+     ],
+     "checksum": "122040a5feebe26998a9b414fa6bdb3c07aaaa63324e041cbb4609f4d33724ccc5a5",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1922-01-01T03:00:00Z",
+     "hash": "29860332365618991132521:3250",
+     "provisional_rows": 0,
+     "rows": 3250,
+     "size": 127904,
+     "start": "1920-12-05T12:00:00Z",
+     "storms": 66,
+     "versions": []
+    },
+    "1922": {
+     "bbox": [
+      -100.2,
+      -35.4,
+      177.1,
+      51.0
+     ],
+     "checksum": "1220bf802c7d951920bb7950b6e697aab1c730f4e640cab9a47c3086ffda0d14c10d",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1922-12-11T03:00:00Z",
+     "hash": "30680551234764802308871:3290",
+     "provisional_rows": 0,
+     "rows": 3290,
+     "size": 129888,
+     "start": "1921-07-01T00:00:00Z",
+     "storms": 75,
+     "versions": []
+    },
+    "1923": {
+     "bbox": [
+      -96.1,
+      -42.9,
+      175.8,
+      67.0
+     ],
+     "checksum": "12201f9ffc28d8aa1fe383ef45761f645b54b833e27d83add2ac00d51da6fda94fed",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1923-12-24T03:00:00Z",
+     "hash": "33293094185509681792089:3623",
+     "provisional_rows": 0,
+     "rows": 3623,
+     "size": 140458,
+     "start": "1923-01-06T00:00:00Z",
+     "storms": 76,
+     "versions": []
+    },
+    "1924": {
+     "bbox": [
+      -98.3,
+      -29.7,
+      160.1,
+      55.3
+     ],
+     "checksum": "12202c7385cd27fd25f96a7a7b0e664d7a3f58d45b9eec7b42d4f5582e2e00da60d5",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1924-12-23T22:00:00Z",
+     "hash": "21834038987979304705779:2362",
+     "provisional_rows": 0,
+     "rows": 2362,
+     "size": 100221,
+     "start": "1923-12-30T18:00:00Z",
+     "storms": 56,
+     "versions": []
+    },
+    "1925": {
+     "bbox": [
+      -100.0,
+      -32.7,
+      162.7,
+      40.5
+     ],
+     "checksum": "122003b6fb913e8859ad4175ee8b8ef6ec3b50b6048e2970ed1e0ab05bda66d582eb",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1925-12-20T22:00:00Z",
+     "hash": "22799879804544580649649:2430",
+     "provisional_rows": 0,
+     "rows": 2430,
+     "size": 103079,
+     "start": "1924-12-30T06:00:00Z",
+     "storms": 63,
+     "versions": []
+    },
+    "1926": {
+     "bbox": [
+      -97.0,
+      -37.0,
+      165.5,
+      58.2
+     ],
+     "checksum": "122006df0a3f7e0b0f37a67c3fd7e2a08bd5ece792dc337812015d9cf1a29f5ab6b3",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1926-12-27T03:00:00Z",
+     "hash": "31248040073290940473048:3342",
+     "provisional_rows": 0,
+     "rows": 3342,
+     "size": 130683,
+     "start": "1925-12-10T00:00:00Z",
+     "storms": 66,
+     "versions": []
+    },
+    "1927": {
+     "bbox": [
+      -87.0,
+      -35.8,
+      160.0,
+      72.0
+     ],
+     "checksum": "1220ae797a131953374db7b55aa79238102bb9a10713e11126f299ea80ff4017edec",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1927-12-08T22:00:00Z",
+     "hash": "25401220803032022516639:2785",
+     "provisional_rows": 0,
+     "rows": 2785,
+     "size": 117128,
+     "start": "1926-12-18T23:00:00Z",
+     "storms": 67,
+     "versions": []
+    },
+    "1928": {
+     "bbox": [
+      -99.7,
+      -31.2,
+      160.2,
+      49.5
+     ],
+     "checksum": "1220a8a7b7b75f061e13c9f3a0303a2dac4dd75e5459223a672ef86ea0607991c627",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1928-12-24T03:00:00Z",
+     "hash": "29445653436699153341718:3219",
+     "provisional_rows": 0,
+     "rows": 3219,
+     "size": 130694,
+     "start": "1927-10-31T18:00:00Z",
+     "storms": 73,
+     "versions": []
+    },
+    "1929": {
+     "bbox": [
+      -109.5,
+      -31.8,
+      164.0,
+      48.8
+     ],
+     "checksum": "12205c409a7d87e23e7795f7452ccb4547fe15b42224fa7c3c04e6f3d83d4edabba8",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1929-12-10T22:00:00Z",
+     "hash": "25564801472385300660020:2792",
+     "provisional_rows": 0,
+     "rows": 2792,
+     "size": 118049,
+     "start": "1928-12-11T00:00:00Z",
+     "storms": 70,
+     "versions": []
+    },
+    "1930": {
+     "bbox": [
+      -95.5,
+      -26.4,
+      156.7,
+      46.0
+     ],
+     "checksum": "12206ee9ea950dab78ab81789dd9abf041b6401584fbfbd9b5c781297bf97b5f08d5",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1930-12-22T03:00:00Z",
+     "hash": "24384575629314639039302:2715",
+     "provisional_rows": 0,
+     "rows": 2715,
+     "size": 117112,
+     "start": "1929-09-01T06:00:00Z",
+     "storms": 64,
+     "versions": []
+    },
+    "1931": {
+     "bbox": [
+      -99.3,
+      -27.2,
+      158.8,
+      44.8
+     ],
+     "checksum": "122044846982583e705b788d53ec68526ba19be7ddce27d0641e093e4737950efaab",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1931-12-24T03:00:00Z",
+     "hash": "20918047561652097726823:2320",
+     "provisional_rows": 0,
+     "rows": 2320,
+     "size": 102934,
+     "start": "1930-12-11T00:00:00Z",
+     "storms": 64,
+     "versions": []
+    },
+    "1932": {
+     "bbox": [
+      -100.3,
+      -34.3,
+      165.3,
+      72.5
+     ],
+     "checksum": "12208abdc87d27a8211ff9337d1605eb56c47cf155b4d6f51897636b17759a6a39f7",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1932-12-07T21:00:00Z",
+     "hash": "34696944408725252001070:3758",
+     "provisional_rows": 0,
+     "rows": 3758,
+     "size": 147165,
+     "start": "1931-07-01T12:00:00Z",
+     "storms": 81,
+     "versions": []
+    },
+    "1933": {
+     "bbox": [
+      -100.5,
+      -31.7,
+      165.0,
+      62.1
+     ],
+     "checksum": "122083a5f01fe59e2661f86625e63ea768f246ae674d17995c15e75670dbd47985db",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1933-12-15T03:00:00Z",
+     "hash": "34688403526019691130925:3798",
+     "provisional_rows": 0,
+     "rows": 3798,
+     "size": 145820,
+     "start": "1932-10-08T18:00:00Z",
+     "storms": 77,
+     "versions": []
+    },
+    "1934": {
+     "bbox": [
+      -102.4,
+      -37.9,
+      159.9,
+      53.0
+     ],
+     "checksum": "1220f30a71c895398109071e2d0b84498b00111b8090f5fefc73ccc92343daa2a5a3",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1934-12-15T22:00:00Z",
+     "hash": "31382011960438300183822:3391",
+     "provisional_rows": 0,
+     "rows": 3391,
+     "size": 138580,
+     "start": "1933-07-01T12:00:00Z",
+     "storms": 79,
+     "versions": []
+    },
+    "1935": {
+     "bbox": [
+      -98.0,
+      -38.7,
+      162.8,
+      57.0
+     ],
+     "checksum": "1220e536fb5df3b8e50085e7179ca22e1ea3f2282da04816df184015a391e8c41a94",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1935-12-24T09:00:00Z",
+     "hash": "37426150130679222392229:4027",
+     "provisional_rows": 0,
+     "rows": 4027,
+     "size": 155629,
+     "start": "1934-07-01T12:00:00Z",
+     "storms": 82,
+     "versions": []
+    },
+    "1936": {
+     "bbox": [
+      -100.6,
+      -33.7,
+      163.5,
+      54.5
+     ],
+     "checksum": "12201b59a5c6d142b698a9c32d37e5b5e5c45af71068930b63427668f0dbe5567b86",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1936-12-31T03:00:00Z",
+     "hash": "29593602545420215841463:3168",
+     "provisional_rows": 0,
+     "rows": 3168,
+     "size": 131828,
+     "start": "1935-07-01T12:00:00Z",
+     "storms": 74,
+     "versions": []
+    },
+    "1937": {
+     "bbox": [
+      -94.2,
+      -39.8,
+      163.5,
+      64.0
+     ],
+     "checksum": "1220079b5fc6e9a4f0c179e7e88deaaf50eb8124a4abf9bc1cf0cd25d0c017fcbce2",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1937-12-28T03:00:00Z",
+     "hash": "27180670678758898340740:2929",
+     "provisional_rows": 0,
+     "rows": 2929,
+     "size": 122936,
+     "start": "1936-12-20T06:00:00Z",
+     "storms": 66,
+     "versions": []
+    },
+    "1938": {
+     "bbox": [
+      -100.4,
+      -35.0,
+      160.5,
+      54.5
+     ],
+     "checksum": "1220c1fd028858bf0ab41ab077f0807ee7350a82cfbe89dcee69e0550043e7e8d3e2",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1938-12-10T22:00:00Z",
+     "hash": "29412509172639221795487:3231",
+     "provisional_rows": 0,
+     "rows": 3231,
+     "size": 130617,
+     "start": "1938-01-01T06:00:00Z",
+     "storms": 67,
+     "versions": []
+    },
+    "1939": {
+     "bbox": [
+      -94.2,
+      -40.0,
+      161.7,
+      56.0
+     ],
+     "checksum": "122029c970f379258f43a5a1e421e159fc74dd6be744f9ad53424bcbd6d00254b022",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1939-12-26T22:00:00Z",
+     "hash": "36455328434179342629681:3970",
+     "provisional_rows": 0,
+     "rows": 3970,
+     "size": 149763,
+     "start": "1938-12-11T00:00:00Z",
+     "storms": 88,
+     "versions": []
+    },
+    "1940": {
+     "bbox": [
+      -95.1,
+      -29.8,
+      178.3,
+      53.6
+     ],
+     "checksum": "1220873efdd8d5d01cb68be2f3905258664ab80d17f1f7512bfafce00e3e1c24cc6c",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1940-12-24T00:00:00Z",
+     "hash": "38057257587367895415328:4114",
+     "provisional_rows": 0,
+     "rows": 4114,
+     "size": 157108,
+     "start": "1939-12-13T06:00:00Z",
+     "storms": 83,
+     "versions": []
+    },
+    "1941": {
+     "bbox": [
+      -179.6,
+      -31.2,
+      179.8,
+      58.2
+     ],
+     "checksum": "122017743be8c0b8be8c03d818278f96af040a2320c61bc0db4ca1d14359899d6554",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1941-12-30T00:00:00Z",
+     "hash": "31626556666144985257258:3421",
+     "provisional_rows": 0,
+     "rows": 3421,
+     "size": 137289,
+     "start": "1940-08-01T12:00:00Z",
+     "storms": 73,
+     "versions": []
+    },
+    "1942": {
+     "bbox": [
+      -166.9,
+      -32.5,
+      179.0,
+      53.5
+     ],
+     "checksum": "1220ac9a11649691f9a16811ec771938df046e5ab243af51870c59f1c89851e13496",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1942-12-17T00:00:00Z",
+     "hash": "25890870180969582739935:2806",
+     "provisional_rows": 0,
+     "rows": 2806,
+     "size": 115770,
+     "start": "1942-01-03T23:00:00Z",
+     "storms": 69,
+     "versions": []
+    },
+    "1943": {
+     "bbox": [
+      -180.0,
+      -33.4,
+      179.8,
+      54.0
+     ],
+     "checksum": "122040ec3110171f2d2d66129a358a0857ae81da8863d8f3c7981d8e2781c1ca7ef6",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1943-12-22T00:00:00Z",
+     "hash": "34607261957521540742551:3723",
+     "provisional_rows": 0,
+     "rows": 3723,
+     "size": 146033,
+     "start": "1942-12-21T01:00:00Z",
+     "storms": 83,
+     "versions": []
+    },
+    "1944": {
+     "bbox": [
+      -180.0,
+      -33.5,
+      179.8,
+      66.0
+     ],
+     "checksum": "1220a2e472cbaabe262dbbdceb48e16f820c555ed05162facd61360f469b930ff909",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1945-01-02T03:00:00Z",
+     "hash": "30922687270962980556250:3338",
+     "provisional_rows": 0,
+     "rows": 3338,
+     "size": 137121,
+     "start": "1943-10-31T18:00:00Z",
+     "storms": 83,
+     "versions": []
+    },
+    "1945": {
+     "bbox": [
+      -104.5,
+      -34.2,
+      176.0,
+      64.5
+     ],
+     "checksum": "1220ab364e8a08c96ff5130a3b5cad100a7132faf7b109aa4ef3000891cdfee7032e",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1945-12-14T03:00:00Z",
+     "hash": "35058356049242664174928:3804",
+     "provisional_rows": 0,
+     "rows": 3804,
+     "size": 178543,
+     "start": "1944-09-15T06:00:00Z",
+     "storms": 88,
+     "versions": []
+    },
+    "1946": {
+     "bbox": [
+      -180.0,
+      -32.4,
+      179.4,
+      52.5
+     ],
+     "checksum": "1220c0b94a4db69238dc698a85650efd93c40154bcf2aa4619b183e85b2434704d48",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1946-12-17T00:00:00Z",
+     "hash": "33217521139623675864390:3520",
+     "provisional_rows": 0,
+     "rows": 3520,
+     "size": 166233,
+     "start": "1945-11-01T06:00:00Z",
+     "storms": 82,
+     "versions": []
+    },
+    "1947": {
+     "bbox": [
+      -179.9,
+      -36.0,
+      178.9,
+      40.0
+     ],
+     "checksum": "12205bb33c291f1f17b2cfc9b0e477a98d8720af499c6f98d8205a9951475cbaeda6",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1947-12-29T00:00:00Z",
+     "hash": "35014796252735640374797:3787",
+     "provisional_rows": 0,
+     "rows": 3787,
+     "size": 175990,
+     "start": "1946-11-26T06:00:00Z",
+     "storms": 102,
+     "versions": []
+    },
+    "1948": {
+     "bbox": [
+      -180.0,
+      -34.0,
+      179.8,
+      63.0
+     ],
+     "checksum": "12201b9971da54475294a70957750c4c5633dc2b1a00f759ff471623c5d4f9cb7384",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1948-12-16T00:00:00Z",
+     "hash": "31783535754302583740260:3386",
+     "provisional_rows": 0,
+     "rows": 3386,
+     "size": 164527,
+     "start": "1947-12-27T23:00:00Z",
+     "storms": 86,
+     "versions": []
+    },
+    "1949": {
+     "bbox": [
+      -180.0,
+      -36.9,
+      179.8,
+      66.0
+     ],
+     "checksum": "1220710643d091052d306dfedae8f2d106bc8b00c9ea611c71df41baa788f722f575",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1949-12-15T00:00:00Z",
+     "hash": "45341971312525996363924:4878",
+     "provisional_rows": 0,
+     "rows": 4878,
+     "size": 218505,
+     "start": "1948-07-10T12:00:00Z",
+     "storms": 106,
+     "versions": []
+    },
+    "1950": {
+     "bbox": [
+      -180.0,
+      -33.9,
+      179.9,
+      61.8
+     ],
+     "checksum": "1220d6e224467698e066f5319501cbd554f4787158625351098718298254cccc2275",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1951-01-01T12:00:00Z",
+     "hash": "45886632932956603412108:5008",
+     "provisional_rows": 0,
+     "rows": 5008,
+     "size": 212319,
+     "start": "1949-12-09T00:00:00Z",
+     "storms": 109,
+     "versions": []
+    },
+    "1951": {
+     "bbox": [
+      -180.0,
+      -38.0,
+      179.5,
+      81.0
+     ],
+     "checksum": "1220698a77456c4ab127583e8b700722a6d2b578219f75e8347edb44abb48edd7ccb",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1951-12-19T00:00:00Z",
+     "hash": "48176233844219228347163:5205",
+     "provisional_rows": 0,
+     "rows": 5205,
+     "size": 243569,
+     "start": "1950-08-19T00:00:00Z",
+     "storms": 95,
+     "versions": []
+    },
+    "1952": {
+     "bbox": [
+      -180.0,
+      -32.9,
+      179.8,
+      57.7
+     ],
+     "checksum": "12207c491724062922b9cad636d3899acbebca49a5859853ff813b2ef24a126b6633",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1953-01-06T06:00:00Z",
+     "hash": "47024409661796445137578:5067",
+     "provisional_rows": 0,
+     "rows": 5067,
+     "size": 244042,
+     "start": "1951-11-17T06:00:00Z",
+     "storms": 101,
+     "versions": []
+    },
+    "1953": {
+     "bbox": [
+      -180.0,
+      -31.7,
+      179.4,
+      62.5
+     ],
+     "checksum": "1220a9843fba73da0dd3f0bc5baee6251c6ea8c272dae4d99b9f3d4445396973d569",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1953-12-23T18:00:00Z",
+     "hash": "38737845409547098623631:4226",
+     "provisional_rows": 0,
+     "rows": 4226,
+     "size": 217167,
+     "start": "1952-10-26T20:00:00Z",
+     "storms": 86,
+     "versions": []
+    },
+    "1954": {
+     "bbox": [
+      -180.0,
+      -36.0,
+      179.9,
+      61.3
+     ],
+     "checksum": "1220bd61961a6accf79b35eac3403598092185054431512be5b4ea89b01141dd8176",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1955-01-06T00:00:00Z",
+     "hash": "39624352835949456104463:4273",
+     "provisional_rows": 0,
+     "rows": 4273,
+     "size": 213608,
+     "start": "1953-12-27T18:00:00Z",
+     "storms": 94,
+     "versions": []
+    },
+    "1955": {
+     "bbox": [
+      -180.0,
+      -43.0,
+      179.9,
+      73.0
+     ],
+     "checksum": "122086d852335bf4eb61822c5f0892304fbd918944ec5aeb9d02b67108cd206c6d48",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1955-12-18T12:00:00Z",
+     "hash": "46030749034003619719193:5042",
+     "provisional_rows": 0,
+     "rows": 5042,
+     "size": 238917,
+     "start": "1954-07-20T06:00:00Z",
+     "storms": 97,
+     "versions": []
+    },
+    "1956": {
+     "bbox": [
+      -179.9,
+      -45.1,
+      179.9,
+      73.0
+     ],
+     "checksum": "1220b50e8f5a29d876669fb5b46150a5dc4e112c85eadb975b50967c38637ef5f33b",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1957-01-01T00:00:00Z",
+     "hash": "48496945520841195672582:5258",
+     "provisional_rows": 0,
+     "rows": 5258,
+     "size": 249573,
+     "start": "1955-11-12T01:00:00Z",
+     "storms": 116,
+     "versions": []
+    },
+    "1957": {
+     "bbox": [
+      -180.0,
+      -33.8,
+      179.9,
+      54.3
+     ],
+     "checksum": "1220db98d5a0eca5eea4b2bf1e908ff1908b2794f07ea897ad2a9bd49fa234cd4350",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1957-12-26T03:00:00Z",
+     "hash": "45660941047496374971446:5022",
+     "provisional_rows": 0,
+     "rows": 5022,
+     "size": 252886,
+     "start": "1956-08-26T16:00:00Z",
+     "storms": 86,
+     "versions": []
+    },
+    "1958": {
+     "bbox": [
+      -180.0,
+      -34.9,
+      179.7,
+      57.1
+     ],
+     "checksum": "1220f30fd91a91046c94df297161756f3b30747926ee76476b01e6883759aa2d579e",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1958-12-12T18:00:00Z",
+     "hash": "55128064386482447239347:5887",
+     "provisional_rows": 0,
+     "rows": 5887,
+     "size": 272965,
+     "start": "1957-11-07T06:00:00Z",
+     "storms": 115,
+     "versions": []
+    },
+    "1959": {
+     "bbox": [
+      -180.0,
+      -37.3,
+      179.9,
+      58.5
+     ],
+     "checksum": "1220efc4fe4a512aafed209b20078ffe818aae0d8dba05e34bcc635aa3bb720517c6",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1960-01-03T18:00:00Z",
+     "hash": "53235279903516353027332:5679",
+     "provisional_rows": 0,
+     "rows": 5679,
+     "size": 268119,
+     "start": "1958-10-08T06:00:00Z",
+     "storms": 107,
+     "versions": []
+    },
+    "1960": {
+     "bbox": [
+      -180.0,
+      -39.7,
+      179.9,
+      61.5
+     ],
+     "checksum": "1220767e8853e57c1ea60947c947afdd939933b14a65ee82c7a91aa6046dade82219",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1960-12-20T18:00:00Z",
+     "hash": "52737541073028822059951:5748",
+     "provisional_rows": 0,
+     "rows": 5748,
+     "size": 270382,
+     "start": "1959-10-29T18:00:00Z",
+     "storms": 99,
+     "versions": []
+    },
+    "1961": {
+     "bbox": [
+      -180.0,
+      -44.4,
+      179.8,
+      69.5
+     ],
+     "checksum": "1220b878b0d7ce1200392728ee044d5c1bf8843b160cb4e31eb838ea3342cb45837d",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1961-12-14T06:00:00Z",
+     "hash": "61848899433832340627875:6694",
+     "provisional_rows": 0,
+     "rows": 6694,
+     "size": 344699,
+     "start": "1960-07-15T00:00:00Z",
+     "storms": 126,
+     "versions": []
+    },
+    "1962": {
+     "bbox": [
+      -180.0,
+      -39.8,
+      179.9,
+      62.8
+     ],
+     "checksum": "12203fdef1e9d97e0f43c732ecd484c00f835c790728b90a2a6c873c657a72938da6",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1962-12-13T03:00:00Z",
+     "hash": "52458641505069426708150:5716",
+     "provisional_rows": 0,
+     "rows": 5716,
+     "size": 292339,
+     "start": "1961-11-28T23:00:00Z",
+     "storms": 104,
+     "versions": []
+    },
+    "1963": {
+     "bbox": [
+      -180.0,
+      -45.9,
+      179.9,
+      73.6
+     ],
+     "checksum": "1220f628a97bad29fe6764eec8c5d688ed43aeb50d9d91d7cad6eab5912536347809",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1963-12-29T12:00:00Z",
+     "hash": "65494906297886063466562:7142",
+     "provisional_rows": 0,
+     "rows": 7142,
+     "size": 384582,
+     "start": "1962-10-06T00:00:00Z",
+     "storms": 121,
+     "versions": []
+    },
+    "1964": {
+     "bbox": [
+      -179.5,
+      -46.0,
+      179.9,
+      60.5
+     ],
+     "checksum": "12202fed308c5e58a5c1f633779c965b49839d6e1fa6815bd1c7bc4395a8f38e06c9",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1965-01-01T12:00:00Z",
+     "hash": "63039861509142637065842:6857",
+     "provisional_rows": 0,
+     "rows": 6857,
+     "size": 369092,
+     "start": "1963-11-14T00:00:00Z",
+     "storms": 121,
+     "versions": []
+    },
+    "1965": {
+     "bbox": [
+      -180.0,
+      -39.7,
+      179.9,
+      64.0
+     ],
+     "checksum": "12204cfa20744348a1e750db89914a8dbd0366881539568fcc8b3124afef8ec0a1df",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1966-01-04T03:00:00Z",
+     "hash": "61474701289938157186640:6647",
+     "provisional_rows": 0,
+     "rows": 6647,
+     "size": 362251,
+     "start": "1964-11-01T16:00:00Z",
+     "storms": 126,
+     "versions": []
+    },
+    "1966": {
+     "bbox": [
+      -180.0,
+      -40.0,
+      179.8,
+      83.0
+     ],
+     "checksum": "122049447fa959929cc932120ef4a683e53ee00b003e0abdcbc89fa499d428441858",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1967-01-04T03:00:00Z",
+     "hash": "65044136281358177448909:7110",
+     "provisional_rows": 0,
+     "rows": 7110,
+     "size": 385143,
+     "start": "1965-08-09T18:00:00Z",
+     "storms": 128,
+     "versions": []
+    },
+    "1967": {
+     "bbox": [
+      -180.0,
+      -42.5,
+      179.8,
+      59.5
+     ],
+     "checksum": "12204bcc756d6ea2ed75843e9251e6073fa2f485f42b8afa4ae863d51388a8d4cbd6",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1967-12-21T06:00:00Z",
+     "hash": "71327482164886175380188:7674",
+     "provisional_rows": 0,
+     "rows": 7674,
+     "size": 406771,
+     "start": "1966-09-28T06:00:00Z",
+     "storms": 135,
+     "versions": []
+    },
+    "1968": {
+     "bbox": [
+      -180.0,
+      -46.0,
+      179.8,
+      58.5
+     ],
+     "checksum": "1220b72ccdfacb6533a5936bdeafcf012630aced64bbb46ce1a84eac1373448aeb7a",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1968-12-17T15:00:00Z",
+     "hash": "66130781204541392003891:7213",
+     "provisional_rows": 0,
+     "rows": 7213,
+     "size": 387192,
+     "start": "1967-10-30T06:00:00Z",
+     "storms": 125,
+     "versions": []
+    },
+    "1969": {
+     "bbox": [
+      -180.0,
+      -36.0,
+      179.9,
+      67.0
+     ],
+     "checksum": "12204085a5de551c73178fb0da4a0785a5aab9cbd18db43dffb06613043859d6273d",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1969-12-26T15:00:00Z",
+     "hash": "55047835637372205848452:5938",
+     "provisional_rows": 0,
+     "rows": 5938,
+     "size": 286578,
+     "start": "1968-10-28T00:00:00Z",
+     "storms": 116,
+     "versions": []
+    },
+    "1970": {
+     "bbox": [
+      -180.0,
+      -40.0,
+      179.9,
+      67.3
+     ],
+     "checksum": "1220402bb2453d3cd0b512d678d879c482c3aceafdb7eb579f1de22f5974ef03014e",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1970-12-17T00:00:00Z",
+     "hash": "70670036346945366064970:7643",
+     "provisional_rows": 0,
+     "rows": 7643,
+     "size": 392860,
+     "start": "1969-08-18T18:00:00Z",
+     "storms": 143,
+     "versions": []
+    },
+    "1971": {
+     "bbox": [
+      -180.0,
+      -40.0,
+      179.9,
+      68.0
+     ],
+     "checksum": "12205cf810c398ee5870e28dc0c429f3a666c658e0950bb7021b24a5eb038813f2f5",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1971-12-29T18:00:00Z",
+     "hash": "80372387042820330635830:8676",
+     "provisional_rows": 0,
+     "rows": 8676,
+     "size": 457245,
+     "start": "1970-09-16T06:00:00Z",
+     "storms": 143,
+     "versions": []
+    },
+    "1972": {
+     "bbox": [
+      -180.0,
+      -39.0,
+      179.9,
+      63.0
+     ],
+     "checksum": "1220491b9cb7b6b1a34596ac7934a5eabb786f214dc1f69199f1d0ce4d2454599a60",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1972-12-21T12:00:00Z",
+     "hash": "79655289935544249032908:8601",
+     "provisional_rows": 0,
+     "rows": 8601,
+     "size": 495656,
+     "start": "1971-07-09T06:00:00Z",
+     "storms": 126,
+     "versions": []
+    },
+    "1973": {
+     "bbox": [
+      -180.0,
+      -46.9,
+      179.9,
+      65.0
+     ],
+     "checksum": "12205d1ebff3684968dbd03067c7819cc79db5afa74d7ab69547379076c162177757",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1973-12-27T12:00:00Z",
+     "hash": "62073727481253113124083:6684",
+     "provisional_rows": 0,
+     "rows": 6684,
+     "size": 356611,
+     "start": "1972-10-19T00:00:00Z",
+     "storms": 124,
+     "versions": []
+    },
+    "1974": {
+     "bbox": [
+      -180.0,
+      -46.1,
+      179.9,
+      64.0
+     ],
+     "checksum": "122017bfef2834c1ad039781d60a648377f8e95100efda4986dce87000c28616ed1e",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1974-12-24T12:00:00Z",
+     "hash": "73269601970093026633885:7912",
+     "provisional_rows": 0,
+     "rows": 7912,
+     "size": 428792,
+     "start": "1973-07-07T00:00:00Z",
+     "storms": 137,
+     "versions": []
+    },
+    "1975": {
+     "bbox": [
+      -180.0,
+      -45.4,
+      179.9,
+      65.5
+     ],
+     "checksum": "1220f86bca3a9b9906473be315461b88c3af2d5ab08f7b3b1dd7b0488b2fcb256472",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1975-12-30T12:00:00Z",
+     "hash": "61439480714734344511712:6617",
+     "provisional_rows": 0,
+     "rows": 6617,
+     "size": 365246,
+     "start": "1974-10-17T00:00:00Z",
+     "storms": 140,
+     "versions": []
+    },
+    "1976": {
+     "bbox": [
+      -180.0,
+      -46.4,
+      179.5,
+      58.0
+     ],
+     "checksum": "12208c1281c3fd4703498b7a1f5aa19588c562f4c689e14689a5ce75e2802301904e",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1977-01-03T12:00:00Z",
+     "hash": "70025943086431997718788:7435",
+     "provisional_rows": 0,
+     "rows": 7435,
+     "size": 412646,
+     "start": "1975-07-31T00:00:00Z",
+     "storms": 117,
+     "versions": []
+    },
+    "1977": {
+     "bbox": [
+      -180.0,
+      -44.0,
+      179.9,
+      60.0
+     ],
+     "checksum": "122045b617c0470067c2a78d7da22ff51efa7188cc5f15dd4e05cbfb17e18c5214c7",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1978-01-08T00:00:00Z",
+     "hash": "49748737589274030092181:5389",
+     "provisional_rows": 0,
+     "rows": 5389,
+     "size": 282965,
+     "start": "1976-10-02T18:00:00Z",
+     "storms": 98,
+     "versions": []
+    },
+    "1978": {
+     "bbox": [
+      -180.0,
+      -44.5,
+      179.8,
+      61.0
+     ],
+     "checksum": "1220b61aa169e5115569bb8ef376331ca51d2e08c22afbfff92451ae034754073834",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1978-12-18T00:00:00Z",
+     "hash": "70281287431836319376929:7617",
+     "provisional_rows": 0,
+     "rows": 7617,
+     "size": 414967,
+     "start": "1977-11-05T12:00:00Z",
+     "storms": 128,
+     "versions": []
+    },
+    "1979": {
+     "bbox": [
+      -180.0,
+      -46.0,
+      179.8,
+      59.0
+     ],
+     "checksum": "1220a0e782feef345d1421c30f0e5bdbfb55219d115e264d346ec7ddb87be9f4aa8e",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1979-12-23T12:00:00Z",
+     "hash": "63945120857693702042685:6970",
+     "provisional_rows": 0,
+     "rows": 6970,
+     "size": 378876,
+     "start": "1978-11-19T12:00:00Z",
+     "storms": 105,
+     "versions": []
+    },
+    "1980": {
+     "bbox": [
+      -180.0,
+      -50.0,
+      179.9,
+      59.0
+     ],
+     "checksum": "12201bb3f24302f53eadd64ab90c1325d73abfcb242d6e65efffd5e09d42e458fc71",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1980-12-24T00:00:00Z",
+     "hash": "58600883000571633029260:6337",
+     "provisional_rows": 0,
+     "rows": 6337,
+     "size": 354118,
+     "start": "1979-08-26T00:00:00Z",
+     "storms": 105,
+     "versions": []
+    },
+    "1981": {
+     "bbox": [
+      -180.0,
+      -37.6,
+      179.6,
+      58.1
+     ],
+     "checksum": "12202c11778eb7ee42234d24f0ae19990203aeff90f3d25d6533f2446ccb04e93537",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1981-12-29T18:00:00Z",
+     "hash": "60168857418811169785056:6495",
+     "provisional_rows": 0,
+     "rows": 6495,
+     "size": 346157,
+     "start": "1980-11-03T00:00:00Z",
+     "storms": 112,
+     "versions": []
+    },
+    "1982": {
+     "bbox": [
+      -180.0,
+      -45.2,
+      179.6,
+      61.0
+     ],
+     "checksum": "1220061f288d7cd9c7db303077f02c53af867d384825de43d0df039d5120573ed872",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1982-12-11T18:00:00Z",
+     "hash": "64406642089924419436100:6994",
+     "provisional_rows": 0,
+     "rows": 6994,
+     "size": 363340,
+     "start": "1981-07-25T12:00:00Z",
+     "storms": 117,
+     "versions": []
+    },
+    "1983": {
+     "bbox": [
+      -180.0,
+      -41.1,
+      179.8,
+      46.4
+     ],
+     "checksum": "1220459931f1625da3b620ad366fda62467bfac14f58a21a7f09f8661ef2da7466a6",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1983-12-22T12:00:00Z",
+     "hash": "52261099815391234160656:5674",
+     "provisional_rows": 0,
+     "rows": 5674,
+     "size": 271048,
+     "start": "1982-07-04T18:00:00Z",
+     "storms": 96,
+     "versions": []
+    },
+    "1984": {
+     "bbox": [
+      -180.0,
+      -39.2,
+      179.7,
+      51.0
+     ],
+     "checksum": "1220857f4dd1c264f1ddefd1d66665d654410acfa6c8f177f277a626925edc8bef8c",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1984-12-24T12:00:00Z",
+     "hash": "68571569299315218936632:7392",
+     "provisional_rows": 0,
+     "rows": 7392,
+     "size": 371412,
+     "start": "1983-07-11T06:00:00Z",
+     "storms": 120,
+     "versions": []
+    },
+    "1985": {
+     "bbox": [
+      -180.0,
+      -50.0,
+      179.9,
+      60.0
+     ],
+     "checksum": "12200263b1be242d4f3e78e6f92f39b9ef8e70a4252452bc6d7097d34d1a300e8be8",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1985-12-25T18:00:00Z",
+     "hash": "72436149184325366752390:7896",
+     "provisional_rows": 0,
+     "rows": 7896,
+     "size": 389018,
+     "start": "1984-11-09T06:00:00Z",
+     "storms": 128,
+     "versions": []
+    },
+    "1986": {
+     "bbox": [
+      -180.0,
+      -41.6,
+      179.9,
+      57.0
+     ],
+     "checksum": "1220b4f652ee28099a589ff9a7a8480a656674162a510b567fffcca7484fb159f4ca",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1987-01-03T00:00:00Z",
+     "hash": "63880345782800327762776:6924",
+     "provisional_rows": 0,
+     "rows": 6924,
+     "size": 367214,
+     "start": "1985-09-22T06:00:00Z",
+     "storms": 110,
+     "versions": []
+    },
+    "1987": {
+     "bbox": [
+      -180.0,
+      -44.5,
+      179.9,
+      54.2
+     ],
+     "checksum": "1220f420de9a8eefa155dfd691848bd01511709c13470018871cdd2d4924aec9d576",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1987-12-23T06:00:00Z",
+     "hash": "57183600774430122842637:6257",
+     "provisional_rows": 0,
+     "rows": 6257,
+     "size": 334569,
+     "start": "1986-07-30T12:00:00Z",
+     "storms": 104,
+     "versions": []
+    },
+    "1988": {
+     "bbox": [
+      -180.0,
+      -44.3,
+      179.6,
+      56.0
+     ],
+     "checksum": "1220421ef1b29e2e21c519b164eec677deda9998fdee88684798ec2a57b38dd51ca8",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1988-12-27T12:00:00Z",
+     "hash": "54475465652524108381382:5931",
+     "provisional_rows": 0,
+     "rows": 5931,
+     "size": 279341,
+     "start": "1987-10-31T06:00:00Z",
+     "storms": 110,
+     "versions": []
+    },
+    "1989": {
+     "bbox": [
+      -180.0,
+      -49.0,
+      179.7,
+      61.5
+     ],
+     "checksum": "122078abe72634317d8c185ee846aceffdba1e32cef47fba4899bc2a187cdfce044a",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1989-12-29T12:00:00Z",
+     "hash": "68239236917694327347393:7423",
+     "provisional_rows": 0,
+     "rows": 7423,
+     "size": 389895,
+     "start": "1988-10-30T06:00:00Z",
+     "storms": 126,
+     "versions": []
+    },
+    "1990": {
+     "bbox": [
+      -180.0,
+      -43.0,
+      179.8,
+      61.0
+     ],
+     "checksum": "1220f9f68f24f3b6d10a59e340282adffe867e91910b19b806e75b22887fbdba33b9",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1990-12-24T18:00:00Z",
+     "hash": "74919805721277958894428:8090",
+     "provisional_rows": 0,
+     "rows": 8090,
+     "size": 374470,
+     "start": "1989-07-07T12:00:00Z",
+     "storms": 120,
+     "versions": []
+    },
+    "1991": {
+     "bbox": [
+      -180.0,
+      -53.0,
+      179.9,
+      55.0
+     ],
+     "checksum": "12209942bd6cde9b69779c8155c6133eb4a2b5014ea2b38a9343c89f3806a840fc18",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1991-12-07T00:00:00Z",
+     "hash": "60207644316630280361737:6451",
+     "provisional_rows": 0,
+     "rows": 6451,
+     "size": 325826,
+     "start": "1990-09-19T06:00:00Z",
+     "storms": 94,
+     "versions": []
+    },
+    "1992": {
+     "bbox": [
+      -180.0,
+      -52.0,
+      179.9,
+      60.5
+     ],
+     "checksum": "1220744ae238f371d6eb87775e0c92d591264ee3103527c9b1e09c6e6d9f05d5408e",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1992-12-24T18:00:00Z",
+     "hash": "77746538929536493630905:8449",
+     "provisional_rows": 0,
+     "rows": 8449,
+     "size": 419685,
+     "start": "1991-09-10T06:00:00Z",
+     "storms": 126,
+     "versions": []
+    },
+    "1993": {
+     "bbox": [
+      -180.0,
+      -49.0,
+      179.9,
+      61.5
+     ],
+     "checksum": "12200041c165611bc4b867a3cc4328945519ab13447f7b9e81b9444765239206e522",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1994-01-01T06:00:00Z",
+     "hash": "65224197544327451555730:6993",
+     "provisional_rows": 0,
+     "rows": 6993,
+     "size": 341146,
+     "start": "1992-09-25T00:00:00Z",
+     "storms": 101,
+     "versions": []
+    },
+    "1994": {
+     "bbox": [
+      -180.0,
+      -52.0,
+      179.9,
+      69.0
+     ],
+     "checksum": "1220f1c5f26936a4dfe0725ded92c98ba612040645aad237128e51f7af5ce4ef9479",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1994-12-29T12:00:00Z",
+     "hash": "75819870930879667338563:8189",
+     "provisional_rows": 0,
+     "rows": 8189,
+     "size": 385074,
+     "start": "1993-11-07T18:00:00Z",
+     "storms": 113,
+     "versions": []
+    },
+    "1995": {
+     "bbox": [
+      -180.0,
+      -41.7,
+      179.9,
+      65.0
+     ],
+     "checksum": "12207b3fd3da26b323e2df9e3615f8850a1ef2bbd26c7b0c7a55cea0338778ba5a54",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1996-01-03T06:00:00Z",
+     "hash": "61293291183700337254768:6607",
+     "provisional_rows": 0,
+     "rows": 6607,
+     "size": 310359,
+     "start": "1994-10-02T06:00:00Z",
+     "storms": 98,
+     "versions": []
+    },
+    "1996": {
+     "bbox": [
+      -180.0,
+      -52.0,
+      179.9,
+      63.0
+     ],
+     "checksum": "122017f1a69d51585b80049cd92182e8989d71154831549c51a9e08e8357e688a1a9",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1996-12-31T12:00:00Z",
+     "hash": "78770833812047531246833:8496",
+     "provisional_rows": 0,
+     "rows": 8496,
+     "size": 408968,
+     "start": "1995-11-15T00:00:00Z",
+     "storms": 115,
+     "versions": []
+    },
+    "1997": {
+     "bbox": [
+      -180.0,
+      -53.5,
+      179.9,
+      52.0
+     ],
+     "checksum": "12209c6b0e58b7c6acbe46ea16f7a70b8a179ced1394d7b3fef0d64fc27eb3737da6",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1997-12-23T00:00:00Z",
+     "hash": "86583697012477028425207:9360",
+     "provisional_rows": 0,
+     "rows": 9360,
+     "size": 467658,
+     "start": "1996-07-08T06:00:00Z",
+     "storms": 112,
+     "versions": []
+    },
+    "1998": {
+     "bbox": [
+      -180.0,
+      -68.5,
+      179.8,
+      63.5
+     ],
+     "checksum": "1220b4963817e2c652ee8859dd99a3f9e384d8214b2b7182f0b4bba3708b6667b9ad",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1998-12-22T00:00:00Z",
+     "hash": "60557690255147029933992:6616",
+     "provisional_rows": 0,
+     "rows": 6616,
+     "size": 327930,
+     "start": "1997-07-18T00:00:00Z",
+     "storms": 107,
+     "versions": []
+    },
+    "1999": {
+     "bbox": [
+      -180.0,
+      -60.5,
+      179.8,
+      55.8
+     ],
+     "checksum": "1220356f717a500f4ffeeec73ddff69d6ec9d16532fa5a2fe99641e9559cf36411ce",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "1999-12-16T06:00:00Z",
+     "hash": "57963056154789366657010:6298",
+     "provisional_rows": 0,
+     "rows": 6298,
+     "size": 309493,
+     "start": "1998-07-20T00:00:00Z",
+     "storms": 110,
+     "versions": []
+    },
+    "2000": {
+     "bbox": [
+      -180.0,
+      -55.0,
+      179.9,
+      70.7
+     ],
+     "checksum": "12202c02e0cdaf92c8c77a499dd9b2f403a1c78c6d80feae22e132816ddfe84f4eba",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2001-01-05T06:00:00Z",
+     "hash": "63066803736565389670817:6759",
+     "provisional_rows": 0,
+     "rows": 6759,
+     "size": 333355,
+     "start": "1999-12-08T22:00:00Z",
+     "storms": 110,
+     "versions": []
+    },
+    "2001": {
+     "bbox": [
+      -180.0,
+      -60.0,
+      179.3,
+      65.0
+     ],
+     "checksum": "1220e0fa6aa4ccd50cc14a33890bbc32e6795f93cdc066e57b1839022db2b2c3e790",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2002-01-01T06:00:00Z",
+     "hash": "53611773685976266247149:5841",
+     "provisional_rows": 0,
+     "rows": 5841,
+     "size": 282087,
+     "start": "2000-08-01T00:00:00Z",
+     "storms": 102,
+     "versions": []
+    },
+    "2002": {
+     "bbox": [
+      -180.0,
+      -56.8,
+      179.9,
+      62.5
+     ],
+     "checksum": "12203a52f7f5f1fad3bfac7b982ed0eed277c0c0fa17fca6571b0dfd0badc801f778",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2002-12-25T18:00:00Z",
+     "hash": "54127520300960712851531:5873",
+     "provisional_rows": 0,
+     "rows": 5873,
+     "size": 292330,
+     "start": "2001-10-04T06:00:00Z",
+     "storms": 101,
+     "versions": []
+    },
+    "2003": {
+     "bbox": [
+      -180.0,
+      -44.0,
+      179.9,
+      63.0
+     ],
+     "checksum": "122041a35cc69dad8285c93cbe15fdf1f8280c4311720301810cfa50fbdc58bba5fd",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2003-12-27T18:00:00Z",
+     "hash": "63314072196390872018237:6815",
+     "provisional_rows": 0,
+     "rows": 6815,
+     "size": 371837,
+     "start": "2002-09-04T06:00:00Z",
+     "storms": 105,
+     "versions": []
+    },
+    "2004": {
+     "bbox": [
+      -180.0,
+      -53.5,
+      179.9,
+      65.5
+     ],
+     "checksum": "12202e139c543198f9de522162762d8fc36a0228be8a4dcbd1b2726a49c71fff3cf4",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2004-12-23T06:00:00Z",
+     "hash": "64450673093245946752717:6981",
+     "provisional_rows": 0,
+     "rows": 6981,
+     "size": 399968,
+     "start": "2003-09-28T12:00:00Z",
+     "storms": 101,
+     "versions": []
+    },
+    "2005": {
+     "bbox": [
+      -179.9,
+      -50.0,
+      179.8,
+      68.8
+     ],
+     "checksum": "122015962e9975b2d5b36b8b871f1c8459c47de39a3ce2ff56f4b3a54a570dd64d06",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2006-01-07T18:00:00Z",
+     "hash": "65942464572640123993723:7160",
+     "provisional_rows": 0,
+     "rows": 7160,
+     "size": 401351,
+     "start": "2004-08-30T06:00:00Z",
+     "storms": 120,
+     "versions": []
+    },
+    "2006": {
+     "bbox": [
+      -179.9,
+      -41.8,
+      179.9,
+      63.1
+     ],
+     "checksum": "1220d1d68ff7acdd2f9f8e0570c0ef3726e9d245efe314ddad382627eee195a9beae",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2006-12-20T06:00:00Z",
+     "hash": "54333594916364613851009:5957",
+     "provisional_rows": 0,
+     "rows": 5957,
+     "size": 311891,
+     "start": "2005-10-13T18:00:00Z",
+     "storms": 98,
+     "versions": []
+    },
+    "2007": {
+     "bbox": [
+      -179.9,
+      -44.1,
+      179.9,
+      66.0
+     ],
+     "checksum": "1220327f6a789f0dd4ae11d4f9699e28b0a74660066290363fb6e28c1d23b82e057d",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2007-12-16T06:00:00Z",
+     "hash": "47620762572922102966728:5171",
+     "provisional_rows": 0,
+     "rows": 5171,
+     "size": 286761,
+     "start": "2006-10-20T12:00:00Z",
+     "storms": 91,
+     "versions": []
+    },
+    "2008": {
+     "bbox": [
+      -180.0,
+      -44.0,
+      179.7,
+      58.5
+     ],
+     "checksum": "122004f91b1dae5adfbf71533271d3c98d7d776eb877281e74dc53828eea664da119",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2008-12-18T18:00:00Z",
+     "hash": "57838189495869073707276:6219",
+     "provisional_rows": 0,
+     "rows": 6219,
+     "size": 342421,
+     "start": "2007-07-26T12:00:00Z",
+     "storms": 103,
+     "versions": []
+    },
+    "2009": {
+     "bbox": [
+      -180.0,
+      -41.0,
+      179.9,
+      58.5
+     ],
+     "checksum": "1220db7f37c6056e8ef8d45dcd22cab6de4895a4b298b265da1251ea6ef024c00b5e",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2009-12-15T00:00:00Z",
+     "hash": "50996465833456453864327:5576",
+     "provisional_rows": 0,
+     "rows": 5576,
+     "size": 292433,
+     "start": "2008-10-15T18:00:00Z",
+     "storms": 100,
+     "versions": []
+    },
+    "2010": {
+     "bbox": [
+      -180.0,
+      -62.3,
+      179.9,
+      58.5
+     ],
+     "checksum": "12200ebd24cca7ebf5ee239db2f1348eb03c806085534acf8c0e157349168fe4f770",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2010-12-22T18:00:00Z",
+     "hash": "47798316888477824994851:5172",
+     "provisional_rows": 0,
+     "rows": 5172,
+     "size": 271113,
+     "start": "2009-11-13T06:00:00Z",
+     "storms": 88,
+     "versions": []
+    },
+    "2011": {
+     "bbox": [
+      -179.9,
+      -57.0,
+      179.9,
+      61.5
+     ],
+     "checksum": "1220fbccfc4f2d1d8073a01369b1b93c5ceb7f3aa1abf7a4b11aa19d97819be7f24f",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2011-12-30T12:00:00Z",
+     "hash": "52014605028119982213282:5610",
+     "provisional_rows": 0,
+     "rows": 5610,
+     "size": 295070,
+     "start": "2010-10-25T00:00:00Z",
+     "storms": 96,
+     "versions": []
+    },
+    "2012": {
+     "bbox": [
+      -179.9,
+      -37.0,
+      179.9,
+      61.2
+     ],
+     "checksum": "12206356faf98e1215446e7b39a5ce4962e042db2c7db7940d7a2ff35bbfc65fe962",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2012-12-29T12:00:00Z",
+     "hash": "56432424229252640613991:6080",
+     "provisional_rows": 0,
+     "rows": 6080,
+     "size": 314905,
+     "start": "2011-12-02T00:00:00Z",
+     "storms": 92,
+     "versions": []
+    },
+    "2013": {
+     "bbox": [
+      -180.0,
+      -47.4,
+      179.7,
+      60.9
+     ],
+     "checksum": "122097e2b957ab02672f6bbf4eea2007e20a4538d4d43462fa9e13c8e81e0e61da20",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2013-12-12T18:00:00Z",
+     "hash": "56066555866391426478926:6009",
+     "provisional_rows": 0,
+     "rows": 6009,
+     "size": 313564,
+     "start": "2012-10-10T12:00:00Z",
+     "storms": 103,
+     "versions": []
+    },
+    "2014": {
+     "bbox": [
+      -180.0,
+      -51.0,
+      179.9,
+      69.0
+     ],
+     "checksum": "1220196615ca1d02a42e53144e344343bc3e7dc4905b331e9691611a094aa59b2089",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2015-01-01T12:00:00Z",
+     "hash": "57141669087842047895404:6217",
+     "provisional_rows": 0,
+     "rows": 6217,
+     "size": 357324,
+     "start": "2013-10-23T00:00:00Z",
+     "storms": 91,
+     "versions": []
+    },
+    "2015": {
+     "bbox": [
+      -180.0,
+      -47.1,
+      179.9,
+      63.0
+     ],
+     "checksum": "1220ef5046a01ee80ddb5d71328ae7b56fdbad2fa184722c51af70bd9484f8b8917c",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2016-01-01T12:00:00Z",
+     "hash": "66340705736245048723162:7180",
+     "provisional_rows": 0,
+     "rows": 7180,
+     "size": 436070,
+     "start": "2014-11-15T00:00:00Z",
+     "storms": 109,
+     "versions": []
+    },
+    "2016": {
+     "bbox": [
+      -180.0,
+      -44.6,
+      179.9,
+      60.6
+     ],
+     "checksum": "122065291ed3754a00a95d31ab91aa4465d65fe548f4f5f9f61061bd313e7c3dd3b0",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2016-12-28T12:00:00Z",
+     "hash": "55533001761188545100680:6067",
+     "provisional_rows": 0,
+     "rows": 6067,
+     "size": 327878,
+     "start": "2015-07-31T18:00:00Z",
+     "storms": 99,
+     "versions": []
+    },
+    "2017": {
+     "bbox": [
+      -179.9,
+      -52.6,
+      179.8,
+      60.1
+     ],
+     "checksum": "122000f1d8d7d9f9ffaac6255f4c3dc62cf110f8006cbae1d36a9c9cc7c723aa912b",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2017-12-26T12:00:00Z",
+     "hash": "53189851922006252790054:5681",
+     "provisional_rows": 0,
+     "rows": 5681,
+     "size": 311248,
+     "start": "2016-07-12T12:00:00Z",
+     "storms": 107,
+     "versions": []
+    },
+    "2018": {
+     "bbox": [
+      -180.0,
+      -50.0,
+      179.9,
+      63.5
+     ],
+     "checksum": "1220cf50e670d5c41083404fbf1f5f0d6cb610bb23ba8b7056526737d1171a746ccb",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2019-01-07T18:00:00Z",
+     "hash": "66522071330442447531371:7280",
+     "provisional_rows": 0,
+     "rows": 7280,
+     "size": 443903,
+     "start": "2017-11-25T00:00:00Z",
+     "storms": 114,
+     "versions": []
+    },
+    "2019": {
+     "bbox": [
+      -180.0,
+      -41.2,
+      179.9,
+      61.1
+     ],
+     "checksum": "1220bbe6e334ecd6fed6fa415254911a6b2868f613c20609d33b81877a39f8f6ae53",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2019-12-29T06:00:00Z",
+     "hash": "67903347289198313263525:7213",
+     "provisional_rows": 0,
+     "rows": 7213,
+     "size": 440492,
+     "start": "2018-09-13T06:00:00Z",
+     "storms": 113,
+     "versions": []
+    },
+    "2020": {
+     "bbox": [
+      -179.9,
+      -48.6,
+      179.9,
+      53.4
+     ],
+     "checksum": "1220613a8920de224adc44e9b5d3988449dd20855a5841bee97fd44b885daf06163b",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2020-12-25T12:00:00Z",
+     "hash": "57401291840348762939044:6230",
+     "provisional_rows": 0,
+     "rows": 6230,
+     "size": 377296,
+     "start": "2019-11-22T00:00:00Z",
+     "storms": 117,
+     "versions": []
+    },
+    "2021": {
+     "bbox": [
+      -180.0,
+      -38.7,
+      179.9,
+      62.5
+     ],
+     "checksum": "1220ff4489110f5cdf632acfcc43e4b977dcb85b458dcafa1d3707ea67e70fb15880",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2021-12-21T12:00:00Z",
+     "hash": "61935210235964663564074:6737",
+     "provisional_rows": 0,
+     "rows": 6737,
+     "size": 405100,
+     "start": "2020-11-11T12:00:00Z",
+     "storms": 111,
+     "versions": []
+    },
+    "2022": {
+     "bbox": [
+      -179.9,
+      -50.3,
+      179.7,
+      70.1
+     ],
+     "checksum": "1220e01a8b565cb67e7f004b4678d6b1dbeb722458a1e71465645627b93a7e84bd3f",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2022-12-25T06:00:00Z",
+     "hash": "58247051766413698173939:6320",
+     "provisional_rows": 0,
+     "rows": 6320,
+     "size": 369589,
+     "start": "2021-11-19T06:00:00Z",
+     "storms": 111,
+     "versions": []
+    },
+    "2023": {
+     "bbox": [
+      -179.9,
+      -59.7,
+      179.9,
+      61.5
+     ],
+     "checksum": "12206f63989f84fe370a49e7a787151238e70fe442ad64ba456206bcd2be2cced76e",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2023-12-18T18:00:00Z",
+     "hash": "61133280491845236395860:6626",
+     "provisional_rows": 0,
+     "rows": 6626,
+     "size": 396679,
+     "start": "2022-07-27T00:00:00Z",
+     "storms": 92,
+     "versions": []
+    },
+    "2024": {
+     "bbox": [
+      -180.0,
+      -46.5,
+      179.9,
+      62.5
+     ],
+     "checksum": "1220c44c172e345c3a4f3e795045653d10486e7c8b10209d843f61595c1eb1ff0f76",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2024-12-26T06:00:00Z",
+     "hash": "53943581412800566403104:5866",
+     "provisional_rows": 0,
+     "rows": 5866,
+     "size": 329747,
+     "start": "2023-10-19T00:00:00Z",
+     "storms": 101,
+     "versions": []
+    },
+    "2025": {
+     "bbox": [
+      -179.9,
+      -48.5,
+      179.9,
+      60.3
+     ],
+     "checksum": "122027efb3e2f8b94112d3362d1e71239b85f0242aec3fce49af527ebc94b44772ac",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2025-12-07T15:00:00Z",
+     "hash": "61473042549939736908249:6685",
+     "provisional_rows": 0,
+     "rows": 6685,
+     "size": 414292,
+     "start": "2024-09-29T18:00:00Z",
+     "storms": 116,
+     "versions": []
+    },
+    "2026": {
+     "bbox": [
+      -180.0,
+      -53.5,
+      179.6,
+      42.5
+     ],
+     "checksum": "12204d9866af9f17658a0ff291afdbe234202b4e081de9cec93db2890d0b7639154c",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2026-12-11T06:00:00Z",
+     "hash": "60447723184201101622137:6609",
+     "provisional_rows": 6439,
+     "rows": 6609,
+     "size": 314589,
+     "start": "2025-07-14T06:00:00Z",
+     "storms": 106,
+     "versions": []
+    },
+    "2027": {
+     "bbox": [
+      -171.2,
+      -21.5,
+      175.4,
+      -4.5
+     ],
+     "checksum": "1220e88776d8ed742561f6269179a3370233efa6cb42e4b48fc34418e017e5fa1d90",
+     "content_updated": "2026-12-24T21:51:27Z",
+     "end": "2026-12-20T12:00:00Z",
+     "hash": "3025381315476509642536:322",
+     "provisional_rows": 322,
+     "rows": 322,
+     "size": 35097,
+     "start": "2026-10-16T06:00:00Z",
+     "storms": 8,
+     "versions": []
+    }
+   }
+  }
+ },
+ "documents": {
+  "change-log": {
+   "checksum": "122006b0924ca9ad8c4b8a1695118c4b2cbdaeb2cd1381cb83db481630b158504588",
+   "size": 2048
+  },
+  "column-documentation": {
+   "checksum": "1220b78b8d0a712408766ec76991172dd73095cf60efcfa53c4dfc8196ad170c8d34",
+   "size": 67666
+  },
+  "technical-details": {
+   "checksum": "122019a22e4debcb71f1e5745e10cd11475d081c85c67e7eccfea9f8f365172dbd6e",
+   "size": 675292
+  }
+ },
+ "synced": "2026-12-24T21:59:18Z",
+ "tiles": {
+  "storm-tracks": {
+   "checksum": "1220195d028f25c2efb01f745a6d611237fc338291f9dd83b9cf42735f08e81e81a4",
+   "size": 47537122
+  },
+  "track-points": {
+   "checksum": "12209591de811eb216addd427d66b8e2c21b205f07f54b18752fba7502eabf1ea1b4",
+   "size": 110776697
+  }
+ },
+ "upstream": {
+  "checked": "2026-12-24T21:59:18Z",
+  "content_length": 333395586,
+  "etag": "\"13df3682-66335e569fcc5\"",
+  "last_modified": "Tue, 22 Dec 2026 09:49:53 GMT",
+  "sha256": "12208fd2304b72febfee7d357c92b32df6661aa7336f69c4db2afb48110db95c62bb",
+  "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+ }
+}
