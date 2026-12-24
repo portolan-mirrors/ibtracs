@@ -1,26 +1,30 @@
 #!/usr/bin/env python3
 """Bring the mirror level with NCEI's IBTrACS CSV. Run by .github/workflows/sync.yml.
 
-    python3 tools/sync.py --dry-run          # probe only: did the CSV change?
-    python3 tools/sync.py --state-out S      # probe, and rebuild if it changed
-    python3 tools/sync.py --force --state-out S   # rebuild even if unchanged
+    python3 tools/sync.py --dry-run                 # probe only: did the CSV change?
+    python3 tools/sync.py --state-out S             # probe, and rebuild if it changed
+    python3 tools/sync.py --rebuild --state-out S   # rebuild without probing
 
 The probe is one HEAD request. NCEI serves ETag, Last-Modified and
 Content-Length for the CSV; when all three equal the values recorded in
 state/partitions.json, nothing changed and the run stops. Otherwise the
 whole CSV is rebuilt (it is a few hundred MB and converts in minutes) with
 tools/build.py --archive, which archives each superseded final season before
-replacing it. Unchanged seasons rebuild byte-identical and publish.py skips
-them.
+replacing it, and records the headers the download itself was served with.
+Unchanged seasons rebuild byte-identical and publish.py skips them.
 
-The new state goes to --state-out, not to state/partitions.json, so it
-reaches git only after the bucket is published (the workflow's commit job).
-The script also writes, to --force-list, the published paths whose bytes
-changed but whose size may not have: publish.py compares multipart uploads by
-size alone, so the workflow re-uploads those with --force.
+The workflow probes in one job and rebuilds in the next with --rebuild, so a
+run sends NCEI one HEAD request and, when the CSV changed, one GET.
 
-On GitHub Actions the outcome is written to $GITHUB_OUTPUT as changed=true or
-changed=false.
+A rebuild needs --state-out, a path other than state/partitions.json: the
+recorded state describes what is published, so the new state reaches git
+only after the bucket is published (the workflow's commit job). The script
+also writes, to --force-list, the published paths whose bytes changed but
+whose size may not have: publish.py compares multipart uploads by size
+alone, so the workflow re-uploads those with --force.
+
+On GitHub Actions the probe's outcome is written to $GITHUB_OUTPUT as
+changed=true or changed=false.
 """
 from __future__ import annotations
 
@@ -87,22 +91,30 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--dry-run", action="store_true", help="probe only; change nothing")
     parser.add_argument("--force", action="store_true", help="rebuild even if the CSV is unchanged")
-    parser.add_argument("--state-out", type=Path, default=STATE)
+    parser.add_argument("--rebuild", action="store_true",
+                        help="skip the probe and rebuild (the workflow probed in an earlier job)")
+    parser.add_argument("--state-out", type=Path, help="where the rebuild writes the new state")
     parser.add_argument("--force-list", type=Path, help="write paths that need publish.py --force here")
     args = parser.parse_args()
 
     old = json.loads(STATE.read_text()) if STATE.exists() else {}
-    probed = ibtracs.head()
-    diff = upstream_changed(old.get("upstream", {}), probed)
-    print(f"upstream: {json.dumps(probed)}")
-    if diff:
-        print(f"changed fields since the last sync: {', '.join(diff)}")
+    if args.rebuild:
+        due = True
     else:
-        print("unchanged since the last sync")
-    due = bool(diff) or args.force
-    write_output(changed="true" if due else "false")
+        probed = ibtracs.head()
+        diff = upstream_changed(old.get("upstream", {}), probed)
+        print(f"upstream: {json.dumps(probed)}")
+        if diff:
+            print(f"changed fields since the last sync: {', '.join(diff)}")
+        else:
+            print("unchanged since the last sync")
+        due = bool(diff) or args.force
+        write_output(changed="true" if due else "false")
     if args.dry_run or not due:
         return 0
+    if args.state_out is None or args.state_out.resolve() == STATE.resolve():
+        parser.error("a rebuild needs --state-out, a path other than state/partitions.json; "
+                     "the recorded state changes only after the bucket is published")
 
     subprocess.run([sys.executable, str(HERE / "build.py"), "--archive", "--state-out", str(args.state_out)],
                    check=True)

@@ -23,8 +23,11 @@ jobs:
     outputs:
       result: ${{ steps.run.outcome }}
     steps:
+      # The bucket is published from the default branch, so compare with it
+      # even when the check is dispatched from another branch.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          ref: ${{ github.event.repository.default_branch }}
           persist-credentials: false
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
@@ -43,8 +46,11 @@ jobs:
           python3 tests/test_queries.py
           python3 tests/test_sync.py
 
+  # Runs even when the check job failed before its checks (checkout, setup,
+  # install), so a broken check still reaches the tracking issue.
   report:
     needs: check
+    if: always()
     runs-on: ubuntu-latest
     permissions:
       issues: write
@@ -53,7 +59,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-          RESULT: ${{ needs.check.outputs.result }}
+          RESULT: ${{ needs.check.result == 'success' && needs.check.outputs.result || 'failure' }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           title="Scheduled docs check failed"

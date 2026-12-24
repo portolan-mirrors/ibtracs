@@ -99,13 +99,12 @@ jobs:
       # The new state goes to a side file. It reaches git only through the
       # commit job, after the publish succeeds, so a failed run is retried
       # the next day.
+      # The probe job already decided; --rebuild sends no second HEAD request
+      # and records the headers the download was served with.
       - name: Rebuild from the CSV
-        env:
-          FORCE: ${{ inputs.force }}
-        run: |
-          args=(--state-out "$RUNNER_TEMP/state.json" --force-list "$RUNNER_TEMP/force.txt")
-          if [ "$FORCE" = "true" ]; then args+=(--force); fi
-          python3 tools/sync.py "${args[@]}"
+        run: >-
+          python3 tools/sync.py --rebuild
+          --state-out "$RUNNER_TEMP/state.json" --force-list "$RUNNER_TEMP/force.txt"
 
       # Full gates: the data were just built, so the styles are checked
       # against the new rows and the documented queries run before anything

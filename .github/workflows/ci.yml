@@ -44,7 +44,15 @@ jobs:
       - name: Build the STAC from the recorded state
         run: |
           python3 tools/build.py --no-data
-          git diff --exit-code -- catalog state
+          # Tracked files that differ, and generated files git would track
+          # (a deleted tracked output reappears as untracked).
+          changes=$(git status --porcelain --untracked-files=all -- catalog state)
+          if [ -n "$changes" ]; then
+            echo "tools/build.py --no-data changed these files; edit the generator, not its output:"
+            echo "$changes"
+            git diff -- catalog state | head -200
+            exit 1
+          fi
 
       # CI_LIGHT exempts asset hrefs with a data suffix from the link check.
       # The checkout holds the metadata and not the bytes. Structural links

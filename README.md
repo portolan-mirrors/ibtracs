@@ -36,24 +36,37 @@ season and grouped into decade subcatalogs:
 
 ## Rebuild
 
-Use a Python 3.12+ environment with `duckdb==1.5.6`, `pyarrow`, `shapely`,
-`stac-geoparquet==0.9.1` and `pyyaml`, with `gpio` (geoparquet-io 1.8.0) and
-`tippecanoe` on `PATH`:
+Use a Python 3.12+ environment with the pinned build packages, `tippecanoe`
+on `PATH`, and Node for the STAC validator:
 
 ```bash
-uv venv .venv && uv pip install --python .venv duckdb==1.5.6 pyarrow shapely \
-  stac-geoparquet==0.9.1 geoparquet-io==1.8.0 pyyaml boto3 rashid pyflakes
-.venv/bin/python tools/build.py              # downloads the CSV to .cache/, about 3 minutes
-.venv/bin/python tools/build.py --no-data    # STAC only, from state/partitions.json
-PATH=$PWD/.venv/bin:$PATH .venv/bin/python tests/run_all.py
+uv venv .venv
+uv pip install --python .venv 'duckdb==1.5.6' 'pyarrow==27.0.0' 'shapely==2.2.0' \
+  'stac-geoparquet==0.9.1' 'geoparquet-io==1.8.0' 'rashid>=0.5.2,<0.6.0' pyyaml boto3 pyflakes
+npm install --global stac-node-validator@2.0.0
+export PATH="$PWD/.venv/bin:$PATH"   # build.py runs gpio by name
+python tools/build.py --no-data      # STAC only, from state/partitions.json
+python tests/run_all.py
 ```
 
-`--csv PATH` builds from a local copy. The DuckDB and gpio versions are
-pinned because the same versions write the same bytes from the same CSV, so
-an unchanged season is never uploaded again. CI runs `tools/build.py
---no-data` and fails if the committed JSON or README tables differ from it.
+`tools/build.py --no-data` is all a metadata or documentation change needs;
+CI runs it and fails if the committed JSON or README schema tables differ
+from what it writes.
 
-Thumbnails change only when a style does:
+To work on the data locally, build into a side state file so the recorded
+state keeps describing what is published:
+
+```bash
+python tools/sync.py --force --state-out /tmp/state.json   # downloads the CSV, about 4 minutes
+```
+
+The DuckDB and gpio versions are pinned because the same versions write the
+same bytes from the same CSV, so an unchanged season is never uploaded again.
+`tools/build.py --csv PATH` builds from a local copy; unless it is the copy
+the last sync read, it records no upstream headers, so the next sync rebuilds
+from a verified download.
+
+Thumbnails change only when a default style does:
 
 ```bash
 CHIITILER=/path/to/chiitiler SKILL=/path/to/portolan-thumbnails bash tools/thumbnail.sh
@@ -61,25 +74,30 @@ CHIITILER=/path/to/chiitiler SKILL=/path/to/portolan-thumbnails bash tools/thumb
 
 ## Publishing
 
-The scheduled sync publishes from CI. From CI, `tools/publish.py --confirm`
-writes the real bucket (`write_prefix` in `catalog.publish.yaml`) with the
-org-wide OIDC role `arn:aws:iam::939788573396:role/source-coop-portolan-mirrors`.
-No repository secret is involved.
+Data reaches the bucket only through the sync workflow: dispatch
+[`sync.yml`](.github/workflows/sync.yml) with `force` to rebuild and publish
+now. It archives superseded final seasons before replacing them, which a
+plain local build does not. From CI, `tools/publish.py --confirm` writes the
+real bucket (`write_prefix` in `catalog.publish.yaml`) with the org-wide OIDC
+role `arn:aws:iam::939788573396:role/source-coop-portolan-mirrors`. No
+repository secret is involved.
 
-From a maintainer's machine, after a full build, use source-coop CLI
-credentials through the gateway:
+A metadata or documentation change merged to `main` can be published from a
+maintainer's machine with source-coop CLI credentials. Publish only the
+tracked files; the data in the bucket stays as it is, and the preflight
+refuses if a referenced file is not already there at its recorded size:
 
 ```bash
 eval "$(source-coop creds --format env)"
 env -u AWS_PROFILE \
   PUBLISH_WRITE_PREFIX=s3://portolan-mirrors/ibtracs \
   PUBLISH_ENDPOINT_URL=https://data.source.coop \
-  .venv/bin/python tools/publish.py --confirm
+  python tools/publish.py --confirm --include '*.json' --include '*.md' --include '*/styles/*' --include '*/items.parquet'
 ```
 
 `tools/publish.py` uploads only files whose bytes changed and never deletes.
-Above 64 MiB it compares by size, so pass `--force --include <path>` for a
-rebuilt PMTiles file; the sync does this from `--force-list`.
+Above 64 MiB it compares by size, so the sync re-uploads a rebuilt PMTiles
+file with `--force --include <path>` from `tools/sync.py --force-list`.
 
 ## How this mirror stays current
 
@@ -90,8 +108,8 @@ runs daily at 09:37 UTC:
 
 1. **probe**: one HEAD request; if `ETag`, `Last-Modified` and
    `Content-Length` equal `state/partitions.json`, the run ends.
-2. **sync**: `tools/sync.py` downloads the CSV and runs `tools/build.py
-   --archive`. Each season's rows are hashed; unchanged seasons rebuild
+2. **sync**: `tools/sync.py --rebuild` downloads the CSV (no second HEAD
+   request) and runs `tools/build.py --archive`. Each season's rows are hashed; unchanged seasons rebuild
    byte-identical. A changed season that held no provisional rows is first
    downloaded from the bucket, checked against its recorded sha256 and kept as
    `versions/<date>.parquet`, an `archive` asset on its item. Provisional
