@@ -19,7 +19,7 @@
     "climate",
     "hazard"
   ],
-  "updated": "2026-12-24T22:30:16Z",
+  "updated": "2026-12-24T22:41:28Z",
   "links": [
     {
       "rel": "self",
@@ -106,8 +106,8 @@
     },
     {
       "rel": "icon",
-      "href": "./_assets/icon.svg",
-      "type": "image/svg+xml",
+      "href": "./_assets/icon.png",
+      "type": "image/png",
       "title": "Tropical cyclone symbol (catalog icon)"
     }
   ]

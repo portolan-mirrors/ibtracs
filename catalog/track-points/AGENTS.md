@@ -14,14 +14,14 @@ Quoted text comes from NCEI's [column documentation](https://www.ncei.noaa.gov/d
 - `SID` to [storm-tracks](../storm-tracks/AGENTS.md) `SID`: many points to one line. Storms with a single distinct position have no line.
 - `USA_ATCF_ID` to NHC HURDAT2 and ATCF records. The column documentation gives the format as `B<bb><nn><yyyy>`, but the values in the file are 8 characters, `<bb><nn><yyyy>`, such as `AL041992` (Andrew). "If two (or more) ATCF tracks make up one storm, then the IDs are separated by a colon" (coldoc), but a storm can also carry different IDs on different points (SID 1870242N13338 has AL031870 and AL041870), so collect the distinct values over the storm's points.
 
-  <!-- claim: SELECT USA_ATCF_ID FROM read_parquet('https://data.source.coop/portolan-mirrors/ibtracs/track-points/1990s/1992/track-points-1992.parquet') WHERE USA_ATCF_ID IS NOT NULL AND NOT regexp_full_match(USA_ATCF_ID, '[A-Z]{2}[0-9]{6}(:[A-Z]{2}[0-9]{6})*') -->
+  <!-- claim: SELECT USA_ATCF_ID FROM read_parquet('s3://us-west-2.opendata.source.coop/portolan-mirrors/ibtracs/track-points/*/*/track-points-*.parquet') WHERE USA_ATCF_ID IS NOT NULL AND NOT regexp_full_match(USA_ATCF_ID, '[A-Z]{2}[0-9]{6}(:[A-Z]{2}[0-9]{6})*') -->
 - `(SID, ISO_TIME)` is unique: the build fails if NCEI ever publishes a duplicate.
 
 ## CRS
 
-`geometry` is a WKB point in OGC:CRS84 (longitude, latitude), wrapped to -180..180. `LON` is NCEI's longitude, kept continuous along a track, so it exceeds 180 for tracks east of the antimeridian. Degrees are not metres: project, or use `ST_Distance_Sphere`, which in DuckDB spatial expects latitude, longitude axis order, so wrap the geometry in `ST_FlipCoordinates` and build points as `ST_Point(lat, lon)`. The agency columns (`USA_LAT`, `TOKYO_LON`, ...) are each agency's own position, which can differ from `LAT`/`LON` by tens of kilometres.
+`geometry` is a WKB point in OGC:CRS84 (longitude, latitude), wrapped to -180..180. `LON` is NCEI's longitude, kept continuous along a track, so it exceeds 180 for tracks east of the antimeridian. Degrees are not metres: project, or use `ST_Distance_Sphere`. DuckDB spatial's spherical functions assume latitude, longitude axis order unless you run `SET geometry_always_xy = true;` (required from DuckDB 2.0), after which they read this file's longitude, latitude order. The agency columns (`USA_LAT`, `TOKYO_LON`, ...) are each agency's own position, which can differ from `LAT`/`LON` by tens of kilometres.
 
-<!-- claim: SELECT 1 FROM read_parquet('https://data.source.coop/portolan-mirrors/ibtracs/track-points/2020s/2025/track-points-2025.parquet') WHERE ST_X(geometry) < -180 OR ST_X(geometry) > 180 -->
+<!-- claim: SELECT 1 FROM read_parquet('s3://us-west-2.opendata.source.coop/portolan-mirrors/ibtracs/track-points/*/*/track-points-*.parquet') WHERE bbox.xmin < -180 OR bbox.xmax > 180 -->
 
 ## Quirks
 
@@ -60,7 +60,8 @@ Quoted text comes from NCEI's [column documentation](https://www.ncei.noaa.gov/d
    ```sql
    INSTALL httpfs; LOAD httpfs;
    SET s3_region = 'us-west-2'; SET s3_url_style = 'path';
-   SELECT count(REUNION_R64_NE) AS reunion_r64, count(TD9636_PRES) AS td9636_pres
+   SELECT count(REUNION_R64_NE) + count(REUNION_R64_SE) + count(REUNION_R64_SW) + count(REUNION_R64_NW) AS reunion_r64,
+          count(TD9636_PRES) AS td9636_pres
    FROM read_parquet('s3://us-west-2.opendata.source.coop/portolan-mirrors/ibtracs/track-points/*/*/track-points-*.parquet');
    ```
 
@@ -92,10 +93,11 @@ Storm points within 200 km of a place (Miami), with the storm's line from storm-
 
 ```sql
 INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
+SET geometry_always_xy = true;
 SELECT p.SID, p.NAME, max(p.USA_WIND) AS max_wind_near_kt, any_value(t.USA_SSHS_MAX) AS lifetime_peak_sshs
 FROM read_parquet('https://data.source.coop/portolan-mirrors/ibtracs/track-points/1990s/1992/track-points-1992.parquet') p
 JOIN read_parquet('https://data.source.coop/portolan-mirrors/ibtracs/storm-tracks/1990s/1992/storm-tracks-1992.parquet') t USING (SID)
-WHERE ST_Distance_Sphere(ST_FlipCoordinates(p.geometry), ST_Point(25.76, -80.19)) < 200000
+WHERE ST_Distance_Sphere(p.geometry, ST_Point(-80.19, 25.76)) < 200000
 GROUP BY p.SID, p.NAME;
 ```
 

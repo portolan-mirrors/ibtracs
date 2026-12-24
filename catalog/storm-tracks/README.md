@@ -39,6 +39,10 @@ WHERE USA_SSHS_MAX >= 4 AND TRACK_TYPE IN ('main', 'PROVISIONAL', 'US-PROVISIONA
 GROUP BY ALL ORDER BY decade DESC, cat45_storms DESC LIMIT 10;
 ```
 
+## Uses and limits
+
+The lines inherit every limit of the points; read [Uses and limits](../track-points/README.md#uses-and-limits) there. In particular, a peak category or landfall flag for a storm the US agencies did not monitor is missing, not zero, and lifetime peaks are not comparable across agencies or decades without the corrections NCEI describes. Use the lines to find and map storms; compute statistics from the points.
+
 ## Known limitations
 
 - Storms with only one distinct position have no line; they are in track-points only. The collection field `ibtracs:skipped_single_position_storms` gives the current count.
@@ -61,7 +65,7 @@ Every column is derived from track-points by `tools/ibtracs.py`; the description
 | `BASIN` | string | Basin of the first point of the track (genesis basin). Codes as in the track points. |
 | `SUBBASIN` | string | Sub-basin of the first point of the track. Codes as in the track points. |
 | `BASINS` | string | Every basin the track entered, comma-separated in order of first entry. |
-| `TRACK_TYPE` | string | TRACK_TYPE of the storm's points (one value per storm in this release; the build fails if a storm mixes types). Spur tracks should usually be left out of ... |
+| `TRACK_TYPE` | string | TRACK_TYPE of the storm's points (one value per storm in this release; the build fails if a storm mixes types). Spur tracks should usually be left out of storm counts. |
 | `PROVISIONAL` | boolean | True when TRACK_TYPE is PROVISIONAL, PROVISIONAL_spur, US-PROVISIONAL or US-PROVISIONAL_spur: real-time data that NCEI replaces after reanalysis. |
 | `USA_ATCF_ID` | string | First non-null USA_ATCF_ID of the storm's points. |
 | `START_TIME` | timestamp | Earliest ISO_TIME of the storm's points, UTC. |

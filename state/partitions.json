@@ -1,5 +1,5 @@
 {
- "changed": "2026-12-24T22:30:16Z",
+ "changed": "2026-12-24T22:41:28Z",
  "collections": {
   "storm-tracks": {
    "partitions": {
@@ -2620,13 +2620,13 @@
       180.0,
       61.5
      ],
-     "checksum": "1220d34c6d2f7582b9e8c59883cb7818448d1fa4cd9f0a2e39c7451844dcbb386749",
-     "content_updated": "2026-12-24T22:30:16Z",
+     "checksum": "12206688a30ea136f83d5746a448f385c6c07b00b6f5a238c306123fcef500351def",
+     "content_updated": "2026-12-24T22:41:28Z",
      "end": "1994-01-01T06:00:00Z",
-     "hash": "890836930299389045999:101",
+     "hash": "893848756764879756678:101",
      "provisional_rows": 0,
      "rows": 101,
-     "size": 40162,
+     "size": 40148,
      "start": "1992-09-25T00:00:00Z",
      "storms": 101,
      "versions": []
@@ -6505,11 +6505,11 @@
    "size": 675292
   }
  },
- "synced": "2026-12-24T22:30:16Z",
+ "synced": "2026-12-24T22:41:28Z",
  "tiles": {
   "storm-tracks": {
-   "checksum": "1220f06949d2e5cf70bf03b5f64737f2c73bb3b48b9ddb84c7f296f4f445fdbd9e19",
-   "size": 47607171
+   "checksum": "12208a5b128835d3e72ce67b71231d462d704fc6476b098549905f82a1f0987cdfaf",
+   "size": 47607026
   },
   "track-points": {
    "checksum": "12209591de811eb216addd427d66b8e2c21b205f07f54b18752fba7502eabf1ea1b4",
@@ -6517,7 +6517,7 @@
   }
  },
  "upstream": {
-  "checked": "2026-12-24T22:30:16Z",
+  "checked": "2026-12-24T22:41:28Z",
   "content_length": 333395586,
   "etag": "\"13df3682-66335e569fcc5\"",
   "last_modified": "Tue, 22 Dec 2026 09:49:53 GMT",

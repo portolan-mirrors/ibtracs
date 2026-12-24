@@ -17,7 +17,7 @@ Each row summarises one `SID` of [track-points](../track-points/AGENTS.md); read
 
 ## CRS
 
-`geometry` is a LineString, or a MultiLineString when the track crosses the antimeridian, in OGC:CRS84. The line is cut at ±180 with the crossing latitude interpolated linearly. `ST_Length` gives degrees, which mean nothing; use `ST_Length_Spheroid` (DuckDB spatial expects latitude, longitude axis order for it, so flip the coordinates first) or project.
+`geometry` is a LineString, or a MultiLineString when the track crosses the antimeridian, in OGC:CRS84. The line is cut at ±180 with the crossing latitude interpolated linearly. `ST_Length` gives degrees, which mean nothing; use `ST_Length_Spheroid` after `SET geometry_always_xy = true;` (DuckDB spatial otherwise assumes latitude, longitude order), or project.
 
 ## How each summary is computed
 
@@ -42,7 +42,15 @@ From the storm's rows in track-points:
 2. **Provisional storms** (`PROVISIONAL = true`) are real-time tracks. Their peak wind, category and even existence can change after reanalysis.
 3. **`USA_SSHS_MAX` codes below 1 are not hurricane categories:** -1 tropical depression, 0 tropical storm, -2 subtropical, -3 disturbance, -4 post-tropical, -5 unknown. A storm the US agencies never reported has -5.
 4. **`LANDFALL = true` is a 3-hour look-ahead from any point**, based on the storm centre and a land mask that leaves out islands under 1400 km² (column documentation). It is not an official landfall record; for the US, HURDAT2's `L` records (`USA_RECORD` in track-points) are.
-5. **`BASIN` is the genesis basin.** A storm that formed in the eastern Pacific and crossed into the western Pacific has `BASIN = 'EP'` and `BASINS = 'EP,WP'`; filter on `BASINS LIKE '%WP%'` for "entered the western Pacific". The central Pacific is not a basin but the `CP` sub-basin of `EP`, so a storm that crossed into it keeps `BASINS = 'EP'`; find those in track-points with `SUBBASIN = 'CP'` and join on `SID`.
+5. **`BASIN` is the genesis basin.** A storm that formed in the eastern Pacific and crossed into the western Pacific has `BASIN = 'EP'` and `BASINS = 'EP,WP'`; filter on `BASINS LIKE '%WP%'` for "entered the western Pacific". The central Pacific is not a basin but the `CP` sub-basin of `EP`, so `BASINS` does not show a passage through it. Storms with any position there (formed there, or crossed into it, and possibly on into the western Pacific) are the distinct `SID`s of track-points with `SUBBASIN = 'CP'`; take the distinct set before joining, or each storm repeats once per position:
+
+   ```sql
+   INSTALL httpfs; LOAD httpfs;
+   SELECT t.NAME, t.BASIN, t.BASINS, t.USA_SSHS_MAX
+   FROM read_parquet('https://data.source.coop/portolan-mirrors/ibtracs/storm-tracks/2010s/2015/storm-tracks-2015.parquet') t
+   SEMI JOIN (SELECT SID FROM read_parquet('https://data.source.coop/portolan-mirrors/ibtracs/track-points/2010s/2015/track-points-2015.parquet') WHERE SUBBASIN = 'CP') USING (SID)
+   ORDER BY t.START_TIME;
+   ```
 
 ## Recipes
 

@@ -64,7 +64,7 @@
       ]
     }
   },
-  "updated": "2026-12-24T22:30:16Z",
+  "updated": "2026-12-24T22:41:28Z",
   "ibtracs:source_updated": "2026-12-22T09:49:53Z",
   "ibtracs:provisional_seasons": [
     2026,
@@ -207,8 +207,8 @@
       ],
       "title": "Every season item as stac-geoparquet",
       "description": "One row per season item, with its properties and the href, size and checksum of its GeoParquet file. Rebuilt by tools/build.py from the item JSON, which stays normative.",
-      "file:size": 39930,
-      "file:checksum": "12201db3cba3655515197a4996f2433408f700bf6584c2819d3103402abac12985ea"
+      "file:size": 39946,
+      "file:checksum": "12209060755f3e5e0f3d3be4df3dd7770cdda09b4987051a231f4d081f59624b9cae"
     },
     "source": {
       "href": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv",
