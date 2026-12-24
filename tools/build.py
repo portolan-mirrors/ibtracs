@@ -415,8 +415,9 @@ def decade_docs(coll: str, dec: str, seasons: list[int], parts: dict) -> tuple[s
         f"# {coll} {dec}: agent notes\n\n"
         f"Subcatalog of [{coll}](../AGENTS.md); the collection AGENTS.md holds the schema, quirks and "
         "recipes. One item per season, id = the season year. To read only these seasons, list their files: "
-        f"`{cd.S3_BASE}/{coll}/{dec}/*/*.parquet` (DuckDB with the data.source.coop S3 endpoint), or read "
-        f"the per-season HTTPS URLs under `{cd.PUBLIC_BASE}/{coll}/{dec}/`.\n"
+        f"`{cd.S3_BASE}/{coll}/{dec}/*/{coll}-*.parquet` (in DuckDB, `SET s3_region = 'us-west-2'; "
+        "SET s3_url_style = 'path';`), or read the per-season HTTPS URLs that the [README](./README.md) "
+        "table links; HTTPS does not list directories.\n"
     )
     return readme, agents
 
