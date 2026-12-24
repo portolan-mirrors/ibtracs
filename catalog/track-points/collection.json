@@ -1031,8 +1031,8 @@
       ],
       "title": "IBTrACS track points in the default style",
       "description": "Every season over a basemap in the default style, rendered by tools/thumbnail.sh.",
-      "file:size": 860078,
-      "file:checksum": "1220e6758ebf049164b2e6f0cfb9acb5ae438607d0a482d6b67f75641bf7b076c0ef"
+      "file:size": 848198,
+      "file:checksum": "1220c81b15957e5b7e8b733ddc71624690763279937214a0711c06d3c9dfb465173f"
     },
     "style-saffir-simpson": {
       "href": "./styles/saffir-simpson.json",

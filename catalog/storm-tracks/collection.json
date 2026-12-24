@@ -262,8 +262,8 @@
       ],
       "title": "IBTrACS storm tracks in the default style",
       "description": "Every season over a basemap in the default style, rendered by tools/thumbnail.sh.",
-      "file:size": 944885,
-      "file:checksum": "1220a12e1b4cecbb733297fedc5fd0a0d3d78698f619ab483701d2ee0e9e668eaa2c"
+      "file:size": 913124,
+      "file:checksum": "12207f32340270eab72d4dae896d93b629143e088b7b3aad000cca80c1313b676e17"
     },
     "style-peak-category": {
       "href": "./styles/peak-category.json",
