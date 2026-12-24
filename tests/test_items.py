@@ -13,10 +13,13 @@ from __future__ import annotations
 
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "catalog"
+sys.path.insert(0, str(ROOT / "tools"))
+import catalog_def as cd  # noqa: E402
 REQUIRED = {"id", "stac_version", "assets", "bbox", "geometry"}
 
 try:
@@ -46,12 +49,27 @@ for coll_path in sorted(CATALOG.glob("*/collection.json")):
     if missing:
         errors.append(f"{name}: items.parquet lacks {sorted(missing)}")
         continue
-    items = {json.loads(p.read_text())["id"] for p in coll_dir.glob("*/*/*.json")
-             if json.loads(p.read_text()).get("type") == "Feature"}
+    docs = [json.loads(p.read_text()) for p in sorted(coll_dir.glob("*/*/*.json"))]
+    ids = [d["id"] for d in docs if d.get("type") == "Feature"]
+    if len(ids) != len(set(ids)):
+        errors.append(f"{name}: item JSON ids repeat")
+    items = set(ids)
     rows = table.column("id").to_pylist()
-    if len(rows) != len(set(rows)) or set(rows) != items:
+    if len(rows) != len(set(rows)) or set(rows) != items or len(rows) != len(ids):
         errors.append(f"{name}: items.parquet ids differ from the item JSON "
                       f"({len(rows)} rows, {len(items)} items)")
+    footer = pq.read_metadata(mirror).metadata or {}
+    for key in (b"geo", b"stac-geoparquet"):
+        if key not in footer:
+            errors.append(f"{name}: items.parquet footer lacks {key.decode()} metadata")
+    public = cd.PUBLIC_BASE
+    for row in table.select(["id", "assets"]).to_pylist():
+        season = int(row["id"])
+        href = row["assets"]["data"]["href"]
+        want = f"{public}/{name}/{season // 10 * 10}s/{season}/{name}-{season}.parquet"
+        if href != want:
+            errors.append(f"{name}: items.parquet data href for {season} is {href}, expected {want}")
+            break
     if set(table.column("collection").to_pylist()) != {name}:
         errors.append(f"{name}: items.parquet rows name another collection")
     checked += 1

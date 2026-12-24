@@ -24,20 +24,37 @@ errors: list[str] = []
 
 
 def match_values(expr) -> tuple[str, list] | None:
-    """(column, branch labels) of a ["match", ["get", col], v1, c1, ..., fallback]."""
-    if not (isinstance(expr, list) and expr and expr[0] == "match"):
+    """(column, labels) of a ["match", ["get", col], v1, c1, ..., fallback], or of
+    a ["case", ["==", ["get", col], v1], c1, ..., fallback] on one column."""
+    if not (isinstance(expr, list) and expr):
         return None
-    column = expr[1][1]
-    labels = expr[2:-1:2]
-    return column, labels
+    if expr[0] == "match":
+        labels = expr[2:-1:2]
+        bad = [v for v in labels if isinstance(v, bool) or not isinstance(v, (str, int, float, list))]
+        if bad:
+            errors.append(f"match labels must be strings or numbers, not {bad}")
+        return expr[1][1], labels
+    if expr[0] == "case":
+        tests = expr[1:-1:2]
+        if all(isinstance(t, list) and t[0] == "==" and t[1][0] == "get" for t in tests):
+            columns = {t[1][1] for t in tests}
+            if len(columns) == 1:
+                return columns.pop(), [t[2] for t in tests]
+    return None
 
 
 for coll, defs in styles.STYLES.items():
     collection = json.loads((CATALOG / coll / "collection.json").read_text())
     registered = {a["href"] for a in collection["assets"].values() if "style" in a.get("roles", [])}
-    defaults = [a for a in collection["assets"].values() if "default" in a.get("roles", [])]
-    if len(defaults) != 1:
-        errors.append(f"{coll}: {len(defaults)} default styles, expected 1")
+    defaults = sorted(a["href"] for a in collection["assets"].values()
+                      if {"style", "default"} <= set(a.get("roles", [])))
+    wanted = [f"./styles/{d['name']}.json" for d in defs if d.get("default")]
+    if defaults != wanted or len(wanted) != 1:
+        errors.append(f"{coll}: default style assets {defaults}, expected {wanted} from tools/styles.py")
+    others = [k for k, a in collection["assets"].items()
+              if "default" in a.get("roles", []) and "style" not in a.get("roles", [])]
+    if others:
+        errors.append(f"{coll}: non-style assets carry the default role: {others}")
     for style in defs:
         href = f"./styles/{style['name']}.json"
         if href not in registered:

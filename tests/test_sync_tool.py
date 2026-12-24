@@ -11,7 +11,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
+import build  # noqa: E402
 import ibtracs  # noqa: E402
+import schema  # noqa: E402
 import sync  # noqa: E402
 
 errors: list[str] = []
@@ -65,6 +67,97 @@ check(ibtracs._wrap_line([100.0, 100.0], [10.0, 10.0]) is None, "one distinct po
 east = ibtracs._wrap_line([200.0, 210.0], [15.0, 16.0])
 check(east is not None and list(east.coords) == [(-160.0, 15.0), (-150.0, 16.0)],
       f"a track wholly east of 180 is shifted by 360: {east}")
+
+# Positions exactly on the antimeridian (storm 1942361S12172 has 179.8, 180.0,
+# 180.3): split there, keep every position modulo 360.
+on = ibtracs._wrap_line([179.8, 180.0, 180.3], [1.0, 2.0, 3.0])
+check(on is not None and on.geom_type == "MultiLineString", f"a track through 180.0 is split: {on}")
+if on is not None and on.geom_type == "MultiLineString":
+    check(on.geoms[0].coords[-1] == (180.0, 2.0) and on.geoms[1].coords[0] == (-180.0, 2.0),
+          f"the split is at the observed meridian position: {on}")
+    check(abs(on.geoms[1].coords[-1][0] - (180.3 - 360)) < 1e-9, f"180.3 maps to -179.7: {on}")
+touch = ibtracs._wrap_line([179.8, 180.0, 179.9], [1.0, 2.0, 3.0])
+check(touch is not None and touch.geom_type == "LineString", f"touching 180 and turning back stays whole: {touch}")
+west = ibtracs._wrap_line([-170.0, -180.0, -185.0], [1.0, 2.0, 3.0])
+check(west is not None and west.geom_type == "MultiLineString"
+      and west.geoms[1].coords[-1] == (175.0, 3.0), f"a westward crossing through -180: {west}")
+
+
+# --- archiving superseded seasons ------------------------------------------
+calls: list[str] = []
+
+
+def fake_archive(label: str) -> dict:
+    calls.append(label)
+    return {"label": label}
+
+
+final = {"hash": "h1", "provisional_rows": 0, "versions": [{"label": "2026-12-01"}]}
+prov = {"hash": "h1", "provisional_rows": 5, "versions": []}
+versions, changed = build.revise(final, "h1", True, "2026-12-24", fake_archive)
+check(not changed and calls == [] and versions == final["versions"], "an unchanged season is left alone")
+versions, changed = build.revise(final, "h2", True, "2026-12-24", fake_archive)
+check(changed and calls == ["2026-12-24"] and [v["label"] for v in versions] == ["2026-12-01", "2026-12-24"],
+      f"a changed final season is archived and keeps its earlier versions: {versions}")
+again = {**final, "versions": versions}
+versions, _ = build.revise(again, "h3", True, "2026-12-24", fake_archive)
+check(versions[-1]["label"] == "2026-12-24-2", f"a second revision on one day gets its own label: {versions}")
+calls.clear()
+versions, changed = build.revise(prov, "h2", True, "2026-12-24", fake_archive)
+check(changed and calls == [] and versions == [], "a provisional season is replaced in place")
+versions, changed = build.revise(final, "h2", False, "2026-12-24", fake_archive)
+check(changed and calls == [], "without --archive nothing is fetched")
+versions, changed = build.revise(None, "h1", True, "2026-12-24", fake_archive)
+check(changed and calls == [] and versions == [], "a new season has no versions")
+
+
+def failing_archive(label: str) -> dict:
+    raise RuntimeError("checksum mismatch")
+
+
+try:
+    build.revise(final, "h2", True, "2026-12-24", failing_archive)
+    errors.append("a failed archive must stop the build")
+except RuntimeError:
+    pass
+
+
+# --- the CSV's units row -----------------------------------------------------
+def fixture(rows: list[list[str]]) -> Path:
+    import csv
+    import tempfile
+
+    handle = tempfile.NamedTemporaryFile("w", suffix="it's.csv", delete=False, newline="")
+    writer = csv.writer(handle)
+    for row in rows:
+        writer.writerow(row)
+    handle.close()
+    return Path(handle.name)
+
+
+def observation(sid: str, time: str) -> list[str]:
+    values = {"SID": sid, "SEASON": "2000", "NUMBER": "1", "BASIN": "NA", "ISO_TIME": time,
+              "LAT": "10.0", "LON": "-50.0", "TRACK_TYPE": "main"}
+    return [values.get(c, " ") for c in schema.COLUMNS]
+
+
+units = [{"SEASON": "Year", "LAT": "degrees_north", "LON": "degrees_east"}.get(c, " ") for c in schema.COLUMNS]
+good = fixture([schema.COLUMNS, units, observation("2000001N10310", "2000-01-01 00:00:00"),
+                observation("2000001N10310", "2000-01-01 03:00:00")])
+bad = fixture([schema.COLUMNS, observation("2000001N10310", "2000-01-01 00:00:00"),
+               observation("2000001N10310", "2000-01-01 03:00:00")])
+con = ibtracs.connect()
+try:
+    check(ibtracs.load_points(con, good) == 2, "both observations load, from a path with an apostrophe")
+except Exception as exc:  # noqa: BLE001
+    errors.append(f"the fixture CSV failed to load: {exc}")
+try:
+    ibtracs.load_points(con, bad)
+    errors.append("a CSV without the units row must be refused, not lose its first observation")
+except RuntimeError:
+    pass
+good.unlink()
+bad.unlink()
 
 if errors:
     print("\n".join(f"error  {e}" for e in errors))

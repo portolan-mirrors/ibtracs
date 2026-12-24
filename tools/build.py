@@ -110,6 +110,27 @@ def archive_previous(coll: str, season: int, old: dict, label: str) -> dict:
             "hash": old["hash"], "rows": old["rows"], "start": old["start"], "end": old["end"]}
 
 
+def revise(old: dict | None, new_hash: str, archive: bool, today: str,
+           archive_fn) -> tuple[list[dict], bool]:
+    """The versions list of a rebuilt season, and whether its rows changed.
+
+    A changed season that held no provisional rows was final: with archive
+    on, archive_fn(label) copies the published file to versions/<label> and
+    returns its entry. A provisional season is replaced in place. Labels are
+    the date, with -2, -3 ... for further revisions on the same day.
+    """
+    versions = list(old.get("versions", [])) if old else []
+    if old is not None and old["hash"] == new_hash:
+        return versions, False
+    if old is not None and archive and old["provisional_rows"] == 0:
+        labels = {v["label"] for v in versions}
+        label, n = today, 2
+        while label in labels:
+            label, n = f"{today}-{n}", n + 1
+        versions.append(archive_fn(label))
+    return versions, True
+
+
 def build_data(csv_path: Path, upstream: dict, state: dict, archive: bool) -> dict:
     import ibtracs
 
@@ -119,11 +140,13 @@ def build_data(csv_path: Path, upstream: dict, state: dict, archive: bool) -> di
     rows = ibtracs.load_points(con, csv_path)
     written, skipped = ibtracs.build_lines(con)
     print(f"track points: {rows} rows; storm tracks: {written} lines, {skipped} single-position storms skipped")
-    seasons = ibtracs.seasons(con)
     new: dict = {"upstream": upstream, "synced": stamp, "collections": {}}
     changed_any = False
     for coll, spec in cd.COLLECTIONS.items():
         old_parts = state.get("collections", {}).get(coll, {}).get("partitions", {})
+        # Per table: a season whose storms all have one position has points
+        # but no lines, and gets no storm-tracks item until a line exists.
+        seasons = ibtracs.seasons(con, spec["table"])
         gone = sorted(set(old_parts) - {str(s) for s in seasons})
         if gone:
             raise RuntimeError(f"{coll}: seasons {gone} vanished upstream; review before publishing")
@@ -135,17 +158,13 @@ def build_data(csv_path: Path, upstream: dict, state: dict, archive: bool) -> di
             facts = ibtracs.season_facts(con, spec["table"], season)
             facts["hash"] = ibtracs.row_hash(con, spec["table"], season)
             facts.update(size=dest.stat().st_size, checksum=sha256_file(dest))
-            versions = list(old.get("versions", [])) if old else []
-            if old is None or old["hash"] != facts["hash"]:
+            versions, changed = revise(old, facts["hash"], archive, today,
+                                       lambda label: archive_previous(coll, season, old, label))
+            if changed:
                 changed_any = True
                 facts["content_updated"] = stamp
-                if old is not None and archive and old["provisional_rows"] == 0:
-                    labels = {v["label"] for v in versions}
-                    label, n = today, 2
-                    while label in labels:
-                        label, n = f"{today}-{n}", n + 1
-                    versions.append(archive_previous(coll, season, old, label))
-                    print(f"  archived {coll} {season} as {label}")
+                if len(versions) > len(old.get("versions", []) if old else []):
+                    print(f"  archived {coll} {season} as {versions[-1]['label']}")
             else:
                 facts["content_updated"] = old["content_updated"]
             facts["versions"] = versions
@@ -168,6 +187,8 @@ def build_data(csv_path: Path, upstream: dict, state: dict, archive: bool) -> di
 
 def build_tiles(con, state: dict) -> None:
     """One PMTiles file per collection from all seasons."""
+    import ibtracs
+
     CACHE.mkdir(exist_ok=True)
     tiles = {}
     queries = {
@@ -187,7 +208,7 @@ def build_tiles(con, state: dict) -> None:
     for coll, (sql, flags) in queries.items():
         spec = cd.COLLECTIONS[coll]
         seq = CACHE / f"{coll}.geojsonl"
-        con.execute(f"COPY ({sql}) TO '{seq}' WITH (FORMAT gdal, DRIVER 'GeoJSONSeq')")
+        con.execute(f"COPY ({sql}) TO {ibtracs.sql_literal(seq)} WITH (FORMAT gdal, DRIVER 'GeoJSONSeq')")
         out = CATALOG / coll / f"{spec['file']}.pmtiles"
         subprocess.run(
             ["tippecanoe", "-q", "-f", "-o", str(out), "-l", spec["layer"], "-n", spec["title"], *flags, str(seq)],
@@ -321,7 +342,7 @@ def write_stac(state: dict) -> None:
         for season in seasons:
             item = make_item(coll, season, parts[str(season)])
             write_json(season_dir(coll, season) / f"{season}.json", item)
-            items.append(item)
+            items.append(absolute_hrefs(item, f"{coll}/{decade(season)}/{season}/{season}.json"))
             decades.setdefault(decade(season), []).append(season)
         sub_links = []
         for dec, decade_seasons in decades.items():
@@ -363,12 +384,11 @@ def write_stac(state: dict) -> None:
 def write_column_table(coll: str) -> None:
     """Fill the schema table between the column markers of the collection README."""
     path = CATALOG / coll / "README.md"
-    if not path.exists():
-        return
-    text = path.read_text()
     begin, end = "<!-- columns:begin -->", "<!-- columns:end -->"
-    if begin not in text or end not in text:
-        return
+    text = path.read_text() if path.exists() else ""
+    if text.count(begin) != 1 or text.count(end) != 1 or text.index(begin) > text.index(end):
+        raise SystemExit(f"{path.relative_to(ROOT)}: needs exactly one {begin} ... {end} pair "
+                         "for the generated schema table")
     rows = ["| Column | Type | Meaning |", "|---|---|---|"]
     for col in cd.table_columns(cd.COLLECTIONS[coll]["table"]):
         meaning = col["description"].replace("|", "/")
@@ -382,12 +402,31 @@ def write_column_table(coll: str) -> None:
         path.write_text(new)
 
 
+def absolute_hrefs(item: dict, json_rel: str) -> dict:
+    """A copy of item whose relative asset and link hrefs are absolute URLs.
+
+    items.parquet sits at the collection root, not beside each item, so a
+    relative href copied into it would resolve to the wrong place.
+    """
+    import copy
+    import posixpath
+
+    base = f"{cd.PUBLIC_BASE}/{posixpath.dirname(json_rel)}/"
+    out = copy.deepcopy(item)
+    for entry in [*out.get("links", []), *out.get("assets", {}).values()]:
+        href = entry.get("href", "")
+        if href and "://" not in href and not href.startswith(("#", "mailto:")):
+            entry["href"] = cd.PUBLIC_BASE + "/" + posixpath.normpath(
+                posixpath.join(base[len(cd.PUBLIC_BASE) + 1:], href))
+    return out
+
+
 def write_items_parquet(items: list[dict], path: Path) -> None:
-    import pyarrow.parquet as pq
+    """The stac-geoparquet mirror of the items, with its geo and stac metadata."""
     import stac_geoparquet.arrow as sga
 
     table = sga.parse_stac_items_to_arrow(items).read_all()
-    pq.write_table(table, path, compression="zstd")
+    sga.to_parquet(table, path, compression="zstd")
 
 
 def make_collection(coll: str, state: dict, parts: dict, sub_links: list[dict], mirror: Path) -> dict:
@@ -535,11 +574,21 @@ def main() -> int:
             CACHE.mkdir(exist_ok=True)
             csv_path = CACHE / "ibtracs.ALL.list.v04r01.csv"
             upstream = ibtracs.download(csv_path)
+            upstream["sha256"] = sha256_file(csv_path)
         else:
-            upstream = ibtracs.head()
-            if upstream["content_length"] != csv_path.stat().st_size:
-                raise SystemExit(f"{csv_path} is not the CSV NCEI serves now (size differs); download it again")
-        upstream["sha256"] = sha256_file(csv_path)
+            # A local copy carries no upstream identity. If it is the file the
+            # last sync read (same sha256), keep that sync's headers. Any other
+            # copy is recorded with none, so the next probe is due and the
+            # sync replaces the build with a verified download.
+            digest = sha256_file(csv_path)
+            recorded = state.get("upstream", {})
+            if recorded.get("sha256") == digest:
+                upstream = dict(recorded)
+            else:
+                print(f"note: {csv_path} is not the CSV the last sync read; "
+                      "recording no upstream headers, so the next sync rebuilds")
+                upstream = {"url": ibtracs.CSV_URL, "etag": None, "last_modified": None,
+                            "content_length": csv_path.stat().st_size, "sha256": digest}
         upstream["checked"] = now()
         state = build_data(csv_path, upstream, state, args.archive)
         args.state_out.parent.mkdir(parents=True, exist_ok=True)

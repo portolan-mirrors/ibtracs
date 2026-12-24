@@ -86,7 +86,11 @@ LINE_STYLES = [
         "name": "provisional", "title": "Storm tracks: provisional or best track",
         "description": "PROVISIONAL true (real-time track NCEI will replace after reanalysis) in red; reanalysed "
                        "best tracks and spurs in blue.",
-        "color": ["match", ["get", "PROVISIONAL"], True, "#de2d26", False, "#3182bd", FALLBACK],
+        # match labels must be strings or numbers, so a boolean uses case.
+        "color": ["case",
+                  ["==", ["get", "PROVISIONAL"], True], "#de2d26",
+                  ["==", ["get", "PROVISIONAL"], False], "#3182bd",
+                  FALLBACK],
     },
     {
         "name": "season", "title": "Storm tracks by season",

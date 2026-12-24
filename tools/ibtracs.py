@@ -81,12 +81,23 @@ def connect(memory: str = "8GB") -> duckdb.DuckDBPyConnection:
     return con
 
 
+def sql_literal(path: Path) -> str:
+    """A path as a quoted SQL string literal."""
+    return "'" + str(path).replace("'", "''") + "'"
+
+
 def load_points(con: duckdb.DuckDBPyConnection, src: Path) -> int:
     """Create table `points` from the CSV. Fails on any schema or type surprise."""
     with open(src, newline="") as handle:
         reader = csv.reader(handle)
         header = [h.strip() for h in next(reader)]
-        next(reader)  # NCEI's units row
+        units = [u.strip() for u in next(reader)]
+    # NCEI's second row gives units, not an observation. read_csv skips it,
+    # so make sure it is there: SID and ISO_TIME carry no unit and LAT is in
+    # degrees north. An observation in its place would be dropped silently.
+    unit = dict(zip(header, units))
+    if len(units) != len(header) or unit.get("SID") != "" or unit.get("LAT") != "degrees_north":
+        raise RuntimeError(f"the second CSV row is not NCEI's units row: {units[:8]}")
     if header != schema.COLUMNS:
         added = [c for c in header if c not in schema.COLUMNS]
         removed = [c for c in schema.COLUMNS if c not in header]
@@ -94,7 +105,7 @@ def load_points(con: duckdb.DuckDBPyConnection, src: Path) -> int:
 
     columns = ", ".join(f"'{name}': 'VARCHAR'" for name in header)
     con.execute(
-        f"""CREATE OR REPLACE TABLE raw AS SELECT * FROM read_csv('{src}', skip=2, header=false,
+        f"""CREATE OR REPLACE TABLE raw AS SELECT * FROM read_csv({sql_literal(src)}, skip=2, header=false,
             columns={{{columns}}}, nullstr=[' ', ''], quote='"', auto_detect=false)"""
     )
     raw_rows = con.execute("SELECT count(*) FROM raw").fetchone()[0]
@@ -145,40 +156,53 @@ def load_points(con: duckdb.DuckDBPyConnection, src: Path) -> int:
     return rows
 
 
+def _band(x0: float, x1: float) -> int:
+    """The 360-degree band, centred on 0 + 360k, that holds a segment's middle."""
+    return math.floor(((x0 + x1) / 2 + 180) / 360)
+
+
 def _wrap_line(lons: list[float], lats: list[float]):
     """A track in NCEI's continuous longitudes, cut where it crosses the
     antimeridian and shifted into -180..180. Returns a LineString or a
     MultiLineString, or None when the storm has fewer than two distinct
     positions.
 
-    The cut is done segment by segment rather than with a polygon overlay,
-    which would also split the line wherever a looping track crosses itself.
+    Each segment is first split at every antimeridian (180 + 360k) strictly
+    inside it, so every piece lies in one band. A new part starts wherever
+    consecutive pieces lie in different bands, which also handles a track
+    with a position exactly on the antimeridian; a track that touches it and
+    turns back stays one part. Each part is shifted by its band's multiple of
+    360, so every position is kept modulo 360. The cut is done this way
+    rather than with a polygon overlay, which would also split the line
+    wherever a looping track crosses itself.
     """
     coords = [(float(x), float(y)) for x, y in zip(lons, lats)]
     coords = [c for i, c in enumerate(coords) if i == 0 or c != coords[i - 1]]
     if len(set(coords)) < 2:
         return None
-    parts, current = [], [coords[0]]
+    pieces = []
     for (x0, y0), (x1, y1) in zip(coords, coords[1:]):
-        # Every antimeridian (180 + 360k) strictly between the two longitudes.
         lo, hi = sorted((x0, x1))
-        k0 = math.floor((lo - 180) / 360) + 1
+        k0 = math.floor((lo - 180) / 360)
         crossings = [180 + 360 * k for k in range(k0, k0 + 4) if lo < 180 + 360 * k < hi]
         if x1 < x0:
             crossings.reverse()
+        start = (x0, y0)
         for xc in crossings:
-            y = y0 + (y1 - y0) * (xc - x0) / (x1 - x0)
-            current.append((xc, y))
-            parts.append(current)
-            current = [(xc, y)]
-        current.append((x1, y1))
-    parts.append(current)
+            point = (xc, y0 + (y1 - y0) * (xc - x0) / (x1 - x0))
+            pieces.append((start, point))
+            start = point
+        pieces.append((start, (x1, y1)))
+    parts: list[tuple[int, list]] = []
+    for start, end in pieces:
+        band = _band(start[0], end[0])
+        if parts and parts[-1][0] == band:
+            parts[-1][1].append(end)
+        else:
+            parts.append((band, [start, end]))
     lines = []
-    for part in parts:
-        # Shift each piece by the multiple of 360 that puts its middle in range.
-        mid = sum(x for x, _ in part) / len(part)
-        shift = 360 * math.floor((mid + 180) / 360)
-        shifted = [(min(max(x - shift, -180.0), 180.0), y) for x, y in part]
+    for band, part in parts:
+        shifted = [(x - 360 * band, y) for x, y in part]
         if len(set(shifted)) >= 2:
             lines.append(LineString(shifted))
     if not lines:
@@ -234,8 +258,9 @@ def build_lines(con: duckdb.DuckDBPyConnection) -> tuple[int, int]:
     return len(keep), len(data["SID"]) - len(keep)
 
 
-def seasons(con: duckdb.DuckDBPyConnection) -> list[int]:
-    return [row[0] for row in con.execute("SELECT DISTINCT SEASON FROM points ORDER BY 1").fetchall()]
+def seasons(con: duckdb.DuckDBPyConnection, table: str = "points") -> list[int]:
+    """The seasons that hold at least one row of table."""
+    return [row[0] for row in con.execute(f"SELECT DISTINCT SEASON FROM {table} ORDER BY 1").fetchall()]
 
 
 def row_hash(con: duckdb.DuckDBPyConnection, table: str, season: int) -> str:
@@ -272,7 +297,7 @@ def write_season(con: duckdb.DuckDBPyConnection, table: str, season: int, dest: 
     # GeoParquet 2.0: the native Parquet GEOMETRY type, whose row-group
     # statistics let a reader skip row groups by bounding box.
     con.execute(
-        f"""COPY ({sql}) TO '{tmp}'
+        f"""COPY ({sql}) TO {sql_literal(tmp)}
             (FORMAT parquet, COMPRESSION zstd, ROW_GROUP_SIZE 4096, GEOPARQUET_VERSION 'V2')"""
     )
     # The bbox struct is the GeoParquet covering column; gpio writes the
@@ -295,7 +320,9 @@ def season_facts(con: duckdb.DuckDBPyConnection, table: str, season: int) -> dic
     return {
         "rows": row[0],
         "storms": row[1],
-        "bbox": [round(v, 4) for v in row[2:6]],
+        # Rounded outward, so the STAC bbox always encloses the geometry.
+        "bbox": [math.floor(row[2] * 1e4) / 1e4, math.floor(row[3] * 1e4) / 1e4,
+                 math.ceil(row[4] * 1e4) / 1e4, math.ceil(row[5] * 1e4) / 1e4],
         "start": row[6],
         "end": row[7],
         "provisional_rows": row[8],
