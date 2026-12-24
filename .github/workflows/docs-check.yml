@@ -42,9 +42,12 @@ jobs:
         continue-on-error: true
         env:
           QUERY_REMOTE: "1"
+        # Both checks run even when the first fails, so one issue reports both.
         run: |
-          python3 tests/test_queries.py
-          python3 tests/test_sync.py
+          rc=0
+          python3 tests/test_queries.py || rc=1
+          python3 tests/test_sync.py || rc=1
+          exit $rc
 
   # Runs even when the check job failed before its checks (checkout, setup,
   # install), so a broken check still reaches the tracking issue.
@@ -59,7 +62,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-          RESULT: ${{ needs.check.result == 'success' && needs.check.outputs.result || 'failure' }}
+          # success, failure (a check failed) or setup (the job failed before
+          # the checks ran).
+          RESULT: ${{ needs.check.result == 'success' && needs.check.outputs.result || 'setup' }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           title="Scheduled docs check failed"
@@ -71,7 +76,11 @@ jobs:
           elif [ -n "$number" ]; then
             gh issue comment "$number" -R "$REPO" --body "Still failing: $RUN_URL"
           else
-            gh issue create -R "$REPO" --title "$title" \
-              --body "A documented query or the published-copy comparison failed: $RUN_URL. Fix the docs or republish the default branch with tools/publish.py --confirm."
+            if [ "$RESULT" = "setup" ]; then
+              body="The docs check could not run (checkout, Python setup or the DuckDB install failed): $RUN_URL. Fix the workflow; nothing was compared."
+            else
+              body="A documented query, a claim check or the published-copy comparison failed: $RUN_URL. Fix the docs, or for a published-copy difference republish the tracked files of the default branch with tools/publish.py --confirm --tracked (README, Publishing)."
+            fi
+            gh issue create -R "$REPO" --title "$title" --body "$body"
           fi
           if [ "$RESULT" != "success" ]; then exit 1; fi

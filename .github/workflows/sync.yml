@@ -224,7 +224,7 @@ jobs:
 
           Find the first failed step in the run:
           - Before \"Publish the archived versions\": nothing reached the bucket. The next run retries. A failure in \"Rebuild from the CSV\" that names a changed header, an unparseable value or a vanished season means NCEI changed the file in a way the build refuses to guess about: update tools/schema.py or the build, then dispatch the workflow.
-          - A publish step: the bucket may be partly updated. Uploads are idempotent, so dispatch the workflow again with force. Do not publish from a local checkout meanwhile.
+          - A publish step: the bucket may be partly updated. git still records the previous state, so dispatch the workflow again with force: archives are labelled by the time the superseded version became current, so the retry finds the archive it already uploaded even where the current file was replaced. Do not publish from a local checkout meanwhile.
           - \"commit\" (push rejected because main moved): download the sync-changes artifact, extract it onto main, review, commit and push.
           - After \"Publish\": the bucket and git are in step; fix the failing query or the docs."
           fi

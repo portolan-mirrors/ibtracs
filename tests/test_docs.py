@@ -28,7 +28,8 @@ import catalog_def as cd  # noqa: E402
 # Large measured counts are flagged anywhere. Small ones (such as the number
 # of single-position storms) are flagged only next to a word that counts
 # data, so a distance like "100 km" or "17 U.S.C. 105" is not mistaken for one.
-COUNT_NOUN = r"\s+(?:[a-z]+(?:-[a-z]+)+\s+|(?:distinct|published|single|more)\s+)?(?:storms?|seasons?|rows?|lines?|positions?|points?|files?|tracks?|items?)\b"
+COUNT_NOUN = (r"(?:\s+(?!(?:for|to|of|in|on|at|by|from|with|past|than|and|or|km|kt|nmile|degrees?)\b)"
+              r"[A-Za-z][A-Za-z-]*){0,2}\s+(?:storms?|seasons?|rows?|lines?|positions?|points?|files?|tracks?|items?)\b")
 counts: dict[str, bool] = {}
 for path in CATALOG.glob("*/collection.json"):
     doc = json.loads(path.read_text())
@@ -65,12 +66,15 @@ for path, text in texts:
     for match in SEPARATED.finditer(prose):
         errors.append(f"{rel}: hand-written count {match.group(0)!r}; point at the metadata or a query")
     for number, anywhere in counts.items():
-        pattern = rf"(?<![\d.]){number}(?![\d.])" + ("" if anywhere else COUNT_NOUN)
+        # A count may end a sentence ("... is 730868."), but is not part of a
+        # longer number or a decimal.
+        pattern = rf"(?<!\d)(?<!\d\.){number}(?!\d|\.\d)" + ("" if anywhere else COUNT_NOUN)
         if re.search(pattern, prose, flags=re.I):
             errors.append(f"{rel}: states the current count {number}; it drifts on the next update")
     if path.name == "README.md":
+        # In the rendered text: not in a code block or an HTML comment.
         for label, href in nav_targets(path).items():
-            if f"[{label}]({href})" not in text:
+            if f"[{label}]({href})" not in prose:
                 errors.append(f"{rel}: no navigation link [{label}]({href})")
 
 if errors:

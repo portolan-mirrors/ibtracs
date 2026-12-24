@@ -15,8 +15,8 @@ Two collections, both partitioned by `SEASON` into one GeoParquet 2.0 file per
 season and grouped into decade subcatalogs:
 
 - `track-points`: one row per storm position, all 174 NCEI columns.
-- `storm-tracks`: one line per storm with a lifetime summary, derived from
-  the points by this repository.
+- `storm-tracks`: one line per storm with at least two distinct positions,
+  with a lifetime summary, derived from the points by this repository.
 
 ## Layout
 
@@ -46,19 +46,24 @@ uv pip install --python .venv 'duckdb==1.5.6' 'pyarrow==27.0.0' 'shapely==2.2.0'
 npm install --global stac-node-validator@2.0.0
 export PATH="$PWD/.venv/bin:$PATH"   # build.py runs gpio by name
 python tools/build.py --no-data      # STAC only, from state/partitions.json
-python tests/run_all.py
+CI_LIGHT=1 python tests/run_all.py  # the gates as CI runs them, without the data
 ```
 
 `tools/build.py --no-data` is all a metadata or documentation change needs;
 CI runs it and fails if the committed JSON or README schema tables differ
-from what it writes.
+from what it writes. Without `CI_LIGHT=1` the gates also check the season
+files, styles and documented queries against local data, which a fresh
+checkout does not have; build it first (below).
 
 To work on the data locally, build into a side state file so the recorded
 state keeps describing what is published:
 
 ```bash
 python tools/sync.py --force --state-out /tmp/state.json   # downloads the CSV, about 4 minutes
+python tests/run_all.py
 ```
+
+`tools/build.py` refuses a data build into `state/partitions.json`.
 
 The DuckDB and gpio versions are pinned because the same versions write the
 same bytes from the same CSV, so an unchanged season is never uploaded again.
@@ -83,16 +88,19 @@ role `arn:aws:iam::939788573396:role/source-coop-portolan-mirrors`. No
 repository secret is involved.
 
 A metadata or documentation change merged to `main` can be published from a
-maintainer's machine with source-coop CLI credentials. Publish only the
-tracked files; the data in the bucket stays as it is, and the preflight
-refuses if a referenced file is not already there at its recorded size:
+maintainer's machine with source-coop CLI credentials. `--tracked` publishes
+only the files git tracks, never anything a local build generated; the
+preflight refuses if a file they reference is not already in the bucket at
+its recorded size (and, where a local copy exists, with the same bytes).
+A change that touches item JSON or `items.parquet` goes through the sync
+workflow instead:
 
 ```bash
 eval "$(source-coop creds --format env)"
 env -u AWS_PROFILE \
   PUBLISH_WRITE_PREFIX=s3://portolan-mirrors/ibtracs \
   PUBLISH_ENDPOINT_URL=https://data.source.coop \
-  python tools/publish.py --confirm --include '*.json' --include '*.md' --include '*/styles/*' --include '*/items.parquet'
+  python tools/publish.py --confirm --tracked
 ```
 
 `tools/publish.py` uploads only files whose bytes changed and never deletes.
