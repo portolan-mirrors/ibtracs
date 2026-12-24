@@ -207,6 +207,11 @@ with tempfile.TemporaryDirectory() as tmp:
             check(guarded() == "ok", "a multipart object of the recorded size passes")
             heads_by_rel = {current: ("b" * 32, 11)}
             check(guarded({"size": 10}) == "stopped", "a state without md5 still compares sizes")
+            heads_by_rel = {current: ("b" * 32, 12)}
+            check(guarded({"size": 10}) == "stopped",
+                  "a pre-MD5 state: the new file is still compared by its MD5, not only its size")
+            heads_by_rel = {current: ("b" * 32, 10)}
+            check(guarded({"size": 10}) == "ok", "a pre-MD5 state: the recorded size passes")
         finally:
             build.published_head = real_head
     finally:

@@ -128,10 +128,15 @@ def check_published(coll: str, season: int, old: dict, new: dict) -> None:
     if head is None:
         raise RuntimeError(f"{rel} is recorded but not in the bucket. Stop and find it.")
     etag, size = head
-    if "-" not in etag and "md5" in old:
-        known = etag in (old["md5"], new["md5"])
-    else:
-        known = size in (old["size"], new["size"])
+
+    def matches(version: dict) -> bool:
+        # MD5 where both sides have one (single-part object, recorded MD5),
+        # size otherwise.
+        if "-" not in etag and "md5" in version:
+            return etag == version["md5"]
+        return size == version["size"]
+
+    known = matches(old) or matches(new)
     if not known:
         raise RuntimeError(
             f"{rel}: the bucket holds a version that state/partitions.json does not record "
