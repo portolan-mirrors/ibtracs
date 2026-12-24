@@ -47,7 +47,9 @@ The lines inherit every limit of the points; read [Uses and limits](../track-poi
 
 - Storms with only one distinct position have no line; they are in track-points only. The collection field `ibtracs:skipped_single_position_storms` gives the current count.
 - `PROVISIONAL` storms change when NCEI replaces real-time tracks with reanalysed ones; their summaries change with them.
-- `USA_WIND_MAX` and `USA_SSHS_MAX` exist only where a US agency reported the storm; early and non-US-monitored storms have `USA_SSHS_MAX = -5` (unknown, not weak) and NULL winds. Use `WMO_WIND_MAX` with care: it mixes 1-, 3- and 10-minute winds.
+- A storm no US agency reported (many early and non-US-monitored storms) has `USA_WIND_MAX` NULL and `USA_SSHS_MAX = -5` (unknown, not weak), so select reported categories with `USA_SSHS_MAX > -5`, not `IS NOT NULL`. `WMO_WIND_MAX` may still be present for it; use it with care, as it mixes 1-, 3- and 10-minute winds.
+
+  <!-- claim: SELECT SID FROM read_parquet('s3://us-west-2.opendata.source.coop/portolan-mirrors/ibtracs/storm-tracks/*/*/storm-tracks-*.parquet') WHERE USA_WIND_MAX IS NULL AND USA_SSHS_MAX IS DISTINCT FROM -5 -->
 - A storm's category varies along its track; this line carries only its lifetime peak. For category by position, use track-points.
 - Duplicated early storms and spurs carry over from the points; see [Uses and limits](../track-points/README.md#uses-and-limits) and the [track-points limitations](../track-points/README.md#known-limitations).
 
