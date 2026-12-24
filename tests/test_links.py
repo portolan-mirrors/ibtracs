@@ -7,7 +7,8 @@ milliseconds on a clean checkout.
 
 CI clones the metadata and not the bytes, because .gitignore keeps data out of
 git. Set CI_LIGHT=1 there. It exempts asset hrefs with a data suffix, and
-nothing else. Every structural link still resolves. Leave CI_LIGHT unset
+nothing else, and rel:pmtiles links to a .pmtiles file. Every other
+link still resolves. Leave CI_LIGHT unset
 locally, where the bytes are on disk, and the gate checks every href.
 
 Run: python3 tests/test_links.py
@@ -18,6 +19,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+CATALOG = ROOT / "catalog"
 sys.path.insert(0, str(ROOT / "tools"))
 
 from publish import load_config  # noqa: E402
@@ -39,6 +41,25 @@ DATA_SUFFIXES = (
 
 def is_remote(href: str) -> bool:
     return "://" in href or href.startswith(("#", "mailto:"))
+
+
+def archive_problem(rel: str, asset: dict) -> str:
+    """'' if the archived object answers at public_base with its recorded size."""
+    import urllib.request
+
+    import yaml
+
+    config = yaml.safe_load((ROOT / "catalog.publish.yaml").read_text())
+    url = f"{config['public_base'].rstrip('/')}/{rel}"
+    try:
+        request = urllib.request.Request(url, method="HEAD")
+        with urllib.request.urlopen(request, timeout=60) as response:
+            size = int(response.headers.get("Content-Length") or -1)
+    except Exception as exc:  # noqa: BLE001 - any failure is a broken archive
+        return f"not in the bucket ({exc})"
+    if asset.get("file:size") not in (None, size):
+        return f"the bucket holds {size} bytes, not {asset['file:size']}"
+    return ""
 
 
 def is_unpublished_data(href: str) -> bool:
@@ -77,6 +98,10 @@ for path in documents:
         href = link.get("href", "")
         if not href or is_remote(href):
             continue
+        # A rel:pmtiles link names a generated data file, like a data asset.
+        if link.get("rel") == "pmtiles" and CI_LIGHT and href.lower().endswith(".pmtiles"):
+            skipped += 1
+            continue
         checked += 1
         if not (path.parent / href).resolve().exists():
             errors.append(
@@ -91,8 +116,17 @@ for path in documents:
             skipped += 1
             continue
         checked += 1
-        if not (path.parent / href).resolve().exists():
-            errors.append(f"{rel_path}: asset {key} -> {href} does not exist")
+        if (path.parent / href).resolve().exists():
+            continue
+        if "archive" in asset.get("roles", []):
+            # An archived version is immutable and lives only in the bucket;
+            # a fresh checkout does not hold it. It must answer there.
+            target = (path.parent / href).resolve().relative_to(CATALOG.resolve())
+            problem = archive_problem(target.as_posix(), asset)
+            if problem:
+                errors.append(f"{rel_path}: asset {key} -> {href}: {problem}")
+            continue
+        errors.append(f"{rel_path}: asset {key} -> {href} does not exist")
 
 if skipped:
     print(
