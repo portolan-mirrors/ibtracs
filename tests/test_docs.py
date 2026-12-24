@@ -19,14 +19,40 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "catalog"
 SEPARATED = re.compile(r"(?<![\w.])\d{1,3}(?:,\d{3})+(?![\w])")
-NAV = ("Open in data browser", "Source repository", "Report a problem", "Hosting repository")
 
-counts: set[str] = set()
+import sys  # noqa: E402
+
+sys.path.insert(0, str(ROOT / "tools"))
+import catalog_def as cd  # noqa: E402
+
+# Large measured counts are flagged anywhere. Small ones (such as the number
+# of single-position storms) are flagged only next to a word that counts
+# data, so a distance like "100 km" or "17 U.S.C. 105" is not mistaken for one.
+COUNT_NOUN = r"\s+(?:[a-z]+(?:-[a-z]+)+\s+|(?:distinct|published|single|more)\s+)?(?:storms?|seasons?|rows?|lines?|positions?|points?|files?|tracks?|items?)\b"
+counts: dict[str, bool] = {}
 for path in CATALOG.glob("*/collection.json"):
     doc = json.loads(path.read_text())
-    for key in ("table:row_count", "ibtracs:skipped_single_position_storms"):
-        if isinstance(doc.get(key), int) and doc[key] >= 100:
-            counts.add(str(doc[key]))
+    for key in ("table:row_count", "partition:file_count", "ibtracs:skipped_single_position_storms"):
+        if isinstance(doc.get(key), int):
+            counts[str(doc[key])] = doc[key] >= 1000
+
+
+def nav_targets(readme: Path) -> dict[str, str]:
+    """The four navigation links a README must carry, by label."""
+    rel = readme.parent.relative_to(CATALOG).as_posix()
+    if rel == ".":
+        json_path = "catalog.json"
+    elif (readme.parent / "collection.json").exists():
+        json_path = f"{rel}/collection.json"
+    else:
+        json_path = f"{rel}/catalog.json"
+    return {
+        "Open in data browser": f"{cd.BROWSER}/{json_path}",
+        "Source repository": cd.REPO,
+        "Report a problem": f"{cd.REPO}/issues",
+        "Hosting repository": cd.HOSTING,
+    }
+
 
 errors: list[str] = []
 texts = [(p, p.read_text()) for p in sorted(CATALOG.rglob("*.md"))]
@@ -35,15 +61,17 @@ for path in [CATALOG / "catalog.json", *sorted(CATALOG.glob("*/collection.json")
 for path, text in texts:
     rel = path.relative_to(ROOT)
     prose = re.sub(r"```.*?```", "", text, flags=re.S)
+    prose = re.sub(r"<!--.*?-->", "", prose, flags=re.S)
     for match in SEPARATED.finditer(prose):
         errors.append(f"{rel}: hand-written count {match.group(0)!r}; point at the metadata or a query")
-    for number in counts:
-        if re.search(rf"(?<!\d){number}(?!\d)", prose):
+    for number, anywhere in counts.items():
+        pattern = rf"(?<![\d.]){number}(?![\d.])" + ("" if anywhere else COUNT_NOUN)
+        if re.search(pattern, prose, flags=re.I):
             errors.append(f"{rel}: states the current count {number}; it drifts on the next update")
     if path.name == "README.md":
-        missing = [n for n in NAV if n not in text]
-        if missing:
-            errors.append(f"{rel}: navigation links missing: {missing}")
+        for label, href in nav_targets(path).items():
+            if f"[{label}]({href})" not in text:
+                errors.append(f"{rel}: no navigation link [{label}]({href})")
 
 if errors:
     print("\n".join(f"error  {e}" for e in errors))

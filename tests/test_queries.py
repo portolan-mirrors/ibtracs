@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Every ```sql block in a published README.md or AGENTS.md runs and returns
-rows, and every claim check returns none.
+rows on a fresh connection with only its own setup statements, and every
+claim check returns none.
 
 The blocks read the public URLs: the HTTPS base and the S3 glob base. By
 default both are rewritten to the local catalog/ tree, where tools/build.py
@@ -28,7 +29,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import catalog_def as cd  # noqa: E402
 
 BASE = ROOT / "catalog"
-FENCE = re.compile(r"(<!--\s*(no-test|empty-ok)\s*-->\s*\n)?```sql\n(.*?)```", re.S)
+FENCE = re.compile(r"(<!--\s*(no-test|empty-ok)\s*-->[ \t]*\n[ \t]*)?```sql\n(.*?)```", re.S)
 CLAIM = re.compile(r"<!--\s*claim:\s*(.*?)-->", re.S)
 PRELUDE = ["INSTALL spatial", "LOAD spatial", "INSTALL httpfs", "LOAD httpfs",
            "SET s3_region = 'us-west-2'", "SET s3_url_style = 'path'"]
@@ -51,10 +52,12 @@ def localise(sql: str) -> str:
     return sql.replace(cd.PUBLIC_BASE, BASE.as_posix()).replace(cd.S3_BASE, BASE.as_posix())
 
 
-def run(sql: str):
+def run(sql: str, prelude: bool):
+    """Run sql on a fresh connection. A documented block brings its own
+    setup, as a reader's session would; a claim check gets the prelude."""
     con = duckdb.connect()
     try:
-        for statement in PRELUDE:
+        for statement in PRELUDE if prelude else []:
             con.execute(statement)
         rows = None
         for statement in duckdb.extract_statements(localise(sql)):
@@ -74,7 +77,7 @@ for doc in sorted(BASE.rglob("*.md")):
         if marker == "no-test":
             continue
         try:
-            rows = run(sql)
+            rows = run(sql, prelude=False)
             ran += 1
             if not rows and marker != "empty-ok":
                 errors.append(f"{where}: no rows:\n{sql.strip()[:300]}")
@@ -83,7 +86,7 @@ for doc in sorted(BASE.rglob("*.md")):
     for match in CLAIM.finditer(text):
         sql = match.group(1).strip()
         try:
-            rows = run(sql)
+            rows = run(sql, prelude=True)
             claims += 1
             if rows:
                 errors.append(f"{where}: claim contradicted by {len(rows)} row(s):\n{sql[:300]}")
