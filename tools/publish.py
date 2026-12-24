@@ -208,7 +208,8 @@ def missing_targets(base: Path, public_base: str = "", strict: bool = True,
     also on disk but not uploaded, the local copy must match the asset's
     file:checksum and, for a single-part object, the remote ETag (its MD5),
     so a same-size revision cannot pass on size alone. A rel:pmtiles link has no
-    recorded size, so the remote tileset must merely be non-empty. An asset
+    recorded size, so the remote tileset must be non-empty, and match a local
+    copy if there is one. An asset
     with the archive role is an immutable earlier version that lives only in
     the bucket; it must answer at public_base. When strict is false (a dry
     run), an archive that cannot be checked is reported as a note, not a

@@ -420,6 +420,17 @@ with tempfile.TemporaryDirectory() as tmp:
           "a same-size remote file with other bytes is refused when the local copy exists")
     check(any("empty" in p for p in run(meta, empty)), "an empty remote tileset is refused")
 
+    # A local tileset that is not uploaded must match the bucket's copy.
+    tiles_md5 = hashlib.md5(b"tiles").hexdigest()  # noqa: S324 - an S3 ETag
+    same = {**published, "c/c.pmtiles": (5, f'"{tiles_md5}"')}
+    check(run(meta, same) == [], f"a matching single-part tileset passes: {run(meta, same)}")
+    stale_tiles = {**published, "c/c.pmtiles": (5, '"0123456789abcdef0123456789abcdef"')}
+    check(any("different bytes" in p for p in run(meta, stale_tiles)),
+          "a single-part tileset with other bytes is refused")
+    resized = {**published, "c/c.pmtiles": (9, '"x-2"')}
+    check(any("9 bytes" in p for p in run(meta, resized)),
+          "a multipart tileset of another size than the local copy is refused")
+
     # A fresh clone: the data file is absent locally and present remotely.
     data.unlink()
     check(run(None, published) == [], "a fresh clone resolves against the bucket")
@@ -446,7 +457,15 @@ def fake_index(bucket, prefix, config):  # noqa: ARG001
     return {}
 
 
+def no_network(*args, **kwargs):  # noqa: ARG001
+    raise OSError("this test is offline")
+
+
 _publish.remote_index = fake_index
+import urllib.request as _urlreq  # noqa: E402
+
+real_urlopen = _urlreq.urlopen
+_urlreq.urlopen = no_network  # archive HEAD checks in the preflight stay offline
 try:
     for argv in (["publish.py", "--force"], ["publish.py", "--force", "--include", "*.json"]):
         listed.clear()
@@ -457,6 +476,7 @@ try:
         check(listed != [], f"{' '.join(argv[1:])} still lists the bucket for the preflight")
 finally:
     _publish.remote_index, sys.argv = real_index, real_argv
+    _urlreq.urlopen = real_urlopen
 
 if errors:
     print("\n".join(f"error  {e}" for e in errors))
