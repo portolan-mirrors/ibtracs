@@ -4,7 +4,7 @@
 
 One row per storm in [IBTrACS v04r01](https://www.ncei.noaa.gov/products/international-best-track-archive), NOAA NCEI's global best track archive. Each row is the path a tropical cyclone took, drawn through its positions in [track-points](../track-points/README.md) in time order, with what a reader usually wants first about a storm: its name and season, the basin where it formed, when it started and ended, its peak wind and lowest pressure, the highest Saffir-Simpson category it reached, whether its centre came within 3 hours of landfall, and whether its track is still provisional.
 
-This collection is derived by this mirror from the same CSV as track-points, not copied from NCEI's line shapefiles, so the two collections always agree: every summary column is a `max`, `min` or `bool_or` over the storm's points, defined in `table:columns`. Read `table:row_count` for the number of storms and the collection `extent` for the span; both change with every NCEI update.
+This collection is derived by this mirror from the same CSV as track-points, not copied from NCEI's line shapefiles, so the two collections always agree: every summary column is a `max`, `min` or `bool_or` over the storm's points, defined in `table:columns`. `table:row_count` is the number of lines published, which includes spur tracks and leaves out storms with a single position, so it is not a storm count; see [AGENTS.md](./AGENTS.md) for counting storms. The collection `extent` gives the span; both change with every NCEI update.
 
 Use it to map where storms went, pick out the storms that matter for a place or a season, or join back to the points for the detail. Read [AGENTS.md](./AGENTS.md) before you count storms.
 

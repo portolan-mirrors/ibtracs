@@ -64,7 +64,7 @@
       ]
     }
   },
-  "updated": "2026-12-24T21:51:27Z",
+  "updated": "2026-12-24T22:30:16Z",
   "ibtracs:source_updated": "2026-12-22T09:49:53Z",
   "ibtracs:provisional_seasons": [
     2026,
@@ -207,8 +207,8 @@
       ],
       "title": "Every season item as stac-geoparquet",
       "description": "One row per season item, with its properties and the href, size and checksum of its GeoParquet file. Rebuilt by tools/build.py from the item JSON, which stays normative.",
-      "file:size": 34270,
-      "file:checksum": "1220e6d2ac571e198ec9f4fb1192390934cb871f7a9e6459f5f7905c95170d557c05"
+      "file:size": 39930,
+      "file:checksum": "12201db3cba3655515197a4996f2433408f700bf6584c2819d3103402abac12985ea"
     },
     "source": {
       "href": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv",
@@ -296,8 +296,8 @@
       ],
       "title": "Storm tracks: provisional or best track",
       "description": "PROVISIONAL true (real-time track NCEI will replace after reanalysis) in red; reanalysed best tracks and spurs in blue.",
-      "file:size": 1189,
-      "file:checksum": "122010a82f212b535a704725b77e3231931482250f41575fce4259e2a5c477e20ae2"
+      "file:size": 1362,
+      "file:checksum": "1220be0fc99d04b2ee89f599a9445c8e05fe6d376b2fcfb3ad2b3f45e022d592a123"
     },
     "style-season": {
       "href": "./styles/season.json",

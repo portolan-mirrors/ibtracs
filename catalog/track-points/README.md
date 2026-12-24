@@ -28,7 +28,7 @@ WHERE NAME = 'KATRINA' AND BASIN = 'NA'
 ORDER BY USA_WIND DESC NULLS LAST LIMIT 5;
 ```
 
-Landfalls at category 3 or above in every season since 1980, through the bucket listing:
+Storms with a position at category 3 or above within 3 hours of land (by IBTrACS's land mask, not an official landfall record), per season and basin since 1980, the 10 most recent groups, through the bucket listing:
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
@@ -67,12 +67,12 @@ Descriptions condense NCEI's [column documentation](https://www.ncei.noaa.gov/da
 | Column | Type | Meaning |
 |---|---|---|
 | `SID` | string | Storm identifier, assigned by the IBTrACS algorithm. Unique per storm track; the join key between track points and storm tracks. |
-| `SEASON` | int32 | Season (year) the storm began. Southern Hemisphere storms that begin after 1 July are classified with the following year, so a season can hold storms from ... |
+| `SEASON` | int32 | Season (year) NCEI assigns the storm, usually the year it began. Southern Hemisphere storms that begin after 1 July are classified with the following year, ... |
 | `NUMBER` | int32 | The cardinal number of the system for that season. The count includes all basins, so it is not continuous within one basin. |
 | `BASIN` | string | Basin of the current position: NA North Atlantic, EP Eastern North Pacific, WP Western North Pacific, NI North Indian, SI South Indian, SP Southern Pacific, ... |
-| `SUBBASIN` | string | Sub-basin of the current position: MM missing or no sub-basin for this basin (none are provided for WP and SI), CS Caribbean Sea, GM Gulf of America (also ... |
+| `SUBBASIN` | string | Sub-basin of the current position: MM missing or no sub-basin for this basin (the documentation says none are provided for WP and SI), CS Caribbean Sea, GM ... |
 | `NAME` | string | Name provided by the agency. IBTrACS ignores most names that include digits or abbreviations. UNNAMED when no agency gave a name, so a name alone is not a ... |
-| `ISO_TIME` | timestamp | Time of the position, UTC. Stored here as a timestamp parsed from NCEI's YYYY-MM-DD HH:mm:ss text. Most points are at 6-hour intervals; IBTrACS interpolates ... |
+| `ISO_TIME` | timestamp | Time of the position, UTC. Stored here as a timestamp parsed from NCEI's YYYY-MM-DD HH:mm:ss text. The documentation says most points are provided at 6-hour ... |
 | `NATURE` | string | Combined storm type, assigned from all available storm types: DS disturbance, TS tropical, ET extratropical, SS subtropical, NR not reported, MX mixture ... |
 | `LAT` | double | Mean position latitude, degrees north (a combination of the available agency positions). |
 | `LON` | double | Mean position longitude, degrees east, exactly as NCEI publishes it. NCEI keeps a track continuous across the antimeridian, so values run past 180 (up to ... |
@@ -84,7 +84,7 @@ Descriptions condense NCEI's [column documentation](https://www.ncei.noaa.gov/da
 | `LANDFALL` | double | Nearest distance to land within the next timestep (usually 3 hours), km. 0 means landfall within 3 hours; above 0 means no landfall within the next 3 hours. ... |
 | `IFLAG` | string | Interpolation flag, 15 characters, one per source in this order: 1 USA agency, 2 Tokyo, 3 CMA, 4 HKO, 5 KMA, 6 NewDelhi, 7 Reunion, 8 BoM, 9 Nadi, 10 ... |
 | `USA_AGENCY` | string | The US agency file providing the USA_* values, chosen by priority: HURDAT_ATL, HURDAT_EPA, ATCF (NA and EP only), JTWC_WP, JTWC_IO, JTWC_EP, JTWC_CP, ... |
-| `USA_ATCF_ID` | string | ATCF ID assigned by US agencies, format B<bb><nn><yyyy> (basin, storm number, year); joins to other US cyclone datasets. Two or more IDs are separated by a ... |
+| `USA_ATCF_ID` | string | ATCF ID assigned by US agencies, documented as B<bb><nn><yyyy> (basin, storm number, year); the values in the file are the 8 characters <bb><nn><yyyy>, for ... |
 | `USA_LAT` | double | Latitude reported by the US agency named in USA_AGENCY (NHC, CPHC or JTWC), degrees north. |
 | `USA_LON` | double | Longitude reported by the US agency named in USA_AGENCY (NHC, CPHC or JTWC), degrees east. |
 | `USA_RECORD` | string | Record identifier: C closest approach to a coast, not followed by a landfall; G genesis; I intensity peak in both pressure and wind; L landfall (centre ... |
@@ -234,10 +234,10 @@ Descriptions condense NCEI's [column documentation](https://www.ncei.noaa.gov/da
 | `REUNION_GUST` | double | Maximum wind gust, knots (La Reunion). |
 | `REUNION_GUST_PER` | double | Gust period, seconds (La Reunion). |
 | `USA_SEAHGT` | double | Wave height for the radii given in USA_SEARAD_*, ft. |
-| `USA_SEARAD_NE` | double | Radial extent of seas (as defined in USA_SEAHGT) from the storm centre to the northeas, nmile. |
-| `USA_SEARAD_SE` | double | Radial extent of seas (as defined in USA_SEAHGT) from the storm centre to the southeas, nmile. |
-| `USA_SEARAD_SW` | double | Radial extent of seas (as defined in USA_SEAHGT) from the storm centre to the southwes, nmile. |
-| `USA_SEARAD_NW` | double | Radial extent of seas (as defined in USA_SEAHGT) from the storm centre to the northwes, nmile. |
+| `USA_SEARAD_NE` | double | Radial extent of seas (as defined in USA_SEAHGT) from the storm centre to the northeast, nmile. |
+| `USA_SEARAD_SE` | double | Radial extent of seas (as defined in USA_SEAHGT) from the storm centre to the southeast, nmile. |
+| `USA_SEARAD_SW` | double | Radial extent of seas (as defined in USA_SEAHGT) from the storm centre to the southwest, nmile. |
+| `USA_SEARAD_NW` | double | Radial extent of seas (as defined in USA_SEAHGT) from the storm centre to the northwest, nmile. |
 | `STORM_SPEED` | double | Translation speed of the system, calculated from the LAT and LON positions, knots. |
 | `STORM_DIR` | double | Translation direction of the system, calculated from LAT and LON: the direction it is moving toward, degrees east of north (0-360), rounded to 5 degree ... |
 | `geometry` | geometry | Point at (LON wrapped to -180..180, LAT), WKB, OGC:CRS84. Added by this mirror. |

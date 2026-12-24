@@ -42,7 +42,7 @@ From the storm's rows in track-points:
 2. **Provisional storms** (`PROVISIONAL = true`) are real-time tracks. Their peak wind, category and even existence can change after reanalysis.
 3. **`USA_SSHS_MAX` codes below 1 are not hurricane categories:** -1 tropical depression, 0 tropical storm, -2 subtropical, -3 disturbance, -4 post-tropical, -5 unknown. A storm the US agencies never reported has -5.
 4. **`LANDFALL = true` is a 3-hour look-ahead from any point**, based on the storm centre and a land mask that leaves out islands under 1400 km² (column documentation). It is not an official landfall record; for the US, HURDAT2's `L` records (`USA_RECORD` in track-points) are.
-5. **`BASIN` is the genesis basin.** A storm that formed in the eastern Pacific and crossed into the central or western Pacific has `BASIN = 'EP'` and `BASINS = 'EP,WP'`. Filter on `BASINS LIKE '%WP%'` for "entered the western Pacific".
+5. **`BASIN` is the genesis basin.** A storm that formed in the eastern Pacific and crossed into the western Pacific has `BASIN = 'EP'` and `BASINS = 'EP,WP'`; filter on `BASINS LIKE '%WP%'` for "entered the western Pacific". The central Pacific is not a basin but the `CP` sub-basin of `EP`, so a storm that crossed into it keeps `BASINS = 'EP'`; find those in track-points with `SUBBASIN = 'CP'` and join on `SID`.
 
 ## Recipes
 

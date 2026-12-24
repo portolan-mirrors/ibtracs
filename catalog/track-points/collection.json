@@ -64,7 +64,7 @@
       ]
     }
   },
-  "updated": "2026-12-24T21:51:27Z",
+  "updated": "2026-12-24T22:30:16Z",
   "ibtracs:source_updated": "2026-12-22T09:49:53Z",
   "ibtracs:provisional_seasons": [
     2026,
@@ -94,7 +94,7 @@
     {
       "name": "SEASON",
       "type": "int32",
-      "description": "Season (year) the storm began. Southern Hemisphere storms that begin after 1 July are classified with the following year, so a season can hold storms from late in the previous calendar year. Also the partition key."
+      "description": "Season (year) NCEI assigns the storm, usually the year it began. Southern Hemisphere storms that begin after 1 July are classified with the following year, and a storm that begins in the last days of December can also be in the next season (BOLAVEN, SID 2017364N07138, a Northern Hemisphere storm that began on 2017-12-29, is in season 2018). Also the partition key."
     },
     {
       "name": "NUMBER",
@@ -109,7 +109,7 @@
     {
       "name": "SUBBASIN",
       "type": "string",
-      "description": "Sub-basin of the current position: MM missing or no sub-basin for this basin (none are provided for WP and SI), CS Caribbean Sea, GM Gulf of America (also known as Gulf of Mexico), CP Central Pacific, BB Bay of Bengal, AS Arabian Sea, WA Western Australia, EA Eastern Australia."
+      "description": "Sub-basin of the current position: MM missing or no sub-basin for this basin (the documentation says none are provided for WP and SI), CS Caribbean Sea, GM Gulf of America (also known as Gulf of Mexico), CP Central Pacific, BB Bay of Bengal, AS Arabian Sea, WA Western Australia, EA Eastern Australia. In the file, WA also occurs in BASIN SI, and North Atlantic positions outside CS and GM carry NA, a value the documentation does not list."
     },
     {
       "name": "NAME",
@@ -119,7 +119,7 @@
     {
       "name": "ISO_TIME",
       "type": "timestamp",
-      "description": "Time of the position, UTC. Stored here as a timestamp parsed from NCEI's YYYY-MM-DD HH:mm:ss text. Most points are at 6-hour intervals; IBTrACS interpolates to 3-hourly, and some agencies give 3-hour points or times of important observations such as landfall."
+      "description": "Time of the position, UTC. Stored here as a timestamp parsed from NCEI's YYYY-MM-DD HH:mm:ss text. The documentation says most points are provided at 6-hour intervals (the agencies' reports); IBTrACS interpolates them to 3-hourly, so most rows in the file are 3 hours apart, and some agencies give 3-hour points or times of important observations such as landfall."
     },
     {
       "name": "NATURE",
@@ -174,12 +174,12 @@
     {
       "name": "USA_AGENCY",
       "type": "string",
-      "description": "The US agency file providing the USA_* values, chosen by priority: HURDAT_ATL, HURDAT_EPA, ATCF (NA and EP only), JTWC_WP, JTWC_IO, JTWC_EP, JTWC_CP, JTWC_SH, CPHC, then tcvitals, tcvightals and tcgp. The last three mean the data are preliminary."
+      "description": "The US agency file providing the USA_* values, chosen by priority: HURDAT_ATL, HURDAT_EPA, ATCF (NA and EP only), JTWC_WP, JTWC_IO, JTWC_EP, JTWC_CP, JTWC_SH, CPHC, then tcvitals, tcvightals and tcgp, which mean the data are preliminary. The documentation writes the names in upper case; the values in the file are lower case (hurdat_atl, jtwc_wp, ...), and the file also holds nhc_working_bt, which the documentation does not list."
     },
     {
       "name": "USA_ATCF_ID",
       "type": "string",
-      "description": "ATCF ID assigned by US agencies, format B<bb><nn><yyyy> (basin, storm number, year); joins to other US cyclone datasets. Two or more IDs are separated by a colon when several ATCF tracks make up one storm."
+      "description": "ATCF ID assigned by US agencies, documented as B<bb><nn><yyyy> (basin, storm number, year); the values in the file are the 8 characters <bb><nn><yyyy>, for example AL041992; joins to other US cyclone datasets. Two or more IDs are separated by a colon when several ATCF tracks make up one storm."
     },
     {
       "name": "USA_LAT",
@@ -214,7 +214,7 @@
     {
       "name": "USA_SSHS",
       "type": "int32",
-      "description": "Saffir-Simpson Hurricane Scale information from the US agency 1-minute wind: -5 unknown [XX]; -4 post-tropical [EX, ET, PT]; -3 miscellaneous disturbances [WV, LO, DB, DS, IN, MD]; -2 subtropical [SS, SD]; -1 tropical depression (W<34); 0 tropical storm (34<W<64); 1 category 1 (64<=W<83); 2 category 2 (83<=W<96); 3 category 3 (96<=W<113); 4 category 4 (113<=W<137); 5 category 5 (W>=137)."
+      "description": "Saffir-Simpson Hurricane Scale information from the US agency 1-minute wind: -5 unknown [XX]; -4 post-tropical [EX, ET, PT]; -3 miscellaneous disturbances [WV, LO, DB, DS, IN, MD]; -2 subtropical [SS, SD]; -1 tropical depression (W<34); 0 tropical storm (documented as 34<W<64; the file assigns 0 at exactly 34 kt as well); 1 category 1 (64<=W<83); 2 category 2 (83<=W<96); 3 category 3 (96<=W<113); 4 category 4 (113<=W<137); 5 category 5 (W>=137)."
     },
     {
       "name": "USA_R34_NE",
@@ -474,7 +474,7 @@
     {
       "name": "NEWDELHI_GRADE",
       "type": "string",
-      "description": "IMD type of disturbance: low pressure area (W<17 kt); D depression (17<=W<28); DD deep depression (28<=W<34); CS cyclonic storm (34<=W<48); SCS severe cyclonic storm (48<=W<64); VSCS very severe cyclonic storm (64<=W<120); super cyclonic storm (W>=120 kt; the column documentation abbreviates it SCS too)."
+      "description": "IMD type of disturbance: low pressure area (W<17 kt); D depression (17<=W<28); DD deep depression (28<=W<34); CS cyclonic storm (34<=W<48); SCS severe cyclonic storm (48<=W<64); VSCS very severe cyclonic storm (64<=W<120); super cyclonic storm (W>=120 kt; the column documentation abbreviates it SCS too). The file also holds ESCS, SCS(H), SuCS and SUCS, which the column documentation does not define (IMD's current scale names an extremely severe cyclonic storm ESCS and a super cyclonic storm SuCS), and grades do not always match the wind ranges above."
     },
     {
       "name": "NEWDELHI_WIND",
@@ -929,22 +929,22 @@
     {
       "name": "USA_SEARAD_NE",
       "type": "double",
-      "description": "Radial extent of seas (as defined in USA_SEAHGT) from the storm centre to the northeas, nmile."
+      "description": "Radial extent of seas (as defined in USA_SEAHGT) from the storm centre to the northeast, nmile."
     },
     {
       "name": "USA_SEARAD_SE",
       "type": "double",
-      "description": "Radial extent of seas (as defined in USA_SEAHGT) from the storm centre to the southeas, nmile."
+      "description": "Radial extent of seas (as defined in USA_SEAHGT) from the storm centre to the southeast, nmile."
     },
     {
       "name": "USA_SEARAD_SW",
       "type": "double",
-      "description": "Radial extent of seas (as defined in USA_SEAHGT) from the storm centre to the southwes, nmile."
+      "description": "Radial extent of seas (as defined in USA_SEAHGT) from the storm centre to the southwest, nmile."
     },
     {
       "name": "USA_SEARAD_NW",
       "type": "double",
-      "description": "Radial extent of seas (as defined in USA_SEAHGT) from the storm centre to the northwes, nmile."
+      "description": "Radial extent of seas (as defined in USA_SEAHGT) from the storm centre to the northwest, nmile."
     },
     {
       "name": "STORM_SPEED",
@@ -976,8 +976,8 @@
       ],
       "title": "Every season item as stac-geoparquet",
       "description": "One row per season item, with its properties and the href, size and checksum of its GeoParquet file. Rebuilt by tools/build.py from the item JSON, which stays normative.",
-      "file:size": 34883,
-      "file:checksum": "1220fd1df3ade09d7131f26f603a10b04bc27627ea66c0a6b1a49d6c1b2ac08fe21c"
+      "file:size": 40614,
+      "file:checksum": "1220f17e6a9d9b2128db83d644a98bfdb1c4f01375447ec9a6c7b3992f8d3b37fa0f"
     },
     "source": {
       "href": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv",

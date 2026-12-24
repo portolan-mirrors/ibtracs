@@ -25,14 +25,24 @@
       },
       "paint": {
         "line-color": [
-          "match",
+          "case",
           [
-            "get",
-            "PROVISIONAL"
+            "==",
+            [
+              "get",
+              "PROVISIONAL"
+            ],
+            true
           ],
-          true,
           "#de2d26",
-          false,
+          [
+            "==",
+            [
+              "get",
+              "PROVISIONAL"
+            ],
+            false
+          ],
           "#3182bd",
           "#9e9e9e"
         ],
