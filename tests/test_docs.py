@@ -72,7 +72,7 @@ for path, text in texts:
     for number, anywhere in counts.items():
         # A count may end a sentence ("... is 730868."), but is not part of a
         # longer number or a decimal.
-        pattern = rf"(?<!\d)(?<!\d\.){number}(?!\d|\.\d)" + ("" if anywhere else COUNT_NOUN)
+        pattern = rf"(?<!\d)(?<!\d\.){number}(?!\d|\.\d)`?" + ("" if anywhere else COUNT_NOUN)
         if re.search(pattern, prose, flags=re.I):
             errors.append(f"{rel}: states the current count {number}; it drifts on the next update")
     if path.name == "README.md":

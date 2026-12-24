@@ -133,10 +133,12 @@ runs daily at 09:37 UTC:
 4. **report**: a failure opens or updates one "Scheduled sync failed" issue
    with recovery steps.
 
-The build hashes the rows it writes, geometry included, so it cannot tell an
-NCEI revision from a change to this mirror's own conversion: after a
-conversion change, the next sync archives every final season whose output
-changed. The one exception is history: on 2026-12-24, before registration,
+The build hashes each season's rows as typed from NCEI, geometry included
+(not the `bbox` column it derives from the geometry), so it cannot tell an
+NCEI revision from a change to this mirror's own conversion of those rows:
+after such a change, the next sync archives every final season whose rows
+changed. A change that alters only the file layout (compression, row
+groups, the `bbox` column) replaces files in place. The one exception is history: on 2026-12-24, before registration,
 storm-tracks lines in 65 seasons were rebuilt locally without `--archive` to
 cut tracks correctly at the antimeridian, so the earlier files, published for
 a few hours, were not archived.

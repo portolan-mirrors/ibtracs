@@ -96,15 +96,16 @@ def md5_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def published_etag(rel: str) -> str | None:
-    """The ETag of a published object, or None when it is not in the bucket."""
+def published_head(rel: str) -> tuple[str, int] | None:
+    """(ETag, size) of a published object, or None when it is not in the bucket."""
     import ibtracs
 
     request = urllib.request.Request(f"{cd.PUBLIC_BASE}/{rel}", method="HEAD",
                                      headers={"User-Agent": ibtracs.USER_AGENT})
     try:
         with urllib.request.urlopen(request, timeout=60) as response:
-            return (response.headers.get("ETag") or "").strip('"')
+            return ((response.headers.get("ETag") or "").strip('"'),
+                    int(response.headers.get("Content-Length") or -1))
     except urllib.error.HTTPError as exc:
         if exc.code == 404:
             return None
@@ -118,16 +119,20 @@ def check_published(coll: str, season: int, old: dict, new: dict) -> None:
     from an earlier attempt that published it but did not commit the state.
     Anything else is a version that would be overwritten without an archive,
     for example after a half-finished publish followed by an NCEI revert.
-    Compared by MD5 ETag, which every season file has (single-part uploads);
-    a state without md5 values (older than this check) is compared by size.
+    Compared by MD5 ETag for single-part objects when the state records an
+    MD5, and by size otherwise (a multipart object, or a state older than the
+    MD5 field), which catches every other version of a different size.
     """
     rel = f"{coll}/{decade(season)}/{season}/{data_name(coll, season)}"
-    etag = published_etag(rel)
-    if etag is None:
+    head = published_head(rel)
+    if head is None:
         raise RuntimeError(f"{rel} is recorded but not in the bucket. Stop and find it.")
-    if "-" in etag or "md5" not in old:
-        return
-    if etag not in (old["md5"], new["md5"]):
+    etag, size = head
+    if "-" not in etag and "md5" in old:
+        known = etag in (old["md5"], new["md5"])
+    else:
+        known = size in (old["size"], new["size"])
+    if not known:
         raise RuntimeError(
             f"{rel}: the bucket holds a version that state/partitions.json does not record "
             "(neither the recorded file nor this build). Stop and find it before publishing."

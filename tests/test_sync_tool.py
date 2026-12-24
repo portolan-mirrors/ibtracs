@@ -179,30 +179,36 @@ with tempfile.TemporaryDirectory() as tmp:
         check(attempt() == "stopped", "an archive with other bytes than the recorded version stops the build")
 
         # check_published: every season, changed or not, before replacing.
-        real_etag = build.published_etag
-        etags: dict[str, str | None] = {}
-        build.published_etag = lambda rel: etags.get(rel)
+        real_head = build.published_head
+        heads_by_rel: dict[str, tuple[str, int] | None] = {}
+        build.published_head = lambda rel: heads_by_rel.get(rel)
         try:
-            rec = {"md5": "a" * 32}
-            this = {"md5": "c" * 32}
+            rec = {"md5": "a" * 32, "size": 10}
+            this = {"md5": "c" * 32, "size": 12}
 
-            def guarded() -> str:
+            def guarded(recorded: dict = rec) -> str:
                 try:
-                    build.check_published("track-points", 1990, rec, this)
+                    build.check_published("track-points", 1990, recorded, this)
                     return "ok"
                 except RuntimeError:
                     return "stopped"
 
-            etags = {current: "a" * 32}
+            heads_by_rel = {current: ("a" * 32, 10)}
             check(guarded() == "ok", "the recorded version may be replaced")
-            etags = {current: "c" * 32}
+            heads_by_rel = {current: ("c" * 32, 12)}
             check(guarded() == "ok", "this build's own file from an earlier attempt is fine")
-            etags = {current: "b" * 32}
+            heads_by_rel = {current: ("b" * 32, 10)}
             check(guarded() == "stopped", "an unrecorded version stops the build, even when rows revert")
-            etags = {}
+            heads_by_rel = {}
             check(guarded() == "stopped", "a recorded season missing from the bucket stops the build")
+            heads_by_rel = {current: ("x-2", 11)}
+            check(guarded() == "stopped", "a multipart object of an unrecorded size stops the build")
+            heads_by_rel = {current: ("x-2", 10)}
+            check(guarded() == "ok", "a multipart object of the recorded size passes")
+            heads_by_rel = {current: ("b" * 32, 11)}
+            check(guarded({"size": 10}) == "stopped", "a state without md5 still compares sizes")
         finally:
-            build.published_etag = real_etag
+            build.published_head = real_head
     finally:
         build.fetch, build.CATALOG = real_fetch, real_catalog
 
