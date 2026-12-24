@@ -7,7 +7,7 @@ Every claim here is quoted from NCEI's documentation or measured from the data w
 Root: `https://data.source.coop/portolan-mirrors/ibtracs/catalog.json`. Two collections built from one NCEI file, `ibtracs.ALL.list.v04r01.csv`:
 
 - `track-points/`: one row per storm per time step, every CSV column under NCEI's name. Read [track-points/AGENTS.md](./track-points/AGENTS.md).
-- `storm-tracks/`: one row per storm (`SID`), a line plus lifetime summaries derived from the points. Read [storm-tracks/AGENTS.md](./storm-tracks/AGENTS.md).
+- `storm-tracks/`: one row per storm (`SID`) with at least two distinct positions, a line plus lifetime summaries derived from the points. Read [storm-tracks/AGENTS.md](./storm-tracks/AGENTS.md).
 
 Both collections: one GeoParquet 2.0 file per `SEASON` at `<collection>/<decade>s/<season>/<collection>-<season>.parquet`, for example `track-points/1990s/1992/track-points-1992.parquet`. The decade directories are subcatalogs that only group items. `items.parquet` in each collection lists every season item (stac-geoparquet).
 

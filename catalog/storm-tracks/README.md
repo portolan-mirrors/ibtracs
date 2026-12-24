@@ -41,15 +41,15 @@ GROUP BY ALL ORDER BY decade DESC, cat45_storms DESC LIMIT 10;
 
 ## Uses and limits
 
-The lines inherit every limit of the points; read [Uses and limits](../track-points/README.md#uses-and-limits) there. In particular, a storm the US agencies did not report has `USA_SSHS_MAX = -5` (unknown) and no US wind, so it does not count as weak; `LANDFALL` comes from IBTrACS's land mask for every storm, whoever reported it; and lifetime peaks are not comparable across agencies or decades without the corrections NCEI describes. Use the lines to find and map storms; compute statistics from the points.
+The lines inherit every limit of the points; read [Uses and limits](../track-points/README.md#uses-and-limits) there. In particular, `LANDFALL` comes from IBTrACS's land mask for every storm, whoever reported it, and lifetime peaks are not comparable across agencies or decades without the corrections NCEI describes. Use the lines to find and map storms; compute statistics from the points.
 
 ## Known limitations
 
 - Storms with only one distinct position have no line; they are in track-points only. The collection field `ibtracs:skipped_single_position_storms` gives the current count.
 - `PROVISIONAL` storms change when NCEI replaces real-time tracks with reanalysed ones; their summaries change with them.
-- `USA_WIND_MAX` and `USA_SSHS_MAX` exist only where a US agency reported the storm; early and non-US-monitored storms have `USA_SSHS_MAX = -5` (unknown) and NULL winds. Use `WMO_WIND_MAX` with care: it mixes 1-, 3- and 10-minute winds.
+- `USA_WIND_MAX` and `USA_SSHS_MAX` exist only where a US agency reported the storm; early and non-US-monitored storms have `USA_SSHS_MAX = -5` (unknown, not weak) and NULL winds. Use `WMO_WIND_MAX` with care: it mixes 1-, 3- and 10-minute winds.
 - A storm's category varies along its track; this line carries only its lifetime peak. For category by position, use track-points.
-- Duplicated early storms and spurs carry over from the points; see the [track-points limitations](../track-points/README.md#known-limitations).
+- Duplicated early storms and spurs carry over from the points; see [Uses and limits](../track-points/README.md#uses-and-limits) and the [track-points limitations](../track-points/README.md#known-limitations).
 
 ## Schema
 
