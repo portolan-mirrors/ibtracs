@@ -541,6 +541,17 @@ def make_collection(coll: str, state: dict, parts: dict, sub_links: list[dict], 
             "file:size": upstream["content_length"], "file:checksum": upstream["sha256"],
         },
     }
+    # The tiles as an asset as well as a rel:pmtiles link (PORTO-FMT-011): a
+    # data browser draws assets, never links. Size and checksum are the
+    # published file's, from the state, so a --no-data build writes them too.
+    tiles = state["tiles"][coll]
+    assets["pmtiles"] = {
+        "href": f"./{spec['file']}.pmtiles", "type": "application/vnd.pmtiles", "roles": ["visual"],
+        "title": spec["pmtiles_title"],
+        "description": "Vector tiles of every season, for the styles below; the default style draws them. "
+                       "Query the season GeoParquet for every column.",
+        "file:size": tiles["size"], "file:checksum": tiles["checksum"], "pmtiles:layers": [spec["layer"]],
+    }
     for key, (url, mtype, title, desc) in METADATA_DOCS.items():
         doc = state["documents"][key]
         assets[key] = {"href": url, "type": mtype, "roles": ["metadata"], "title": title, "description": desc,

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Every style is registered, and every `match` value in it occurs in the data.
 
+The PMTiles the styles read is a visual asset, not only a rel:pmtiles link.
+
 A legend entry for a value the data lacks is the most visible defect a map
 can have, and an upstream release can remove a value. The registration half
 runs everywhere; the data half needs the season GeoParquet, so it skips
@@ -55,6 +57,15 @@ for coll, defs in styles.STYLES.items():
               if "default" in a.get("roles", []) and "style" not in a.get("roles", [])]
     if others:
         errors.append(f"{coll}: non-style assets carry the default role: {others}")
+    # A data browser draws assets, never links: the tiles the styles read must
+    # be a visual asset, at the rel:pmtiles link's href, with size and checksum.
+    tiles_href = f"./{styles.SOURCES[coll][0]}"
+    links = [ln["href"] for ln in collection["links"] if ln.get("rel") == "pmtiles"]
+    visual = [a for a in collection["assets"].values() if a.get("type") == "application/vnd.pmtiles"]
+    if links != [tiles_href] or [a["href"] for a in visual] != [tiles_href]:
+        errors.append(f"{coll}: expected one rel:pmtiles link and one PMTiles asset at {tiles_href}")
+    elif "visual" not in visual[0].get("roles", []) or not {"file:size", "file:checksum"} <= visual[0].keys():
+        errors.append(f"{coll}: the PMTiles asset needs the visual role, file:size and file:checksum")
     for style in defs:
         href = f"./styles/{style['name']}.json"
         if href not in registered:

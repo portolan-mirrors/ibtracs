@@ -221,6 +221,20 @@
       "file:size": 333395586,
       "file:checksum": "12208fd2304b72febfee7d357c92b32df6661aa7336f69c4db2afb48110db95c62bb"
     },
+    "pmtiles": {
+      "href": "./storm-tracks.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Storm tracks (vector tiles)",
+      "description": "Vector tiles of every season, for the styles below; the default style draws them. Query the season GeoParquet for every column.",
+      "file:size": 47607026,
+      "file:checksum": "1220e106d6e7ca07a92ad4e5bbd1a50f622e93bfb9c4e56390f0d2b840d6dd681c0f",
+      "pmtiles:layers": [
+        "storm_tracks"
+      ]
+    },
     "column-documentation": {
       "href": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/doc/IBTrACS_v04r01_column_documentation.pdf",
       "type": "application/pdf",

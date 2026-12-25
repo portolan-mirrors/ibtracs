@@ -990,6 +990,20 @@
       "file:size": 333395586,
       "file:checksum": "12208fd2304b72febfee7d357c92b32df6661aa7336f69c4db2afb48110db95c62bb"
     },
+    "pmtiles": {
+      "href": "./track-points.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Track points (vector tiles, every position from zoom 7)",
+      "description": "Vector tiles of every season, for the styles below; the default style draws them. Query the season GeoParquet for every column.",
+      "file:size": 111868886,
+      "file:checksum": "1220b9bb7eb32611904589565ef960f4ebd94fc451e5bfa0460cf43203b199497be4",
+      "pmtiles:layers": [
+        "track_points"
+      ]
+    },
     "column-documentation": {
       "href": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/doc/IBTrACS_v04r01_column_documentation.pdf",
       "type": "application/pdf",
