@@ -59,13 +59,13 @@
       "interval": [
         [
           "1842-10-25T03:00:00Z",
-          "2026-12-20T12:00:00Z"
+          "2026-12-24T00:00:00Z"
         ]
       ]
     }
   },
-  "updated": "2026-12-24T22:41:28Z",
-  "ibtracs:source_updated": "2026-12-22T09:49:53Z",
+  "updated": "2026-12-26T15:54:06Z",
+  "ibtracs:source_updated": "2026-12-24T10:02:47Z",
   "ibtracs:provisional_seasons": [
     2026,
     2027
@@ -85,7 +85,7 @@
   "partition:file_count": 180,
   "partition:glob": "s3://us-west-2.opendata.source.coop/portolan-mirrors/ibtracs/storm-tracks/*/*/storm-tracks-*.parquet",
   "table:primary_geometry": "geometry",
-  "table:row_count": 13555,
+  "table:row_count": 13556,
   "table:columns": [
     {
       "name": "SID",
@@ -207,8 +207,8 @@
       ],
       "title": "Every season item as stac-geoparquet",
       "description": "One row per season item, with its properties and the href, size and checksum of its GeoParquet file. Rebuilt by tools/build.py from the item JSON, which stays normative.",
-      "file:size": 39946,
-      "file:checksum": "12209060755f3e5e0f3d3be4df3dd7770cdda09b4987051a231f4d081f59624b9cae"
+      "file:size": 39956,
+      "file:checksum": "122096cc88c08d3fa5d58f34b7882bf4d68472c15625839f2e32a9a3d6c43b24721c"
     },
     "source": {
       "href": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv",
@@ -218,8 +218,8 @@
       ],
       "title": "ibtracs.ALL.list.v04r01.csv (NCEI)",
       "description": "The NCEI CSV this collection was converted from, at its original location. NCEI rewrites it in place; file:size and file:checksum describe the copy the last sync read (ibtracs:source_updated is its Last-Modified time).",
-      "file:size": 333395586,
-      "file:checksum": "12208fd2304b72febfee7d357c92b32df6661aa7336f69c4db2afb48110db95c62bb"
+      "file:size": 333402529,
+      "file:checksum": "1220785720acb3ee77264d572fbab9d4fa61790627066b9632a20ab9a87e98710394"
     },
     "pmtiles": {
       "href": "./storm-tracks.pmtiles",
@@ -229,8 +229,8 @@
       ],
       "title": "Storm tracks (vector tiles)",
       "description": "Vector tiles of every season, for the styles below; the default style draws them. Query the season GeoParquet for every column.",
-      "file:size": 47607026,
-      "file:checksum": "1220e106d6e7ca07a92ad4e5bbd1a50f622e93bfb9c4e56390f0d2b840d6dd681c0f",
+      "file:size": 47608418,
+      "file:checksum": "1220737f003d78d6eb949783b8cd9527b9caa2b6efbbdc2a03ab021ec8b78a680f1e",
       "pmtiles:layers": [
         "storm_tracks"
       ]

@@ -59,13 +59,13 @@
       "interval": [
         [
           "1842-10-25T03:00:00Z",
-          "2026-12-20T12:00:00Z"
+          "2026-12-24T00:00:00Z"
         ]
       ]
     }
   },
-  "updated": "2026-12-24T22:41:28Z",
-  "ibtracs:source_updated": "2026-12-22T09:49:53Z",
+  "updated": "2026-12-26T15:54:06Z",
+  "ibtracs:source_updated": "2026-12-24T10:02:47Z",
   "ibtracs:provisional_seasons": [
     2026,
     2027
@@ -84,7 +84,7 @@
   "partition:file_count": 180,
   "partition:glob": "s3://us-west-2.opendata.source.coop/portolan-mirrors/ibtracs/track-points/*/*/track-points-*.parquet",
   "table:primary_geometry": "geometry",
-  "table:row_count": 730868,
+  "table:row_count": 730883,
   "table:columns": [
     {
       "name": "SID",
@@ -976,8 +976,8 @@
       ],
       "title": "Every season item as stac-geoparquet",
       "description": "One row per season item, with its properties and the href, size and checksum of its GeoParquet file. Rebuilt by tools/build.py from the item JSON, which stays normative.",
-      "file:size": 40614,
-      "file:checksum": "1220f17e6a9d9b2128db83d644a98bfdb1c4f01375447ec9a6c7b3992f8d3b37fa0f"
+      "file:size": 40627,
+      "file:checksum": "12207bfe0c416586e2f71e6426ce0ac07972e9b34b83f068a5fd003d613558c42c69"
     },
     "source": {
       "href": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv",
@@ -987,8 +987,8 @@
       ],
       "title": "ibtracs.ALL.list.v04r01.csv (NCEI)",
       "description": "The NCEI CSV this collection was converted from, at its original location. NCEI rewrites it in place; file:size and file:checksum describe the copy the last sync read (ibtracs:source_updated is its Last-Modified time).",
-      "file:size": 333395586,
-      "file:checksum": "12208fd2304b72febfee7d357c92b32df6661aa7336f69c4db2afb48110db95c62bb"
+      "file:size": 333402529,
+      "file:checksum": "1220785720acb3ee77264d572fbab9d4fa61790627066b9632a20ab9a87e98710394"
     },
     "pmtiles": {
       "href": "./track-points.pmtiles",
@@ -998,8 +998,8 @@
       ],
       "title": "Track points (vector tiles, every position from zoom 7)",
       "description": "Vector tiles of every season, for the styles below; the default style draws them. Query the season GeoParquet for every column.",
-      "file:size": 111868886,
-      "file:checksum": "1220b9bb7eb32611904589565ef960f4ebd94fc451e5bfa0460cf43203b199497be4",
+      "file:size": 111872307,
+      "file:checksum": "122053b013af0b5888f44b186ffb103f6a748686fe832bb653823c44a2d7eb98084f",
       "pmtiles:layers": [
         "track_points"
       ]
