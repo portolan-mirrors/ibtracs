@@ -1,5 +1,5 @@
 {
- "changed": "2026-12-26T15:54:06Z",
+ "changed": "2026-12-28T20:19:47Z",
  "collections": {
   "storm-tracks": {
    "partitions": {
@@ -3411,14 +3411,14 @@
       175.4,
       -4.5
      ],
-     "checksum": "122084e9c9242c88471f9a6102bf0903a11aa427af37d196afb3d52352c12f79d5ee",
-     "content_updated": "2026-12-26T15:54:06Z",
-     "end": "2026-12-24T00:00:00Z",
-     "hash": "74684492295878607333:9",
-     "md5": "069a93beffc90382c3f6f657353c14d1",
+     "checksum": "1220850a619ce1d469318574db24753abe91c249badf6f8118a99fd7a68735b955bc",
+     "content_updated": "2026-12-28T20:19:47Z",
+     "end": "2026-12-25T12:00:00Z",
+     "hash": "67993596314195470298:9",
+     "md5": "a64db2374e2a79c7a29a50200125d1de",
      "provisional_rows": 9,
      "rows": 9,
-     "size": 6098,
+     "size": 6145,
      "start": "2026-10-16T06:00:00Z",
      "storms": 9,
      "versions": []
@@ -6836,14 +6836,14 @@
       175.4,
       -4.5
      ],
-     "checksum": "122039a68cc9ce51acbc5386f286c58b4381c959d4d8c3320debba52168563444c9b",
-     "content_updated": "2026-12-26T15:54:06Z",
-     "end": "2026-12-24T00:00:00Z",
-     "hash": "3151765566994832473004:337",
-     "md5": "9ae7874d1b6aa8fe24f7e0466db18197",
-     "provisional_rows": 337,
-     "rows": 337,
-     "size": 35779,
+     "checksum": "1220387fd15da371a4cccaee690d03b8307194ed9d5fe95159474febe21a41da8b9c",
+     "content_updated": "2026-12-28T20:19:47Z",
+     "end": "2026-12-25T12:00:00Z",
+     "hash": "3268366589640096221314:349",
+     "md5": "ceff52f5c6751b2bbfdec54ed7efa0a5",
+     "provisional_rows": 349,
+     "rows": 349,
+     "size": 36158,
      "start": "2026-10-16T06:00:00Z",
      "storms": 9,
      "versions": []
@@ -6865,23 +6865,23 @@
    "size": 675292
   }
  },
- "synced": "2026-12-26T15:54:06Z",
+ "synced": "2026-12-28T20:19:47Z",
  "tiles": {
   "storm-tracks": {
-   "checksum": "1220737f003d78d6eb949783b8cd9527b9caa2b6efbbdc2a03ab021ec8b78a680f1e",
-   "size": 47608418
+   "checksum": "122068f48943a1ec6ca85ce0b055ca041e89c3f01c492c1155c80e95a7027a0aaac6",
+   "size": 47608851
   },
   "track-points": {
-   "checksum": "122053b013af0b5888f44b186ffb103f6a748686fe832bb653823c44a2d7eb98084f",
-   "size": 111872307
+   "checksum": "1220feca590695920baa6146d943a023b54b221610aa24eaf4dfc798e734c0a673f5",
+   "size": 111874182
   }
  },
  "upstream": {
-  "checked": "2026-12-26T15:54:06Z",
-  "content_length": 333402529,
-  "etag": "\"13df51a1-6635e4f3f06d3\"",
-  "last_modified": "Thu, 24 Dec 2026 10:02:47 GMT",
-  "sha256": "1220785720acb3ee77264d572fbab9d4fa61790627066b9632a20ab9a87e98710394",
+  "checked": "2026-12-28T20:19:47Z",
+  "content_length": 333408068,
+  "etag": "\"13df6744-6639a75165556\"",
+  "last_modified": "Sun, 27 Dec 2026 09:48:20 GMT",
+  "sha256": "1220a30fd5d9bbbde1818914e9d1338a9afc0e216a081b3dee7bfc37206eb7506e7a",
   "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
  }
 }

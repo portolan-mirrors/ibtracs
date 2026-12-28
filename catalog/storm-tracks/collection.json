@@ -59,13 +59,13 @@
       "interval": [
         [
           "1842-10-25T03:00:00Z",
-          "2026-12-24T00:00:00Z"
+          "2026-12-25T12:00:00Z"
         ]
       ]
     }
   },
-  "updated": "2026-12-26T15:54:06Z",
-  "ibtracs:source_updated": "2026-12-24T10:02:47Z",
+  "updated": "2026-12-28T20:19:47Z",
+  "ibtracs:source_updated": "2026-12-27T09:48:20Z",
   "ibtracs:provisional_seasons": [
     2026,
     2027
@@ -207,8 +207,8 @@
       ],
       "title": "Every season item as stac-geoparquet",
       "description": "One row per season item, with its properties and the href, size and checksum of its GeoParquet file. Rebuilt by tools/build.py from the item JSON, which stays normative.",
-      "file:size": 39956,
-      "file:checksum": "122096cc88c08d3fa5d58f34b7882bf4d68472c15625839f2e32a9a3d6c43b24721c"
+      "file:size": 39954,
+      "file:checksum": "1220b399adce880f2407def72b47bb938b21b79b5cdece7554b0d82bd8ff7cf4dce2"
     },
     "source": {
       "href": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv",
@@ -218,8 +218,8 @@
       ],
       "title": "ibtracs.ALL.list.v04r01.csv (NCEI)",
       "description": "The NCEI CSV this collection was converted from, at its original location. NCEI rewrites it in place; file:size and file:checksum describe the copy the last sync read (ibtracs:source_updated is its Last-Modified time).",
-      "file:size": 333402529,
-      "file:checksum": "1220785720acb3ee77264d572fbab9d4fa61790627066b9632a20ab9a87e98710394"
+      "file:size": 333408068,
+      "file:checksum": "1220a30fd5d9bbbde1818914e9d1338a9afc0e216a081b3dee7bfc37206eb7506e7a"
     },
     "pmtiles": {
       "href": "./storm-tracks.pmtiles",
@@ -229,8 +229,8 @@
       ],
       "title": "Storm tracks (vector tiles)",
       "description": "Vector tiles of every season, for the styles below; the default style draws them. Query the season GeoParquet for every column.",
-      "file:size": 47608418,
-      "file:checksum": "1220737f003d78d6eb949783b8cd9527b9caa2b6efbbdc2a03ab021ec8b78a680f1e",
+      "file:size": 47608851,
+      "file:checksum": "122068f48943a1ec6ca85ce0b055ca041e89c3f01c492c1155c80e95a7027a0aaac6",
       "pmtiles:layers": [
         "storm_tracks"
       ]
