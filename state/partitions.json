@@ -6865,7 +6865,7 @@
    "size": 675292
   }
  },
- "synced": "2026-12-28T20:19:47Z",
+ "synced": "2026-12-30T17:17:59Z",
  "tiles": {
   "storm-tracks": {
    "checksum": "122068f48943a1ec6ca85ce0b055ca041e89c3f01c492c1155c80e95a7027a0aaac6",
@@ -6877,10 +6877,10 @@
   }
  },
  "upstream": {
-  "checked": "2026-12-28T20:19:47Z",
+  "checked": "2026-12-30T17:17:59Z",
   "content_length": 333408068,
-  "etag": "\"13df6744-6639a75165556\"",
-  "last_modified": "Sun, 27 Dec 2026 09:48:20 GMT",
+  "etag": "\"13df6744-663c2a61448da\"",
+  "last_modified": "Tue, 29 Dec 2026 09:45:21 GMT",
   "sha256": "1220a30fd5d9bbbde1818914e9d1338a9afc0e216a081b3dee7bfc37206eb7506e7a",
   "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
  }
